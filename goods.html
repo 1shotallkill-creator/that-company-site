@@ -66,6 +66,12 @@
     footer{border-top:1px solid var(--line);padding:24px 0 30px;display:flex;justify-content:space-between;gap:14px 20px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted);letter-spacing:.04em}.foot-brand{font-weight:700;color:var(--ink);font-size:13.5px}.foot-legal{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap}.foot-legal .bizno{white-space:nowrap}.foot-legal .copy{white-space:nowrap}
     /* goods page */
     .g-hero{position:relative;padding:76px 0 52px;overflow:hidden}.g-hero .dots{position:absolute;inset:-30% -20% -10% 40%;background-image:radial-gradient(rgba(23,24,23,.16) 1px,transparent 1px);background-size:20px 20px;opacity:.55;z-index:0;-webkit-mask-image:radial-gradient(58% 62% at 62% 46%,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);mask-image:radial-gradient(58% 62% at 62% 46%,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%)}.g-hero .wrap{position:relative;z-index:1}
+    .g-hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:4.5%;align-items:center}
+    .g-hero-art{position:relative;display:grid;place-items:center;padding:6px 0 10px}
+    .hero-shot{margin:0;width:100%;border-radius:20px;overflow:hidden;background:#fff;transform:rotate(1.3deg);box-shadow:0 22px 46px rgba(27,30,34,.15)}
+    .hero-shot img{width:100%;height:auto;display:block}
+    .art-label{position:absolute;left:0;bottom:-4px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:11px 15px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg)}
+    .art-label b{font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:0;color:#28639a;margin-right:7px}
     .g-hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:13.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.g-hero .eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
     .g-hero h1{font-size:clamp(56px,7.4vw,96px);line-height:1.06;letter-spacing:-.1em;font-weight:650;margin:0}.g-hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.04em;color:#28639a}
     .g-hero .lead{font-size:17.5px;line-height:1.95;letter-spacing:-.03em;color:#555851;margin:26px 0 0;max-width:600px;word-break:keep-all}
@@ -86,6 +92,7 @@
     .lb-prev,.lb-next{top:50%;transform:translateY(-50%);width:50px;height:50px;font-size:24px;line-height:1;display:grid;place-items:center;padding:0}.lb-prev{left:clamp(8px,1.6vw,22px)}.lb-next{right:clamp(8px,1.6vw,22px)}
     .lb-count{position:fixed;left:50%;transform:translateX(-50%);bottom:clamp(12px,2.4vw,24px);color:#b9bbb4;font-size:13px;letter-spacing:.12em}
     .lb-open{overflow:hidden}
+    @media(max-width:1000px){.g-hero-grid{grid-template-columns:1fr;gap:34px}.g-hero-art{max-width:560px}}
     @media(max-width:900px){.gallery{grid-template-columns:1fr 1fr;gap:18px 14px}.g-sec-head h2{font-size:34px}.g-closing{grid-template-columns:1fr;gap:30px;padding-bottom:60px}}
     @media(max-width:850px){.wrap{width:min(100% - 44px,640px)}header{height:80px}.header-tag{display:none}.logo{width:136px;height:68px}.nav{gap:20px}.g-hero{padding:58px 0 40px}.g-hero .lead{font-size:16px}.g-sec{padding-top:62px}.g-sec:first-of-type{padding-top:52px}footer{flex-direction:column;align-items:flex-start;gap:9px}.foot-legal{gap:4px 16px}}
     @media(max-width:700px){header{height:auto;flex-wrap:wrap;padding:16px 0 0;gap:0}.nav{width:100%;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding:12px 0 13px}}
@@ -105,11 +112,17 @@
   <main>
     <section class="g-hero" aria-labelledby="g-title">
       <div class="dots" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="eyebrow">Goods · MOLBA lineup</div>
-        <h1 id="g-title">입고, 쓰고,<br><em>타고 다니는.</em></h1>
-        <p class="lead">그 회사가 그린 굿즈 스터디 <b>20점</b>을 한자리에 모았습니다. 티셔츠와 재킷, 케이블 니트, 비니와 야구모자, 그리고 기아 PV5와 포르쉐에 얹어 본 리버리까지. 이미지를 누르면 크게 볼 수 있습니다.</p>
-        <div class="g-meta"><span>의류 7점</span><span>기아 PV5 4점</span><span>포르쉐 6점</span><span>모자·비니 2점</span><span>엠블럼 1점</span></div>
+      <div class="wrap g-hero-grid">
+        <div class="g-hero-copy">
+          <div class="eyebrow">Goods · MOLBA lineup</div>
+          <h1 id="g-title">입고, 쓰고,<br><em>타고 다니는.</em></h1>
+          <p class="lead">그 회사가 그린 굿즈 스터디 <b>20점</b>을 한자리에 모았습니다. 티셔츠와 재킷, 케이블 니트, 비니와 야구모자, 그리고 기아 PV5와 포르쉐에 얹어 본 리버리까지. 이미지를 누르면 크게 볼 수 있습니다.</p>
+          <div class="g-meta"><span>의류 7점</span><span>기아 PV5 4점</span><span>포르쉐 6점</span><span>모자·비니 2점</span><span>엠블럼 1점</span></div>
+        </div>
+        <div class="g-hero-art">
+          <figure class="hero-shot"><img src="assets/goods/porsche-911-yellow-01.webp" alt="노랑 상단과 그레이 하단을 맞추고 도어에 MOLBA 로고를 넣은 포르쉐 911 시안" width="1400" height="788" fetchpriority="high" decoding="async"></figure>
+          <div class="art-label"><b>01</b> MOLBA × 911 study</div>
+        </div>
       </div>
     </section>
 
