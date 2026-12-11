@@ -80,10 +80,14 @@
     @media(max-width:850px){#goods .goods-cta{gap:18px}#goods .goods-cta .cta-actions{width:100%;gap:14px 20px}}
     @media(max-width:480px){#goods .goods-cta{gap:16px}#goods .goods-cta .cta-actions{flex-direction:column;align-items:stretch;gap:15px}#goods .goods-cta .button{width:100%;font-size:16px;padding:17px 20px;gap:18px;justify-content:space-between}#goods .goods-cta .button span{font-size:17px}#goods .goods-cta .quiet-link{align-self:center;font-size:15.5px;padding-bottom:6px}}
     @media(max-width:700px){header{height:auto;flex-wrap:wrap;padding:16px 0 0;gap:0}.nav{width:100%;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding:12px 0 13px}}
-    /* ---------- AI WATCH 우측 배너 ---------- */
-    .aiwatch{position:fixed;right:0;top:46%;transform:translateY(-50%);z-index:70;font-family:var(--sans)}
+    /* ---------- 우측 배너(AI WATCH · Mooooney) ---------- */
+    .side-banners{position:fixed;right:0;top:46%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:11px;font-family:var(--sans)}
+    .aiwatch{position:relative}
+    .side-banners>aside:hover,.side-banners>aside:focus-within{z-index:3}
     .aw-tab{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;background:#FFA56E;color:#221810;border:1px solid rgba(214,108,42,.28);border-right:0;padding:24px 13px;font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;border-radius:12px 0 0 12px;cursor:pointer;box-shadow:-10px 14px 28px -18px rgba(180,85,24,.38);transition:background .2s,transform .2s}
     .aw-tab:hover{background:#FF9454}
+    .moo-tab{background:#96DEB0;color:#12261A;border-color:rgba(25,120,65,.26);box-shadow:-10px 14px 28px -18px rgba(22,110,62,.42)}
+    .moo-tab:hover{background:#80D49E}
     .aw-card{position:absolute;right:8px;top:50%;transform:translate(12px,-50%);width:236px;background:#fff;border:1px solid rgba(23,24,23,.16);border-radius:14px;padding:18px 16px 15px;box-shadow:-18px 22px 46px -30px rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
     .aiwatch:hover .aw-tab,.aiwatch:focus-within .aw-tab,.aiwatch.is-open .aw-tab{opacity:0;pointer-events:none}
     .aiwatch:hover .aw-card,.aiwatch:focus-within .aw-card,.aw-card.is-open{opacity:1;visibility:visible;transform:translate(0,-50%)}
@@ -92,13 +96,14 @@
     .aw-link{display:block;padding-right:12px}
     .aw-logo{width:176px;height:auto;margin:0 0 12px}
     .aw-kicker{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#28639a;margin-bottom:7px}
+    .moo-kicker{color:#1f7a45}
     .aw-copy{display:block;font-size:13px;line-height:1.65;letter-spacing:-.02em;color:var(--muted);word-break:keep-all}
     .aw-go{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding-bottom:3px;border-bottom:1px solid var(--ink);font-size:13px;letter-spacing:-.01em;color:var(--ink)}
     .aw-go b{font-weight:400}
     .aiwatch.is-hidden{display:none}
     @media(max-width:1100px){.aw-card{width:216px}}
     @media(max-width:850px){
-      .aiwatch{top:auto;bottom:0;left:0;right:0;transform:none;z-index:75}
+      .side-banners{top:auto;bottom:0;left:0;right:0;transform:none;z-index:75;gap:0;align-items:stretch}
       .aw-tab{display:none}
       .aw-card{position:static;width:auto;transform:none;opacity:1;visibility:visible;border-radius:0;border:0;border-top:1px solid rgba(23,24,23,.14);background:rgba(247,245,239,.97);backdrop-filter:blur(6px);box-shadow:0 -10px 28px -24px rgba(0,0,0,.55);padding:9px 15px;display:flex;align-items:center;gap:12px}
       .aw-link{display:flex;align-items:center;gap:12px;flex:1;padding:0}
@@ -106,7 +111,8 @@
       .aw-kicker,.aw-copy{display:none}
       .aw-go{margin:0 0 0 auto;border:0;padding:0;font-size:12.5px;white-space:nowrap}
       .aw-close{position:static;order:2;margin-left:4px;font-size:17px}
-      body{padding-bottom:52px}
+      .moo-card{background:rgba(236,249,241,.97)}
+      body{padding-bottom:86px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
@@ -229,6 +235,7 @@
     <section class="closing" id="about" aria-labelledby="closing-title"><div><div class="kicker">05 / A work in progress</div><h2 id="closing-title">다음 아이디어도<br>그리고 있습니다.</h2></div><div class="closing-side"><p>아직 이름 붙지 않은 불편을 발견하고, 그 불편을 덜어줄 방법을 구상합니다. 작은 아이디어가 실제 경험이 되는 길을 하나씩 만들어갑니다.</p><a class="inquiry" href="mailto:1shotallkill@gmail.com" aria-label="이메일로 문의하기, 1shotallkill@gmail.com"><b>문의하기</b><small>1shotallkill@gmail.com</small><i aria-hidden="true">↗</i></a><a class="closing-link" href="#top">처음으로 돌아가기 <span>↑</span></a></div></section>
     <footer><span class="foot-brand">그 회사 · THAT COMPANY</span><span class="foot-tagline">작은 생각을 쓸모 있는 경험으로.</span><span class="foot-legal"><span class="bizno">사업자등록번호 336-25-02195</span><span class="copy">© 2026 THAT COMPANY</span></span></footer>
   </div>
+  <div class="side-banners" id="sideBanners">
   <aside class="aiwatch" id="aiwatch" aria-label="AI WATCH 순위 모니터 바로가기">
     <button class="aw-tab" type="button" id="awTab" aria-expanded="false" aria-controls="awCard">AI WATCH</button>
     <div class="aw-card" id="awCard">
@@ -241,23 +248,40 @@
       </a>
     </div>
   </aside>
+  <aside class="aiwatch mooooney" id="mooooney" aria-label="Mooooney 임금 비교 바로가기">
+    <button class="aw-tab moo-tab" type="button" id="mooTab" aria-expanded="false" aria-controls="mooCard">MOOOONEY</button>
+    <div class="aw-card moo-card" id="mooCard">
+      <button class="aw-close" type="button" id="mooClose" aria-label="Mooooney 배너 닫기">×</button>
+      <a class="aw-link" href="mooooney.html" aria-label="Mooooney — 나라·지역·직업별 임금 비교 열기">
+        <img class="aw-logo" src="assets/mooooney-logo.webp" alt="Mooooney" width="176" height="30" loading="lazy" decoding="async">
+        <span class="aw-kicker moo-kicker">World wages · 6 countries</span>
+        <span class="aw-copy">국가·지역·직업별 평균 임금.<br>미국·한국·영국·캐나다·호주·일본</span>
+        <span class="aw-go">Mooooney 열기 <b>→</b></span>
+      </a>
+    </div>
+  </aside>
+  </div>
   <script>
     (function(){
-      var box = document.getElementById('aiwatch');
-      var tab = document.getElementById('awTab');
-      var card = document.getElementById('awCard');
-      var close = document.getElementById('awClose');
-      if(!box) return;
-      try{ if(localStorage.getItem('aiwatch-banner') === 'hidden') box.classList.add('is-hidden'); }catch(e){}
-      if(tab) tab.addEventListener('click', function(){
-        var open = card.classList.toggle('is-open');
-        box.classList.toggle('is-open', open);
-        tab.setAttribute('aria-expanded', String(open));
-      });
-      if(close) close.addEventListener('click', function(){
-        box.classList.add('is-hidden');
-        try{ localStorage.setItem('aiwatch-banner','hidden'); }catch(e){}
-      });
+      function wire(boxId, tabId, cardId, closeId, key){
+        var box = document.getElementById(boxId);
+        var tab = document.getElementById(tabId);
+        var card = document.getElementById(cardId);
+        var close = document.getElementById(closeId);
+        if(!box || !card) return;
+        try{ if(localStorage.getItem(key) === 'hidden') box.classList.add('is-hidden'); }catch(e){}
+        if(tab) tab.addEventListener('click', function(){
+          var open = card.classList.toggle('is-open');
+          box.classList.toggle('is-open', open);
+          tab.setAttribute('aria-expanded', String(open));
+        });
+        if(close) close.addEventListener('click', function(){
+          box.classList.add('is-hidden');
+          try{ localStorage.setItem(key,'hidden'); }catch(e){}
+        });
+      }
+      wire('aiwatch','awTab','awCard','awClose','aiwatch-banner');
+      wire('mooooney','mooTab','mooCard','mooClose','mooooney-banner');
     })();
   </script>
 </body></html>
