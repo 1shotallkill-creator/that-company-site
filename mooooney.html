@@ -202,6 +202,58 @@ h1.title{font-size:clamp(21px,3.4vw,29px); line-height:1.3; letter-spacing:-.01e
 .notes code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; background:var(--soft-2); padding:1px 4px; border-radius:4px}
 .foot{max-width:1080px;margin:0 auto;padding:0 20px 46px;font-size:11.5px;color:#9aa0a6;line-height:1.7}
 
+/* ---------- notice & modal ---------- */
+.noreg{
+  display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left;
+  background:#fef7e0; border:1px solid #fde293; border-radius:12px;
+  padding:11px 12px; margin:2px 0 2px;
+}
+.noreg:hover{background:#fdf1d0}
+.noreg:focus-visible{outline:2px solid #f9ab00; outline-offset:2px}
+.noreg .bang{
+  flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:#f9ab00; color:#fff;
+  display:grid; place-items:center; font-weight:700; font-size:15px; line-height:1; margin-top:1px;
+}
+.noreg .n-txt{min-width:0; display:block}
+.noreg .n-t{display:block; font-size:13.5px; font-weight:700; color:#7a5b00}
+.noreg .n-s{display:block; font-size:12px; color:#8a6d1f; margin-top:2px}
+.modal{position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:20px}
+.modal[hidden]{display:none}
+.modal-scrim{position:absolute; inset:0; background:rgba(32,33,36,.45)}
+.modal-card{
+  position:relative; width:min(440px,100%); max-height:min(86vh,720px); overflow:auto;
+  background:#fff; border-radius:20px; padding:24px 22px 18px;
+  box-shadow:0 18px 48px rgba(32,33,36,.28);
+  display:flex; flex-direction:column; gap:10px;
+}
+.modal-bang{
+  width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+  background:#fef7e0; border:1px solid #fde293; color:#b06000;
+  font-weight:700; font-size:24px; line-height:1;
+}
+.modal-title{font-size:18px; font-weight:700; margin:2px 0 0; letter-spacing:-.01em; line-height:1.35}
+.modal-body{font-size:13.5px; color:var(--ink-2); line-height:1.65}
+.modal-body p{margin:0 0 8px}
+.modal-body p:last-child{margin-bottom:0}
+.modal-body a{color:#1a73e8; word-break:break-word}
+.modal-body ul{margin:8px 0 0; padding-left:18px}
+.modal-body li{margin:4px 0}
+.modal-close{
+  position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%;
+  display:grid; place-items:center; color:var(--ink-3);
+}
+.modal-close:hover{background:var(--soft)}
+.modal-close svg{width:18px; height:18px}
+.modal-foot{display:flex; gap:8px; justify-content:flex-end; margin-top:8px; flex-wrap:wrap}
+.mbtn{
+  height:40px; padding:0 16px; border-radius:999px; font-size:14px; font-weight:600;
+  color:#1a73e8; background:#fff; border:1px solid #dadce0;
+}
+.mbtn:hover{background:#f8f9fa}
+.mbtn.primary{background:#1a73e8; border-color:#1a73e8; color:#fff}
+.mbtn.primary:hover{background:#1765cc}
+body.modal-open{overflow:hidden}
+
 @media(max-width:560px){
   #home{padding-bottom:22vh; gap:26px}
   .bar{height:52px; padding:0 6px 0 8px}
@@ -265,8 +317,24 @@ h1.title{font-size:clamp(21px,3.4vw,29px); line-height:1.3; letter-spacing:-.01e
   <main id="main"></main>
 </div>
 
+<div class="modal" id="modal" hidden>
+  <div class="modal-scrim" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-body">
+    <button class="modal-close" id="modal-close" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-bang" aria-hidden="true">!</div>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot">
+      <button class="mbtn primary" id="modal-action" type="button" hidden></button>
+      <button class="mbtn" id="modal-dismiss" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
 <script>
-const D = {"countries":[{"code":"US","ko":"미국","en":"United States","flag":"🇺🇸","currency":"USD","sym":"$","unit":"연봉","stat":"평균","regions":[{"id":"AL","ko":"앨라배마","en":"Alabama"},{"id":"AK","ko":"알래스카","en":"Alaska"},{"id":"AZ","ko":"애리조나","en":"Arizona"},{"id":"AR","ko":"아칸소","en":"Arkansas"},{"id":"CA","ko":"캘리포니아","en":"California"},{"id":"CO","ko":"콜로라도","en":"Colorado"},{"id":"CT","ko":"코네티컷","en":"Connecticut"},{"id":"DE","ko":"델라웨어","en":"Delaware"},{"id":"DC","ko":"워싱턴 D.C.","en":"District of Columbia"},{"id":"FL","ko":"플로리다","en":"Florida"},{"id":"GA","ko":"조지아","en":"Georgia"},{"id":"HI","ko":"하와이","en":"Hawaii"},{"id":"ID","ko":"아이다호","en":"Idaho"},{"id":"IL","ko":"일리노이","en":"Illinois"},{"id":"IN","ko":"인디애나","en":"Indiana"},{"id":"IA","ko":"아이오와","en":"Iowa"},{"id":"KS","ko":"캔자스","en":"Kansas"},{"id":"KY","ko":"켄터키","en":"Kentucky"},{"id":"LA","ko":"루이지애나","en":"Louisiana"},{"id":"ME","ko":"메인","en":"Maine"},{"id":"MD","ko":"메릴랜드","en":"Maryland"},{"id":"MA","ko":"매사추세츠","en":"Massachusetts"},{"id":"MI","ko":"미시간","en":"Michigan"},{"id":"MN","ko":"미네소타","en":"Minnesota"},{"id":"MS","ko":"미시시피","en":"Mississippi"},{"id":"MO","ko":"미주리","en":"Missouri"},{"id":"MT","ko":"몬태나","en":"Montana"},{"id":"NE","ko":"네브래스카","en":"Nebraska"},{"id":"NV","ko":"네바다","en":"Nevada"},{"id":"NH","ko":"뉴햄프셔","en":"New Hampshire"},{"id":"NJ","ko":"뉴저지","en":"New Jersey"},{"id":"NM","ko":"뉴멕시코","en":"New Mexico"},{"id":"NY","ko":"뉴욕","en":"New York"},{"id":"NC","ko":"노스캐롤라이나","en":"North Carolina"},{"id":"ND","ko":"노스다코타","en":"North Dakota"},{"id":"OH","ko":"오하이오","en":"Ohio"},{"id":"OK","ko":"오클라호마","en":"Oklahoma"},{"id":"OR","ko":"오리건","en":"Oregon"},{"id":"PA","ko":"펜실베이니아","en":"Pennsylvania"},{"id":"RI","ko":"로드아일랜드","en":"Rhode Island"},{"id":"SC","ko":"사우스캐롤라이나","en":"South Carolina"},{"id":"SD","ko":"사우스다코타","en":"South Dakota"},{"id":"TN","ko":"테네시","en":"Tennessee"},{"id":"TX","ko":"텍사스","en":"Texas"},{"id":"UT","ko":"유타","en":"Utah"},{"id":"VT","ko":"버몬트","en":"Vermont"},{"id":"VA","ko":"버지니아","en":"Virginia"},{"id":"WA","ko":"워싱턴","en":"Washington"},{"id":"WV","ko":"웨스트버지니아","en":"West Virginia"},{"id":"WI","ko":"위스콘신","en":"Wisconsin"},{"id":"WY","ko":"와이오밍","en":"Wyoming"}],"src":{"org":"U.S. Bureau of Labor Statistics (BLS)","survey":"Occupational Employment and Wage Statistics (OEWS)","ref":"2025년 5월 기준","updated":"2026-05-15","url":"https://www.bls.gov/oes/"},"nat":{"nurse":{"mean":101420,"median":97550},"swe":{"mean":148100,"median":135980},"teacher":{"mean":72650,"median":63970},"accountant":{"mean":94750,"median":83680},"truck":{"mean":59710,"median":58640},"chef":{"mean":66700,"median":62470}},"reg":{"nurse":{"AL":{"mean":77020.0},"AK":{"mean":114870.0},"AZ":{"mean":99730.0},"AR":{"mean":81520.0},"CA":{"mean":150280.0},"CO":{"mean":99370.0},"CT":{"mean":105250.0},"DE":{"mean":99460.0},"DC":{"mean":106980.0},"FL":{"mean":90650.0},"GA":{"mean":95080.0},"HI":{"mean":124340.0},"ID":{"mean":92710.0},"IL":{"mean":94360.0},"IN":{"mean":89150.0},"IA":{"mean":80540.0},"KS":{"mean":82360.0},"KY":{"mean":86140.0},"LA":{"mean":84190.0},"ME":{"mean":91700.0},"MD":{"mean":99010.0},"MA":{"mean":117960.0},"MI":{"mean":94300.0},"MN":{"mean":103420.0},"MS":{"mean":78950.0},"MO":{"mean":85900.0},"MT":{"mean":91510.0},"NE":{"mean":88330.0},"NV":{"mean":105710.0},"NH":{"mean":97900.0},"NJ":{"mean":110100.0},"NM":{"mean":95290.0},"NY":{"mean":113440.0},"NC":{"mean":90470.0},"ND":{"mean":83600.0},"OH":{"mean":87730.0},"OK":{"mean":85060.0},"OR":{"mean":123140.0},"PA":{"mean":94020.0},"RI":{"mean":101260.0},"SC":{"mean":87670.0},"SD":{"mean":77140.0},"TN":{"mean":85390.0},"TX":{"mean":95380.0},"UT":{"mean":90950.0},"VT":{"mean":96650.0},"VA":{"mean":93850.0},"WA":{"mean":121540.0},"WV":{"mean":86970.0},"WI":{"mean":94690.0},"WY":{"mean":88600.0}},"swe":{"AL":{"mean":122840.0},"AZ":{"mean":132530.0},"AR":{"mean":109590.0},"CA":{"mean":186770.0},"CO":{"mean":150940.0},"CT":{"mean":141260.0},"DE":{"mean":138110.0},"DC":{"mean":144430.0},"FL":{"mean":137010.0},"GA":{"mean":132150.0},"HI":{"mean":134600.0},"ID":{"mean":134370.0},"IL":{"mean":136540.0},"IN":{"mean":113980.0},"IA":{"mean":118780.0},"KS":{"mean":116560.0},"KY":{"mean":120730.0},"LA":{"mean":108270.0},"ME":{"mean":129040.0},"MD":{"mean":151560.0},"MA":{"mean":161730.0},"MI":{"mean":122720.0},"MN":{"mean":127530.0},"MS":{"mean":99840.0},"MO":{"mean":123810.0},"MT":{"mean":133550.0},"NE":{"mean":115590.0},"NV":{"mean":137350.0},"NH":{"mean":144530.0},"NJ":{"mean":143800.0},"NM":{"mean":126620.0},"NY":{"mean":163820.0},"NC":{"mean":136940.0},"ND":{"mean":107000.0},"OH":{"mean":119860.0},"OK":{"mean":118510.0},"OR":{"mean":149060.0},"PA":{"mean":128110.0},"RI":{"mean":129080.0},"SC":{"mean":136240.0},"SD":{"mean":104790.0},"TN":{"mean":120560.0},"TX":{"mean":136450.0},"UT":{"mean":129860.0},"VT":{"mean":136100.0},"VA":{"mean":146340.0},"WA":{"mean":171040.0},"WV":{"mean":118410.0},"WI":{"mean":122620.0},"WY":{"mean":123360.0}},"teacher":{"AL":{"mean":59590.0},"AK":{"mean":78580.0},"AZ":{"mean":58920.0},"AR":{"mean":56210.0},"CA":{"mean":95670.0},"CO":{"mean":70110.0},"CT":{"mean":83380.0},"DE":{"mean":73230.0},"DC":{"mean":93910.0},"FL":{"mean":59530.0},"GA":{"mean":70720.0},"HI":{"mean":70670.0},"ID":{"mean":60940.0},"IL":{"mean":74630.0},"IN":{"mean":60850.0},"IA":{"mean":59110.0},"KS":{"mean":56730.0},"KY":{"mean":59870.0},"LA":{"mean":58170.0},"ME":{"mean":65930.0},"MD":{"mean":80090.0},"MA":{"mean":88720.0},"MI":{"mean":69000.0},"MN":{"mean":74790.0},"MS":{"mean":52300.0},"MO":{"mean":56730.0},"MT":{"mean":58150.0},"NE":{"mean":63730.0},"NV":{"mean":65840.0},"NH":{"mean":69930.0},"NJ":{"mean":82120.0},"NM":{"mean":72170.0},"NY":{"mean":93400.0},"NC":{"mean":54070.0},"ND":{"mean":59140.0},"OH":{"mean":72740.0},"OK":{"mean":52320.0},"OR":{"mean":74370.0},"PA":{"mean":75780.0},"RI":{"mean":79660.0},"SC":{"mean":62210.0},"SD":{"mean":52680.0},"TN":{"mean":59850.0},"TX":{"mean":61890.0},"UT":{"mean":73630.0},"VT":{"mean":68410.0},"VA":{"mean":71540.0},"WA":{"mean":97970.0},"WV":{"mean":54890.0},"WI":{"mean":65960.0},"WY":{"mean":63630.0}},"accountant":{"AL":{"mean":81080.0},"AK":{"mean":90350.0},"AZ":{"mean":88400.0},"AR":{"mean":76980.0},"CA":{"mean":103760.0},"CO":{"mean":103150.0},"CT":{"mean":101810.0},"DE":{"mean":97930.0},"DC":{"mean":122680.0},"FL":{"mean":88210.0},"GA":{"mean":93640.0},"HI":{"mean":79300.0},"ID":{"mean":79940.0},"IL":{"mean":88910.0},"IN":{"mean":84000.0},"IA":{"mean":83640.0},"KS":{"mean":86130.0},"KY":{"mean":80790.0},"LA":{"mean":79130.0},"ME":{"mean":84880.0},"MD":{"mean":98210.0},"MA":{"mean":107170.0},"MI":{"mean":86990.0},"MN":{"mean":94060.0},"MS":{"mean":77680.0},"MO":{"mean":83180.0},"MT":{"mean":82750.0},"NE":{"mean":77660.0},"NV":{"mean":89310.0},"NH":{"mean":92570.0},"NJ":{"mean":110590.0},"NM":{"mean":84320.0},"NY":{"mean":114070.0},"NC":{"mean":93810.0},"ND":{"mean":80090.0},"OH":{"mean":88280.0},"OK":{"mean":91350.0},"OR":{"mean":93870.0},"PA":{"mean":86070.0},"RI":{"mean":99880.0},"SC":{"mean":85390.0},"SD":{"mean":85030.0},"TN":{"mean":82260.0},"TX":{"mean":90370.0},"UT":{"mean":87700.0},"VT":{"mean":85280.0},"VA":{"mean":100660.0},"WA":{"mean":102700.0},"WV":{"mean":78020.0},"WI":{"mean":87870.0},"WY":{"mean":83820.0}},"truck":{"AL":{"mean":56230.0},"AK":{"mean":69520.0},"AZ":{"mean":58870.0},"AR":{"mean":57390.0},"CA":{"mean":62020.0},"CO":{"mean":63650.0},"CT":{"mean":61980.0},"DE":{"mean":57380.0},"DC":{"mean":67710.0},"FL":{"mean":54850.0},"GA":{"mean":57780.0},"HI":{"mean":60850.0},"ID":{"mean":59160.0},"IL":{"mean":62430.0},"IN":{"mean":60950.0},"IA":{"mean":60070.0},"KS":{"mean":60480.0},"KY":{"mean":59870.0},"LA":{"mean":51930.0},"ME":{"mean":55980.0},"MD":{"mean":60590.0},"MA":{"mean":63570.0},"MI":{"mean":56370.0},"MN":{"mean":63630.0},"MS":{"mean":55910.0},"MO":{"mean":56830.0},"MT":{"mean":59180.0},"NE":{"mean":60070.0},"NV":{"mean":65010.0},"NH":{"mean":60600.0},"NJ":{"mean":66770.0},"NM":{"mean":53100.0},"NY":{"mean":65780.0},"NC":{"mean":55810.0},"ND":{"mean":63330.0},"OH":{"mean":60660.0},"OK":{"mean":57670.0},"OR":{"mean":64080.0},"PA":{"mean":59640.0},"RI":{"mean":59660.0},"SC":{"mean":55680.0},"SD":{"mean":58550.0},"TN":{"mean":60440.0},"TX":{"mean":57990.0},"UT":{"mean":60900.0},"VT":{"mean":61100.0},"VA":{"mean":57770.0},"WA":{"mean":68230.0},"WV":{"mean":52440.0},"WI":{"mean":58890.0},"WY":{"mean":63180.0}},"chef":{"AL":{"mean":63720.0},"AK":{"mean":59430.0},"AZ":{"mean":60330.0},"AR":{"mean":53820.0},"CA":{"mean":69130.0},"CO":{"mean":70320.0},"CT":{"mean":69680.0},"DE":{"mean":66590.0},"DC":{"mean":79660.0},"FL":{"mean":61720.0},"GA":{"mean":70450.0},"HI":{"mean":80720.0},"ID":{"mean":57390.0},"IL":{"mean":62810.0},"IN":{"mean":55060.0},"IA":{"mean":52840.0},"KS":{"mean":60930.0},"KY":{"mean":55770.0},"LA":{"mean":52820.0},"ME":{"mean":61540.0},"MD":{"mean":65930.0},"MA":{"mean":73420.0},"MI":{"mean":62460.0},"MN":{"mean":66910.0},"MS":{"mean":56910.0},"MO":{"mean":66640.0},"MT":{"mean":61580.0},"NE":{"mean":66990.0},"NV":{"mean":67380.0},"NH":{"mean":66530.0},"NJ":{"mean":72930.0},"NM":{"mean":67080.0},"NY":{"mean":74840.0},"NC":{"mean":63960.0},"ND":{"mean":68520.0},"OH":{"mean":61220.0},"OK":{"mean":57190.0},"OR":{"mean":67510.0},"PA":{"mean":67890.0},"RI":{"mean":84860.0},"SC":{"mean":70780.0},"SD":{"mean":47900.0},"TN":{"mean":70710.0},"TX":{"mean":59350.0},"UT":{"mean":58880.0},"VT":{"mean":68130.0},"VA":{"mean":65320.0},"WA":{"mean":74670.0},"WV":{"mean":64600.0},"WI":{"mean":64210.0},"WY":{"mean":74570.0}}}},{"code":"KR","ko":"한국","en":"South Korea","flag":"🇰🇷","currency":"KRW","sym":"₩","unit":"월급","stat":"평균","regions":[{"id":"ALL","ko":"전국","en":"Nationwide"}],"src":{"org":"고용노동부·한국고용정보원 임금직업포털(워크피디아)","survey":"고용보험 월평균보수총액","ref":"2025년 보수 신고 기준","updated":"2026-12-11 (조회)","url":"https://www.wagework.go.kr/"},"nat":{"nurse":{"monthly":333},"swe":{"monthly":392},"teacher":{"monthly":332},"accountant":{"monthly":373},"truck":{"monthly":335},"chef":{"monthly":273}},"reg":{}},{"code":"UK","ko":"영국","en":"United Kingdom","flag":"🇬🇧","currency":"GBP","sym":"£","unit":"연봉","stat":"중위","regions":[{"id":"NE","ko":"노스이스트","en":"North East"},{"id":"NW","ko":"노스웨스트","en":"North West"},{"id":"YH","ko":"요크셔앤더험버","en":"Yorkshire and The Humber"},{"id":"EM","ko":"이스트미들랜즈","en":"East Midlands"},{"id":"WM","ko":"웨스트미들랜즈","en":"West Midlands"},{"id":"EE","ko":"이스트오브잉글랜드","en":"East of England"},{"id":"LDN","ko":"런던","en":"London"},{"id":"SE","ko":"사우스이스트","en":"South East"},{"id":"SW","ko":"사우스웨스트","en":"South West"},{"id":"WLS","ko":"웨일스","en":"Wales"},{"id":"SCT","ko":"스코틀랜드","en":"Scotland"}],"src":{"org":"Office for National Statistics (ONS)","survey":"Annual Survey of Hours and Earnings (ASHE) 2026 provisional, full-time","ref":"2026년 4월 조사(잠정)","updated":"2026-10-22","url":"https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours"},"nat":{"nurse":{"median":44928,"mean":45793.6},"swe":{"median":59862.5,"mean":69120.6},"teacher":{"median":47206.7,"mean":47034.3},"accountant":{"median":50744.7,"mean":54781.8},"truck":{"median":41735.3,"mean":42086.3},"chef":{"median":33333.5,"mean":34766.2}},"reg":{"nurse":{"NE":{"mean":45481.4},"NW":{"mean":46863.7},"YH":{"mean":46466.1},"EM":{"mean":39437.1},"WM":{"mean":41730.9},"SW":{"mean":39101.5},"EE":{"mean":45621},"LDN":{"median":53595.7,"mean":54459.8},"SE":{"median":46571.2,"mean":49496.5},"WLS":{"mean":48593.9},"SCT":{"mean":46239}},"swe":{"NE":{"median":51333.1,"mean":49639.7},"NW":{"median":52134.7,"mean":63573.7},"YH":{"median":48103.5,"mean":54634.8},"EM":{"median":53111.2,"mean":55575.2},"WM":{"median":48228.4,"mean":53821.9},"SW":{"median":50818.5,"mean":56494},"EE":{"median":67192,"mean":74981},"LDN":{"median":78628.9,"mean":90686.6},"SE":{"median":60754.9,"mean":64188.8},"WLS":{"median":54955.9,"mean":58864.1},"SCT":{"median":54261.1,"mean":59928.3}},"teacher":{"NE":{"median":43853.9,"mean":44885},"NW":{"median":44918.9,"mean":45240.2},"YH":{"median":45820.4,"mean":44929.5},"EM":{"median":43202.1,"mean":45939.3},"WM":{"median":43831.9,"mean":42700.2},"SW":{"median":45127.5,"mean":43748.4},"EE":{"median":45352,"mean":45376},"LDN":{"median":51418.5,"mean":53909.9},"SE":{"median":45846.2,"mean":46358.6},"WLS":{"median":51109.5,"mean":48180.7},"SCT":{"median":51755.2,"mean":49885}},"accountant":{"NE":{"mean":51971},"NW":{"mean":51989.1},"YH":{"mean":46844.9},"EM":{"median":43458.3,"mean":42375.9},"WM":{"mean":53173.8},"SW":{"median":50700.8,"mean":52592.2},"EE":{"mean":64570.8},"LDN":{"mean":67385.8},"SE":{"median":57782.1,"mean":60459.9},"WLS":{"mean":40952.7},"SCT":{"mean":45953}},"truck":{"NE":{"median":40512.5,"mean":38776.4},"NW":{"median":44743.2,"mean":43085.2},"YH":{"median":40988.4,"mean":40852.1},"EM":{"median":43198,"mean":43374.8},"WM":{"median":41006.4,"mean":42317.5},"SW":{"median":41190.4,"mean":41944.2},"EE":{"median":42208.5,"mean":43289.4},"LDN":{"median":41388.1,"mean":41562.1},"SE":{"median":41672.4,"mean":41846.2},"WLS":{"median":38490.9,"mean":40225.2},"SCT":{"median":41584,"mean":42971}},"chef":{"NE":{"mean":26976.2},"NW":{"median":33626.7,"mean":33700.8},"YH":{"median":30479.1,"mean":32705.2},"EM":{"median":27679.8,"mean":29232},"WM":{"median":34405.3,"mean":34261.4},"SW":{"median":32136.1,"mean":33973.6},"EE":{"median":32204,"mean":33757.4},"LDN":{"median":38294.3,"mean":38904.2},"SE":{"median":34734.1,"mean":35353.2},"WLS":{"median":32109.2,"mean":33659.6},"SCT":{"median":29298.9,"mean":32214.2}}}},{"code":"CA","ko":"캐나다","en":"Canada","flag":"🇨🇦","currency":"CAD","sym":"C$","unit":"시급","stat":"중위","regions":[{"id":"NL","ko":"뉴펀들랜드래브라도","en":"Newfoundland and Labrador"},{"id":"PE","ko":"프린스에드워드아일랜드","en":"Prince Edward Island"},{"id":"NS","ko":"노바스코샤","en":"Nova Scotia"},{"id":"NB","ko":"뉴브런즈윅","en":"New Brunswick"},{"id":"QC","ko":"퀘벡","en":"Quebec"},{"id":"ON","ko":"온타리오","en":"Ontario"},{"id":"MB","ko":"매니토바","en":"Manitoba"},{"id":"SK","ko":"서스캐처원","en":"Saskatchewan"},{"id":"AB","ko":"앨버타","en":"Alberta"},{"id":"BC","ko":"브리티시컬럼비아","en":"British Columbia"},{"id":"YT","ko":"유콘","en":"Yukon"},{"id":"NT","ko":"노스웨스트 준주","en":"Northwest Territories"},{"id":"NU","ko":"누나부트","en":"Nunavut"}],"src":{"org":"Employment and Social Development Canada, Job Bank","survey":"Job Bank 임금정보(Labour Force Survey 기반)","ref":"2024–2025년","updated":"2026-11-18","url":"https://www.jobbank.gc.ca/"},"nat":{"nurse":{"median":45.0},"swe":{"median":50.0},"teacher":{"median":45.67},"accountant":{"median":41.67},"truck":{"median":27.97},"chef":{"median":23.0}},"reg":{"nurse":{"NL":{"median":48.1},"PE":{"median":44.0},"NS":{"median":45.11},"NB":{"median":45.0},"QC":{"median":41.0},"ON":{"median":44.0},"MB":{"median":45.0},"SK":{"median":48.0},"AB":{"median":50.0},"BC":{"median":51.0},"YT":{"median":63.76},"NT":{"median":62.0},"NU":{"median":60.0}},"swe":{"NL":{"median":43.96},"PE":{"median":43.27},"NS":{"median":45.0},"NB":{"median":45.66},"QC":{"median":47.12},"ON":{"median":51.28},"MB":{"median":42.31},"SK":{"median":45.0},"AB":{"median":48.08},"BC":{"median":55.29}},"teacher":{"NL":{"median":46.14},"PE":{"median":43.27},"NS":{"median":42.79},"NB":{"median":38.46},"QC":{"median":47.44},"ON":{"median":48.08},"MB":{"median":43.27},"SK":{"median":42.86},"AB":{"median":41.35},"BC":{"median":44.23},"YT":{"median":56.29},"NT":{"median":63.26},"NU":{"median":54.27}},"accountant":{"NL":{"median":43.84},"PE":{"median":38.46},"NS":{"median":37.26},"NB":{"median":36.92},"QC":{"median":41.21},"ON":{"median":42.31},"MB":{"median":37.72},"SK":{"median":42.31},"AB":{"median":45.33},"BC":{"median":41.21},"YT":{"median":49.19},"NT":{"median":54.0},"NU":{"median":68.25}},"truck":{"NL":{"median":25.0},"PE":{"median":25.0},"NS":{"median":25.0},"NB":{"median":24.5},"QC":{"median":27.0},"ON":{"median":27.0},"MB":{"median":25.0},"SK":{"median":28.0},"AB":{"median":31.0},"BC":{"median":32.0},"YT":{"median":36.78},"NT":{"median":33.5},"NU":{"median":30.0}},"chef":{"NL":{"median":22.0},"PE":{"median":22.5},"NS":{"median":21.0},"NB":{"median":18.0},"QC":{"median":25.0},"ON":{"median":22.0},"MB":{"median":22.07},"SK":{"median":20.0},"AB":{"median":23.0},"BC":{"median":24.5},"YT":{"median":27.62},"NT":{"median":30.38}}}},{"code":"AU","ko":"호주","en":"Australia","flag":"🇦🇺","currency":"AUD","sym":"A$","unit":"주급","stat":"중위","regions":[{"id":"ALL","ko":"전국","en":"Australia"}],"src":{"org":"Australian Bureau of Statistics (ABS) · Jobs and Skills Australia","survey":"Survey of Employee Earnings and Hours, May 2025 (full-time non-managerial)","ref":"2025년 5월 기준","updated":"2026-01-23","url":"https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles"},"nat":{"nurse":{"median":2192,"hourly":57},"swe":{"median":2537,"hourly":67},"teacher":{"median":2226,"hourly":60},"accountant":{"median":2003,"hourly":53},"truck":{"median":1960,"hourly":42},"chef":{"median":1423,"hourly":37}},"reg":{}},{"code":"JP","ko":"일본","en":"Japan","flag":"🇯🇵","currency":"JPY","sym":"¥","unit":"월급","stat":"평균","regions":[{"id":"北海道","ko":"홋카이도","en":"北海道"},{"id":"青森県","ko":"아오모리","en":"青森県"},{"id":"岩手県","ko":"이와테","en":"岩手県"},{"id":"宮城県","ko":"미야기","en":"宮城県"},{"id":"秋田県","ko":"아키타","en":"秋田県"},{"id":"山形県","ko":"야마가타","en":"山形県"},{"id":"福島県","ko":"후쿠시마","en":"福島県"},{"id":"茨城県","ko":"이바라키","en":"茨城県"},{"id":"栃木県","ko":"도치기","en":"栃木県"},{"id":"群馬県","ko":"군마","en":"群馬県"},{"id":"埼玉県","ko":"사이타마","en":"埼玉県"},{"id":"千葉県","ko":"지바","en":"千葉県"},{"id":"東京都","ko":"도쿄","en":"東京都"},{"id":"神奈川県","ko":"가나가와","en":"神奈川県"},{"id":"新潟県","ko":"니가타","en":"新潟県"},{"id":"富山県","ko":"도야마","en":"富山県"},{"id":"石川県","ko":"이시카와","en":"石川県"},{"id":"福井県","ko":"후쿠이","en":"福井県"},{"id":"山梨県","ko":"야마나시","en":"山梨県"},{"id":"長野県","ko":"나가노","en":"長野県"},{"id":"岐阜県","ko":"기후","en":"岐阜県"},{"id":"静岡県","ko":"시즈오카","en":"静岡県"},{"id":"愛知県","ko":"아이치","en":"愛知県"},{"id":"三重県","ko":"미에","en":"三重県"},{"id":"滋賀県","ko":"시가","en":"滋賀県"},{"id":"京都府","ko":"교토","en":"京都府"},{"id":"大阪府","ko":"오사카","en":"大阪府"},{"id":"兵庫県","ko":"효고","en":"兵庫県"},{"id":"奈良県","ko":"나라","en":"奈良県"},{"id":"和歌山県","ko":"와카야마","en":"和歌山県"},{"id":"鳥取県","ko":"돗토리","en":"鳥取県"},{"id":"島根県","ko":"시마네","en":"島根県"},{"id":"岡山県","ko":"오카야마","en":"岡山県"},{"id":"広島県","ko":"히로시마","en":"広島県"},{"id":"山口県","ko":"야마구치","en":"山口県"},{"id":"徳島県","ko":"도쿠시마","en":"徳島県"},{"id":"香川県","ko":"가가와","en":"香川県"},{"id":"愛媛県","ko":"에히메","en":"愛媛県"},{"id":"高知県","ko":"고치","en":"高知県"},{"id":"福岡県","ko":"후쿠오카","en":"福岡県"},{"id":"佐賀県","ko":"사가","en":"佐賀県"},{"id":"長崎県","ko":"나가사키","en":"長崎県"},{"id":"熊本県","ko":"구마모토","en":"熊本県"},{"id":"大分県","ko":"오이타","en":"大分県"},{"id":"宮崎県","ko":"미야자키","en":"宮崎県"},{"id":"鹿児島県","ko":"가고시마","en":"鹿児島県"},{"id":"沖縄県","ko":"오키나와","en":"沖縄県"}],"src":{"org":"후생노동성(厚生労働省)","survey":"令和7年賃金構造基本統計調査 (一般労働者・男女計・産業計)","ref":"2025년 6월 급여 / 상여 2024년","updated":"2026-03-24","url":"https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/index.html"},"nat":{"nurse":{"monthly":365900,"bonus":856400},"swe":{"monthly":390800,"bonus":1095100},"teacher":{"monthly":461400,"bonus":1814900},"accountant":{"monthly":571300,"bonus":1252500},"truck":{"monthly":386900,"bonus":429600},"chef":{"monthly":286600,"bonus":351600}},"reg":{"nurse":{"東京都":{"monthly":407800},"滋賀県":{"monthly":394100},"奈良県":{"monthly":389100},"山梨県":{"monthly":386600},"神奈川県":{"monthly":384200},"京都府":{"monthly":383200},"埼玉県":{"monthly":380600},"大阪府":{"monthly":380500},"千葉県":{"monthly":376700},"茨城県":{"monthly":371900},"静岡県":{"monthly":371800},"愛知県":{"monthly":371400},"香川県":{"monthly":371200},"兵庫県":{"monthly":366800},"栃木県":{"monthly":365300},"島根県":{"monthly":364800},"岡山県":{"monthly":364000},"和歌山県":{"monthly":362700},"岐阜県":{"monthly":361000},"石川県":{"monthly":360900},"長野県":{"monthly":359300},"群馬県":{"monthly":357500},"三重県":{"monthly":356900},"徳島県":{"monthly":356000},"鹿児島県":{"monthly":355300},"広島県":{"monthly":355000},"鳥取県":{"monthly":352600},"宮城県":{"monthly":350500},"富山県":{"monthly":348600},"山口県":{"monthly":346900},"沖縄県":{"monthly":345900},"秋田県":{"monthly":345000},"新潟県":{"monthly":342800},"熊本県":{"monthly":340100},"福井県":{"monthly":338700},"福岡県":{"monthly":338000},"大分県":{"monthly":331000},"山形県":{"monthly":330800},"愛媛県":{"monthly":330400},"福島県":{"monthly":328700},"長崎県":{"monthly":326200},"佐賀県":{"monthly":321400},"高知県":{"monthly":318300},"岩手県":{"monthly":317100},"青森県":{"monthly":313300},"宮崎県":{"monthly":307900}},"swe":{"京都府":{"monthly":405200},"神奈川県":{"monthly":403500},"千葉県":{"monthly":403000},"東京都":{"monthly":402200},"兵庫県":{"monthly":400100},"山梨県":{"monthly":396400},"愛知県":{"monthly":392500},"熊本県":{"monthly":385500},"福井県":{"monthly":380900},"大阪府":{"monthly":377500},"三重県":{"monthly":376200},"奈良県":{"monthly":375400},"石川県":{"monthly":374200},"広島県":{"monthly":373700},"滋賀県":{"monthly":371700},"徳島県":{"monthly":368000},"埼玉県":{"monthly":366900},"和歌山県":{"monthly":361500},"群馬県":{"monthly":357300},"栃木県":{"monthly":357000},"福岡県":{"monthly":356100},"岡山県":{"monthly":351900},"愛媛県":{"monthly":348300},"佐賀県":{"monthly":347500},"静岡県":{"monthly":345700},"岩手県":{"monthly":345300},"山口県":{"monthly":337000},"長崎県":{"monthly":336500},"長野県":{"monthly":336100},"宮城県":{"monthly":336000},"香川県":{"monthly":335200},"大分県":{"monthly":334000},"山形県":{"monthly":332800},"宮崎県":{"monthly":330200},"岐阜県":{"monthly":327700},"沖縄県":{"monthly":327700},"富山県":{"monthly":323700},"秋田県":{"monthly":323000},"青森県":{"monthly":321300},"新潟県":{"monthly":321200},"茨城県":{"monthly":321100},"鹿児島県":{"monthly":320000},"福島県":{"monthly":319800},"高知県":{"monthly":318600},"鳥取県":{"monthly":313300},"島根県":{"monthly":303900}},"teacher":{"愛知県":{"monthly":528700},"東京都":{"monthly":505800},"神奈川県":{"monthly":500900},"滋賀県":{"monthly":492800},"大阪府":{"monthly":486000},"千葉県":{"monthly":483800},"島根県":{"monthly":472900},"京都府":{"monthly":472300},"兵庫県":{"monthly":460400},"埼玉県":{"monthly":450500},"奈良県":{"monthly":448500},"茨城県":{"monthly":443800},"山口県":{"monthly":438300},"高知県":{"monthly":434300},"群馬県":{"monthly":433700},"和歌山県":{"monthly":432800},"広島県":{"monthly":431500},"長崎県":{"monthly":428500},"石川県":{"monthly":420400},"秋田県":{"monthly":417400},"山梨県":{"monthly":411500},"長野県":{"monthly":402500},"静岡県":{"monthly":399100},"宮城県":{"monthly":389600},"岐阜県":{"monthly":387700},"岩手県":{"monthly":386900},"三重県":{"monthly":385700},"徳島県":{"monthly":381900},"佐賀県":{"monthly":376600},"沖縄県":{"monthly":371500},"熊本県":{"monthly":370400},"岡山県":{"monthly":363200},"福岡県":{"monthly":360100},"大分県":{"monthly":355800},"愛媛県":{"monthly":340200},"福島県":{"monthly":339400},"香川県":{"monthly":315800},"鳥取県":{"monthly":289900},"宮崎県":{"monthly":284400}},"accountant":{"沖縄県":{"monthly":1488000},"石川県":{"monthly":900000},"栃木県":{"monthly":896100},"東京都":{"monthly":739000},"三重県":{"monthly":666300},"広島県":{"monthly":610700},"鹿児島県":{"monthly":589100},"大阪府":{"monthly":574000},"山梨県":{"monthly":572600},"福島県":{"monthly":542200},"岩手県":{"monthly":521500},"長野県":{"monthly":512700},"愛知県":{"monthly":504700},"福岡県":{"monthly":502300},"大分県":{"monthly":500000},"島根県":{"monthly":499900},"佐賀県":{"monthly":497100},"和歌山県":{"monthly":493700},"静岡県":{"monthly":461400},"神奈川県":{"monthly":451200},"奈良県":{"monthly":450000},"茨城県":{"monthly":438800},"山形県":{"monthly":418400},"埼玉県":{"monthly":413400},"岡山県":{"monthly":403900},"長崎県":{"monthly":402000},"岐阜県":{"monthly":390400},"京都府":{"monthly":388000},"富山県":{"monthly":374700},"鳥取県":{"monthly":367000},"群馬県":{"monthly":345600},"熊本県":{"monthly":293100},"宮城県":{"monthly":282200},"秋田県":{"monthly":263100},"新潟県":{"monthly":262100}},"truck":{"兵庫県":{"monthly":461900},"千葉県":{"monthly":448000},"神奈川県":{"monthly":419800},"大阪府":{"monthly":419300},"広島県":{"monthly":417500},"滋賀県":{"monthly":415600},"京都府":{"monthly":415600},"岡山県":{"monthly":413300},"奈良県":{"monthly":410800},"石川県":{"monthly":407700},"東京都":{"monthly":407500},"愛知県":{"monthly":406100},"群馬県":{"monthly":399600},"三重県":{"monthly":396800},"栃木県":{"monthly":395300},"静岡県":{"monthly":393800},"茨城県":{"monthly":392200},"山梨県":{"monthly":389400},"山口県":{"monthly":386100},"岐阜県":{"monthly":380400},"福井県":{"monthly":378600},"埼玉県":{"monthly":378400},"和歌山県":{"monthly":377800},"徳島県":{"monthly":375800},"新潟県":{"monthly":375300},"長野県":{"monthly":372300},"香川県":{"monthly":368100},"富山県":{"monthly":363000},"鳥取県":{"monthly":358600},"福島県":{"monthly":358400},"愛媛県":{"monthly":352600},"宮城県":{"monthly":351300},"福岡県":{"monthly":347400},"青森県":{"monthly":346200},"宮崎県":{"monthly":342800},"佐賀県":{"monthly":342700},"大分県":{"monthly":340800},"熊本県":{"monthly":338200},"高知県":{"monthly":333700},"長崎県":{"monthly":333600},"岩手県":{"monthly":318900},"秋田県":{"monthly":317800},"島根県":{"monthly":306600},"鹿児島県":{"monthly":303000},"山形県":{"monthly":299200},"沖縄県":{"monthly":240600}},"chef":{"東京都":{"monthly":342500},"神奈川県":{"monthly":329600},"京都府":{"monthly":307400},"滋賀県":{"monthly":295500},"大阪府":{"monthly":294200},"静岡県":{"monthly":291900},"埼玉県":{"monthly":291000},"群馬県":{"monthly":290700},"愛知県":{"monthly":289900},"石川県":{"monthly":286100},"長野県":{"monthly":285800},"千葉県":{"monthly":285700},"栃木県":{"monthly":285200},"奈良県":{"monthly":281000},"岐阜県":{"monthly":280500},"兵庫県":{"monthly":279100},"三重県":{"monthly":278600},"香川県":{"monthly":275600},"富山県":{"monthly":274800},"福井県":{"monthly":267100},"茨城県":{"monthly":265800},"山梨県":{"monthly":265500},"和歌山県":{"monthly":263000},"徳島県":{"monthly":259500},"福岡県":{"monthly":258600},"福島県":{"monthly":257700},"山口県":{"monthly":257500},"大分県":{"monthly":257100},"沖縄県":{"monthly":255900},"岡山県":{"monthly":253300},"熊本県":{"monthly":250100},"岩手県":{"monthly":249600},"鹿児島県":{"monthly":248100},"鳥取県":{"monthly":248000},"島根県":{"monthly":247400},"佐賀県":{"monthly":247400},"山形県":{"monthly":244900},"広島県":{"monthly":244700},"愛媛県":{"monthly":243900},"宮城県":{"monthly":243500},"長崎県":{"monthly":239700},"新潟県":{"monthly":236100},"秋田県":{"monthly":232900},"高知県":{"monthly":231400},"宮崎県":{"monthly":229900},"青森県":{"monthly":221400}}}}],"occupations":[{"id":"nurse","ko":"간호사","en":"Registered nurse","icon":"🩺","map":{"US":"Registered Nurses (29-1141)","KR":"간호사","UK":"Nursing professionals (SOC 223)","CA":"Registered nurses and registered psychiatric nurses (NOC 31301)","AU":"Registered Nurses (ANZSCO 2544)","JP":"看護師"}},{"id":"swe","ko":"소프트웨어 개발자","en":"Software developer","icon":"💻","map":{"US":"Software Developers (15-1252)","KR":"응용 소프트웨어 개발자","UK":"Programmers and software development professionals (SOC 2134)","CA":"Software developers and programmers (NOC 21232)","AU":"Software and Applications Programmers (ANZSCO 2613)","JP":"ソフトウェア作成者"}},{"id":"teacher","ko":"초등교사","en":"Primary school teacher","icon":"🏫","map":{"US":"Elementary School Teachers (25-2021)","KR":"초등학교 교사","UK":"Primary education teaching professionals (SOC 2314)","CA":"Elementary school and kindergarten teachers (NOC 41221)","AU":"Primary School Teachers (ANZSCO 2412)","JP":"小・中学校教員"}},{"id":"accountant","ko":"회계사","en":"Accountant","icon":"📊","map":{"US":"Accountants and Auditors (13-2011)","KR":"회계사","UK":"Chartered and certified accountants (SOC 2421)","CA":"Financial auditors and accountants (NOC 11100)","AU":"Accountants (ANZSCO 2211)","JP":"公認会計士，税理士"}},{"id":"truck","ko":"트럭 운전사","en":"Truck driver","icon":"🚚","map":{"US":"Heavy and Tractor-trailer Truck Drivers (53-3032)","KR":"화물차 및 특수차 운전원","UK":"Large goods vehicle drivers (SOC 8211)","CA":"Transport truck drivers (NOC 73300)","AU":"Truck Drivers (ANZSCO 7331)","JP":"営業用大型貨物自動車運転者"}},{"id":"chef","ko":"요리사(셰프)","en":"Chef","icon":"🍳","map":{"US":"Chefs and Head Cooks (35-1011)","KR":"한식 조리사","UK":"Chefs (SOC 5434)","CA":"Chefs (NOC 62200)","AU":"Chefs (ANZSCO 3513)","JP":"飲食物調理従事者"}}]};
+const D = {"countries":[{"code":"US","ko":"미국","en":"United States","flag":"🇺🇸","currency":"USD","sym":"$","unit":"연봉","stat":"평균","regions":[{"id":"AL","ko":"앨라배마","en":"Alabama"},{"id":"AK","ko":"알래스카","en":"Alaska"},{"id":"AZ","ko":"애리조나","en":"Arizona"},{"id":"AR","ko":"아칸소","en":"Arkansas"},{"id":"CA","ko":"캘리포니아","en":"California"},{"id":"CO","ko":"콜로라도","en":"Colorado"},{"id":"CT","ko":"코네티컷","en":"Connecticut"},{"id":"DE","ko":"델라웨어","en":"Delaware"},{"id":"DC","ko":"워싱턴 D.C.","en":"District of Columbia"},{"id":"FL","ko":"플로리다","en":"Florida"},{"id":"GA","ko":"조지아","en":"Georgia"},{"id":"HI","ko":"하와이","en":"Hawaii"},{"id":"ID","ko":"아이다호","en":"Idaho"},{"id":"IL","ko":"일리노이","en":"Illinois"},{"id":"IN","ko":"인디애나","en":"Indiana"},{"id":"IA","ko":"아이오와","en":"Iowa"},{"id":"KS","ko":"캔자스","en":"Kansas"},{"id":"KY","ko":"켄터키","en":"Kentucky"},{"id":"LA","ko":"루이지애나","en":"Louisiana"},{"id":"ME","ko":"메인","en":"Maine"},{"id":"MD","ko":"메릴랜드","en":"Maryland"},{"id":"MA","ko":"매사추세츠","en":"Massachusetts"},{"id":"MI","ko":"미시간","en":"Michigan"},{"id":"MN","ko":"미네소타","en":"Minnesota"},{"id":"MS","ko":"미시시피","en":"Mississippi"},{"id":"MO","ko":"미주리","en":"Missouri"},{"id":"MT","ko":"몬태나","en":"Montana"},{"id":"NE","ko":"네브래스카","en":"Nebraska"},{"id":"NV","ko":"네바다","en":"Nevada"},{"id":"NH","ko":"뉴햄프셔","en":"New Hampshire"},{"id":"NJ","ko":"뉴저지","en":"New Jersey"},{"id":"NM","ko":"뉴멕시코","en":"New Mexico"},{"id":"NY","ko":"뉴욕","en":"New York"},{"id":"NC","ko":"노스캐롤라이나","en":"North Carolina"},{"id":"ND","ko":"노스다코타","en":"North Dakota"},{"id":"OH","ko":"오하이오","en":"Ohio"},{"id":"OK","ko":"오클라호마","en":"Oklahoma"},{"id":"OR","ko":"오리건","en":"Oregon"},{"id":"PA","ko":"펜실베이니아","en":"Pennsylvania"},{"id":"RI","ko":"로드아일랜드","en":"Rhode Island"},{"id":"SC","ko":"사우스캐롤라이나","en":"South Carolina"},{"id":"SD","ko":"사우스다코타","en":"South Dakota"},{"id":"TN","ko":"테네시","en":"Tennessee"},{"id":"TX","ko":"텍사스","en":"Texas"},{"id":"UT","ko":"유타","en":"Utah"},{"id":"VT","ko":"버몬트","en":"Vermont"},{"id":"VA","ko":"버지니아","en":"Virginia"},{"id":"WA","ko":"워싱턴","en":"Washington"},{"id":"WV","ko":"웨스트버지니아","en":"West Virginia"},{"id":"WI","ko":"위스콘신","en":"Wisconsin"},{"id":"WY","ko":"와이오밍","en":"Wyoming"}],"src":{"org":"U.S. Bureau of Labor Statistics (BLS)","survey":"Occupational Employment and Wage Statistics (OEWS)","ref":"2025년 5월 기준","updated":"2026-05-15","url":"https://www.bls.gov/oes/"},"nat":{"nurse":{"mean":101420,"median":97550},"swe":{"mean":148100,"median":135980},"teacher":{"mean":72650,"median":63970},"accountant":{"mean":94750,"median":83680},"truck":{"mean":59710,"median":58640},"chef":{"mean":66700,"median":62470}},"reg":{"nurse":{"AL":{"mean":77020.0},"AK":{"mean":114870.0},"AZ":{"mean":99730.0},"AR":{"mean":81520.0},"CA":{"mean":150280.0},"CO":{"mean":99370.0},"CT":{"mean":105250.0},"DE":{"mean":99460.0},"DC":{"mean":106980.0},"FL":{"mean":90650.0},"GA":{"mean":95080.0},"HI":{"mean":124340.0},"ID":{"mean":92710.0},"IL":{"mean":94360.0},"IN":{"mean":89150.0},"IA":{"mean":80540.0},"KS":{"mean":82360.0},"KY":{"mean":86140.0},"LA":{"mean":84190.0},"ME":{"mean":91700.0},"MD":{"mean":99010.0},"MA":{"mean":117960.0},"MI":{"mean":94300.0},"MN":{"mean":103420.0},"MS":{"mean":78950.0},"MO":{"mean":85900.0},"MT":{"mean":91510.0},"NE":{"mean":88330.0},"NV":{"mean":105710.0},"NH":{"mean":97900.0},"NJ":{"mean":110100.0},"NM":{"mean":95290.0},"NY":{"mean":113440.0},"NC":{"mean":90470.0},"ND":{"mean":83600.0},"OH":{"mean":87730.0},"OK":{"mean":85060.0},"OR":{"mean":123140.0},"PA":{"mean":94020.0},"RI":{"mean":101260.0},"SC":{"mean":87670.0},"SD":{"mean":77140.0},"TN":{"mean":85390.0},"TX":{"mean":95380.0},"UT":{"mean":90950.0},"VT":{"mean":96650.0},"VA":{"mean":93850.0},"WA":{"mean":121540.0},"WV":{"mean":86970.0},"WI":{"mean":94690.0},"WY":{"mean":88600.0}},"swe":{"AL":{"mean":122840.0},"AZ":{"mean":132530.0},"AR":{"mean":109590.0},"CA":{"mean":186770.0},"CO":{"mean":150940.0},"CT":{"mean":141260.0},"DE":{"mean":138110.0},"DC":{"mean":144430.0},"FL":{"mean":137010.0},"GA":{"mean":132150.0},"HI":{"mean":134600.0},"ID":{"mean":134370.0},"IL":{"mean":136540.0},"IN":{"mean":113980.0},"IA":{"mean":118780.0},"KS":{"mean":116560.0},"KY":{"mean":120730.0},"LA":{"mean":108270.0},"ME":{"mean":129040.0},"MD":{"mean":151560.0},"MA":{"mean":161730.0},"MI":{"mean":122720.0},"MN":{"mean":127530.0},"MS":{"mean":99840.0},"MO":{"mean":123810.0},"MT":{"mean":133550.0},"NE":{"mean":115590.0},"NV":{"mean":137350.0},"NH":{"mean":144530.0},"NJ":{"mean":143800.0},"NM":{"mean":126620.0},"NY":{"mean":163820.0},"NC":{"mean":136940.0},"ND":{"mean":107000.0},"OH":{"mean":119860.0},"OK":{"mean":118510.0},"OR":{"mean":149060.0},"PA":{"mean":128110.0},"RI":{"mean":129080.0},"SC":{"mean":136240.0},"SD":{"mean":104790.0},"TN":{"mean":120560.0},"TX":{"mean":136450.0},"UT":{"mean":129860.0},"VT":{"mean":136100.0},"VA":{"mean":146340.0},"WA":{"mean":171040.0},"WV":{"mean":118410.0},"WI":{"mean":122620.0},"WY":{"mean":123360.0}},"teacher":{"AL":{"mean":59590.0},"AK":{"mean":78580.0},"AZ":{"mean":58920.0},"AR":{"mean":56210.0},"CA":{"mean":95670.0},"CO":{"mean":70110.0},"CT":{"mean":83380.0},"DE":{"mean":73230.0},"DC":{"mean":93910.0},"FL":{"mean":59530.0},"GA":{"mean":70720.0},"HI":{"mean":70670.0},"ID":{"mean":60940.0},"IL":{"mean":74630.0},"IN":{"mean":60850.0},"IA":{"mean":59110.0},"KS":{"mean":56730.0},"KY":{"mean":59870.0},"LA":{"mean":58170.0},"ME":{"mean":65930.0},"MD":{"mean":80090.0},"MA":{"mean":88720.0},"MI":{"mean":69000.0},"MN":{"mean":74790.0},"MS":{"mean":52300.0},"MO":{"mean":56730.0},"MT":{"mean":58150.0},"NE":{"mean":63730.0},"NV":{"mean":65840.0},"NH":{"mean":69930.0},"NJ":{"mean":82120.0},"NM":{"mean":72170.0},"NY":{"mean":93400.0},"NC":{"mean":54070.0},"ND":{"mean":59140.0},"OH":{"mean":72740.0},"OK":{"mean":52320.0},"OR":{"mean":74370.0},"PA":{"mean":75780.0},"RI":{"mean":79660.0},"SC":{"mean":62210.0},"SD":{"mean":52680.0},"TN":{"mean":59850.0},"TX":{"mean":61890.0},"UT":{"mean":73630.0},"VT":{"mean":68410.0},"VA":{"mean":71540.0},"WA":{"mean":97970.0},"WV":{"mean":54890.0},"WI":{"mean":65960.0},"WY":{"mean":63630.0}},"accountant":{"AL":{"mean":81080.0},"AK":{"mean":90350.0},"AZ":{"mean":88400.0},"AR":{"mean":76980.0},"CA":{"mean":103760.0},"CO":{"mean":103150.0},"CT":{"mean":101810.0},"DE":{"mean":97930.0},"DC":{"mean":122680.0},"FL":{"mean":88210.0},"GA":{"mean":93640.0},"HI":{"mean":79300.0},"ID":{"mean":79940.0},"IL":{"mean":88910.0},"IN":{"mean":84000.0},"IA":{"mean":83640.0},"KS":{"mean":86130.0},"KY":{"mean":80790.0},"LA":{"mean":79130.0},"ME":{"mean":84880.0},"MD":{"mean":98210.0},"MA":{"mean":107170.0},"MI":{"mean":86990.0},"MN":{"mean":94060.0},"MS":{"mean":77680.0},"MO":{"mean":83180.0},"MT":{"mean":82750.0},"NE":{"mean":77660.0},"NV":{"mean":89310.0},"NH":{"mean":92570.0},"NJ":{"mean":110590.0},"NM":{"mean":84320.0},"NY":{"mean":114070.0},"NC":{"mean":93810.0},"ND":{"mean":80090.0},"OH":{"mean":88280.0},"OK":{"mean":91350.0},"OR":{"mean":93870.0},"PA":{"mean":86070.0},"RI":{"mean":99880.0},"SC":{"mean":85390.0},"SD":{"mean":85030.0},"TN":{"mean":82260.0},"TX":{"mean":90370.0},"UT":{"mean":87700.0},"VT":{"mean":85280.0},"VA":{"mean":100660.0},"WA":{"mean":102700.0},"WV":{"mean":78020.0},"WI":{"mean":87870.0},"WY":{"mean":83820.0}},"truck":{"AL":{"mean":56230.0},"AK":{"mean":69520.0},"AZ":{"mean":58870.0},"AR":{"mean":57390.0},"CA":{"mean":62020.0},"CO":{"mean":63650.0},"CT":{"mean":61980.0},"DE":{"mean":57380.0},"DC":{"mean":67710.0},"FL":{"mean":54850.0},"GA":{"mean":57780.0},"HI":{"mean":60850.0},"ID":{"mean":59160.0},"IL":{"mean":62430.0},"IN":{"mean":60950.0},"IA":{"mean":60070.0},"KS":{"mean":60480.0},"KY":{"mean":59870.0},"LA":{"mean":51930.0},"ME":{"mean":55980.0},"MD":{"mean":60590.0},"MA":{"mean":63570.0},"MI":{"mean":56370.0},"MN":{"mean":63630.0},"MS":{"mean":55910.0},"MO":{"mean":56830.0},"MT":{"mean":59180.0},"NE":{"mean":60070.0},"NV":{"mean":65010.0},"NH":{"mean":60600.0},"NJ":{"mean":66770.0},"NM":{"mean":53100.0},"NY":{"mean":65780.0},"NC":{"mean":55810.0},"ND":{"mean":63330.0},"OH":{"mean":60660.0},"OK":{"mean":57670.0},"OR":{"mean":64080.0},"PA":{"mean":59640.0},"RI":{"mean":59660.0},"SC":{"mean":55680.0},"SD":{"mean":58550.0},"TN":{"mean":60440.0},"TX":{"mean":57990.0},"UT":{"mean":60900.0},"VT":{"mean":61100.0},"VA":{"mean":57770.0},"WA":{"mean":68230.0},"WV":{"mean":52440.0},"WI":{"mean":58890.0},"WY":{"mean":63180.0}},"chef":{"AL":{"mean":63720.0},"AK":{"mean":59430.0},"AZ":{"mean":60330.0},"AR":{"mean":53820.0},"CA":{"mean":69130.0},"CO":{"mean":70320.0},"CT":{"mean":69680.0},"DE":{"mean":66590.0},"DC":{"mean":79660.0},"FL":{"mean":61720.0},"GA":{"mean":70450.0},"HI":{"mean":80720.0},"ID":{"mean":57390.0},"IL":{"mean":62810.0},"IN":{"mean":55060.0},"IA":{"mean":52840.0},"KS":{"mean":60930.0},"KY":{"mean":55770.0},"LA":{"mean":52820.0},"ME":{"mean":61540.0},"MD":{"mean":65930.0},"MA":{"mean":73420.0},"MI":{"mean":62460.0},"MN":{"mean":66910.0},"MS":{"mean":56910.0},"MO":{"mean":66640.0},"MT":{"mean":61580.0},"NE":{"mean":66990.0},"NV":{"mean":67380.0},"NH":{"mean":66530.0},"NJ":{"mean":72930.0},"NM":{"mean":67080.0},"NY":{"mean":74840.0},"NC":{"mean":63960.0},"ND":{"mean":68520.0},"OH":{"mean":61220.0},"OK":{"mean":57190.0},"OR":{"mean":67510.0},"PA":{"mean":67890.0},"RI":{"mean":84860.0},"SC":{"mean":70780.0},"SD":{"mean":47900.0},"TN":{"mean":70710.0},"TX":{"mean":59350.0},"UT":{"mean":58880.0},"VT":{"mean":68130.0},"VA":{"mean":65320.0},"WA":{"mean":74670.0},"WV":{"mean":64600.0},"WI":{"mean":64210.0},"WY":{"mean":74570.0}}}},{"code":"KR","ko":"한국","en":"South Korea","flag":"🇰🇷","currency":"KRW","sym":"₩","unit":"월급","stat":"평균","regions":[{"id":"서울","ko":"서울특별시","en":"Seoul","q":["서울특별시","서울시","seoul"]},{"id":"부산","ko":"부산광역시","en":"Busan","q":["부산광역시","부산시","busan"]},{"id":"대구","ko":"대구광역시","en":"Daegu","q":["대구광역시","대구시","daegu"]},{"id":"인천","ko":"인천광역시","en":"Incheon","q":["인천광역시","인천시","incheon"]},{"id":"광주","ko":"광주광역시","en":"Gwangju","q":["광주광역시","광주시","gwangju"]},{"id":"대전","ko":"대전광역시","en":"Daejeon","q":["대전광역시","대전시","daejeon"]},{"id":"울산","ko":"울산광역시","en":"Ulsan","q":["울산광역시","울산시","ulsan"]},{"id":"세종","ko":"세종특별자치시","en":"Sejong","q":["세종특별자치시","세종시","sejong"]},{"id":"경기","ko":"경기도","en":"Gyeonggi","q":["경기도","경기","gyeonggi"]},{"id":"강원","ko":"강원특별자치도","en":"Gangwon","q":["강원특별자치도","강원도","gangwon"]},{"id":"충북","ko":"충청북도","en":"North Chungcheong","q":["충청북도","충북","chungcheongbukdo","north chungcheong"]},{"id":"충남","ko":"충청남도","en":"South Chungcheong","q":["충청남도","충남","chungcheongnamdo","south chungcheong"]},{"id":"전북","ko":"전북특별자치도","en":"North Jeolla","q":["전북특별자치도","전라북도","전북","jeollabukdo","north jeolla"]},{"id":"전남","ko":"전라남도","en":"South Jeolla","q":["전라남도","전남","jeollanamdo","south jeolla"]},{"id":"경북","ko":"경상북도","en":"North Gyeongsang","q":["경상북도","경북","gyeongsangbukdo","north gyeongsang"]},{"id":"경남","ko":"경상남도","en":"South Gyeongsang","q":["경상남도","경남","gyeongsangnamdo","south gyeongsang"]},{"id":"제주","ko":"제주특별자치도","en":"Jeju","q":["제주특별자치도","제주도","jeju"]}],"src":{"org":"고용노동부·한국고용정보원 임금직업포털(워크피디아)","survey":"고용보험 월평균보수총액","ref":"2025년 보수 신고 기준","updated":"2026-12-11 (조회)","url":"https://www.wagework.go.kr/"},"nat":{"nurse":{"monthly":333},"swe":{"monthly":392},"teacher":{"monthly":332},"accountant":{"monthly":373},"truck":{"monthly":335},"chef":{"monthly":273}},"reg":{},"regAll":{"서울":{"monthly":485.2},"부산":{"monthly":374.1},"대구":{"monthly":358.3},"인천":{"monthly":389.9},"광주":{"monthly":356.7},"대전":{"monthly":385.0},"울산":{"monthly":454.5},"세종":{"monthly":422.4},"경기":{"monthly":430.9},"강원":{"monthly":356.1},"충북":{"monthly":404.3},"충남":{"monthly":442.2},"전북":{"monthly":352.1},"전남":{"monthly":389.8},"경북":{"monthly":400.0},"경남":{"monthly":405.0},"제주":{"monthly":340.8},"ALL":{"monthly":429.4}},"regAllMeta":{"stat":"평균","unit":"월급","label":"상용근로자 1인당 월평균 임금총액","pop":"상용근로자 1인 이상 사업체의 상용근로자 · 세전 · 정액·초과·특별급여 포함","note":"전국 값(4,294천원)은 시도 평균이 아니라 전국 사업체 기준입니다. 직업별 카드의 값(고용보험 보수총액)과는 통계·모집단이 달라 직접 비교할 수 없습니다."},"regAllSrc":{"org":"고용노동부","survey":"2026년 4월 시도별 임금·근로시간조사 (사업체노동력조사 부가조사)","ref":"2026년 4월 기준","updated":"2026-09-30 공표","url":"https://laborstat.moel.go.kr/lsm/bbs/selectBbsDetail.do?bbsId=LSS106&bbsSn=1322&leftMenuId=0010001100&menuId=0010001100116&prdctnId=&selectMenuId=0010001100116&svyOdr=0&sysId=0010001&upperMenuId=0010001100"},"noRegOcc":{"title":"한국은 직업별 임금을 전국 단위로만 공표합니다","body":"<p>고용노동부 「고용형태별노동실태조사」는 직업별 임금을 <b>전국 단위</b>로만 공표합니다. 지역별 임금은 「시도별 임금·근로시간조사」(사업체노동력조사 부가조사)가 <b>시도별</b>로 공표하지만, 직업을 나누지 않고 그 지역 전체 상용근로자의 임금만 제공합니다.</p><p>임금직업포털(워크피디아)의 임금 검색 조건도 사업체 규모·산업·직업·학력·연령·성·근속·경력 8가지로, 지역 조건이 없습니다. 통계청 「지역별고용조사」는 지역별·직업별 <b>취업자 수</b>와 임금 <b>구간별</b> 분포만 공표하고, 지역별 직업별 평균임금은 제공하지 않습니다.</p><p>그래서 이 화면은 선택한 지역의 직업별 임금을 추정하지 않고, <b>전국 직업 임금</b>과 <b>그 지역 전체 임금</b>을 서로 다른 카드로 나누어 보여줍니다.</p>","sources":[{"label":"고용노동부 고용형태별노동실태조사(전국)","url":"https://laborstat.moel.go.kr/hmp/tblInfo/TblInfoList.do?leftMenuId=0010001100101&menuId=0010001100101104&upListVal=118_160&vwCdVal=MT_LTITLE"},{"label":"고용노동부 2026년 4월 시도별 임금·근로시간조사","url":"https://laborstat.moel.go.kr/lsm/bbs/selectBbsDetail.do?bbsId=LSS106&bbsSn=1322&leftMenuId=0010001100&menuId=0010001100116&prdctnId=&selectMenuId=0010001100116&svyOdr=0&sysId=0010001&upperMenuId=0010001100"},{"label":"임금직업포털(워크피디아) 맞춤형 임금정보","url":"https://www.wagework.go.kr/pt/c/a/retrieveCstmWageSrch.do"}]}},{"code":"UK","ko":"영국","en":"United Kingdom","flag":"🇬🇧","currency":"GBP","sym":"£","unit":"연봉","stat":"중위","regions":[{"id":"NE","ko":"노스이스트","en":"North East"},{"id":"NW","ko":"노스웨스트","en":"North West"},{"id":"YH","ko":"요크셔앤더험버","en":"Yorkshire and The Humber"},{"id":"EM","ko":"이스트미들랜즈","en":"East Midlands"},{"id":"WM","ko":"웨스트미들랜즈","en":"West Midlands"},{"id":"EE","ko":"이스트오브잉글랜드","en":"East of England"},{"id":"LDN","ko":"런던","en":"London"},{"id":"SE","ko":"사우스이스트","en":"South East"},{"id":"SW","ko":"사우스웨스트","en":"South West"},{"id":"WLS","ko":"웨일스","en":"Wales"},{"id":"SCT","ko":"스코틀랜드","en":"Scotland"}],"src":{"org":"Office for National Statistics (ONS)","survey":"Annual Survey of Hours and Earnings (ASHE) 2026 provisional, full-time","ref":"2026년 4월 조사(잠정)","updated":"2026-10-22","url":"https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours"},"nat":{"nurse":{"median":44928,"mean":45793.6},"swe":{"median":59862.5,"mean":69120.6},"teacher":{"median":47206.7,"mean":47034.3},"accountant":{"median":50744.7,"mean":54781.8},"truck":{"median":41735.3,"mean":42086.3},"chef":{"median":33333.5,"mean":34766.2}},"reg":{"nurse":{"NE":{"mean":45481.4},"NW":{"mean":46863.7},"YH":{"mean":46466.1},"EM":{"mean":39437.1},"WM":{"mean":41730.9},"SW":{"mean":39101.5},"EE":{"mean":45621},"LDN":{"median":53595.7,"mean":54459.8},"SE":{"median":46571.2,"mean":49496.5},"WLS":{"mean":48593.9},"SCT":{"mean":46239}},"swe":{"NE":{"median":51333.1,"mean":49639.7},"NW":{"median":52134.7,"mean":63573.7},"YH":{"median":48103.5,"mean":54634.8},"EM":{"median":53111.2,"mean":55575.2},"WM":{"median":48228.4,"mean":53821.9},"SW":{"median":50818.5,"mean":56494},"EE":{"median":67192,"mean":74981},"LDN":{"median":78628.9,"mean":90686.6},"SE":{"median":60754.9,"mean":64188.8},"WLS":{"median":54955.9,"mean":58864.1},"SCT":{"median":54261.1,"mean":59928.3}},"teacher":{"NE":{"median":43853.9,"mean":44885},"NW":{"median":44918.9,"mean":45240.2},"YH":{"median":45820.4,"mean":44929.5},"EM":{"median":43202.1,"mean":45939.3},"WM":{"median":43831.9,"mean":42700.2},"SW":{"median":45127.5,"mean":43748.4},"EE":{"median":45352,"mean":45376},"LDN":{"median":51418.5,"mean":53909.9},"SE":{"median":45846.2,"mean":46358.6},"WLS":{"median":51109.5,"mean":48180.7},"SCT":{"median":51755.2,"mean":49885}},"accountant":{"NE":{"mean":51971},"NW":{"mean":51989.1},"YH":{"mean":46844.9},"EM":{"median":43458.3,"mean":42375.9},"WM":{"mean":53173.8},"SW":{"median":50700.8,"mean":52592.2},"EE":{"mean":64570.8},"LDN":{"mean":67385.8},"SE":{"median":57782.1,"mean":60459.9},"WLS":{"mean":40952.7},"SCT":{"mean":45953}},"truck":{"NE":{"median":40512.5,"mean":38776.4},"NW":{"median":44743.2,"mean":43085.2},"YH":{"median":40988.4,"mean":40852.1},"EM":{"median":43198,"mean":43374.8},"WM":{"median":41006.4,"mean":42317.5},"SW":{"median":41190.4,"mean":41944.2},"EE":{"median":42208.5,"mean":43289.4},"LDN":{"median":41388.1,"mean":41562.1},"SE":{"median":41672.4,"mean":41846.2},"WLS":{"median":38490.9,"mean":40225.2},"SCT":{"median":41584,"mean":42971}},"chef":{"NE":{"mean":26976.2},"NW":{"median":33626.7,"mean":33700.8},"YH":{"median":30479.1,"mean":32705.2},"EM":{"median":27679.8,"mean":29232},"WM":{"median":34405.3,"mean":34261.4},"SW":{"median":32136.1,"mean":33973.6},"EE":{"median":32204,"mean":33757.4},"LDN":{"median":38294.3,"mean":38904.2},"SE":{"median":34734.1,"mean":35353.2},"WLS":{"median":32109.2,"mean":33659.6},"SCT":{"median":29298.9,"mean":32214.2}}}},{"code":"CA","ko":"캐나다","en":"Canada","flag":"🇨🇦","currency":"CAD","sym":"C$","unit":"시급","stat":"중위","regions":[{"id":"NL","ko":"뉴펀들랜드래브라도","en":"Newfoundland and Labrador"},{"id":"PE","ko":"프린스에드워드아일랜드","en":"Prince Edward Island"},{"id":"NS","ko":"노바스코샤","en":"Nova Scotia"},{"id":"NB","ko":"뉴브런즈윅","en":"New Brunswick"},{"id":"QC","ko":"퀘벡","en":"Quebec"},{"id":"ON","ko":"온타리오","en":"Ontario"},{"id":"MB","ko":"매니토바","en":"Manitoba"},{"id":"SK","ko":"서스캐처원","en":"Saskatchewan"},{"id":"AB","ko":"앨버타","en":"Alberta"},{"id":"BC","ko":"브리티시컬럼비아","en":"British Columbia"},{"id":"YT","ko":"유콘","en":"Yukon"},{"id":"NT","ko":"노스웨스트 준주","en":"Northwest Territories"},{"id":"NU","ko":"누나부트","en":"Nunavut"}],"src":{"org":"Employment and Social Development Canada, Job Bank","survey":"Job Bank 임금정보(Labour Force Survey 기반)","ref":"2024–2025년","updated":"2026-11-18","url":"https://www.jobbank.gc.ca/"},"nat":{"nurse":{"median":45.0},"swe":{"median":50.0},"teacher":{"median":45.67},"accountant":{"median":41.67},"truck":{"median":27.97},"chef":{"median":23.0}},"reg":{"nurse":{"NL":{"median":48.1},"PE":{"median":44.0},"NS":{"median":45.11},"NB":{"median":45.0},"QC":{"median":41.0},"ON":{"median":44.0},"MB":{"median":45.0},"SK":{"median":48.0},"AB":{"median":50.0},"BC":{"median":51.0},"YT":{"median":63.76},"NT":{"median":62.0},"NU":{"median":60.0}},"swe":{"NL":{"median":43.96},"PE":{"median":43.27},"NS":{"median":45.0},"NB":{"median":45.66},"QC":{"median":47.12},"ON":{"median":51.28},"MB":{"median":42.31},"SK":{"median":45.0},"AB":{"median":48.08},"BC":{"median":55.29}},"teacher":{"NL":{"median":46.14},"PE":{"median":43.27},"NS":{"median":42.79},"NB":{"median":38.46},"QC":{"median":47.44},"ON":{"median":48.08},"MB":{"median":43.27},"SK":{"median":42.86},"AB":{"median":41.35},"BC":{"median":44.23},"YT":{"median":56.29},"NT":{"median":63.26},"NU":{"median":54.27}},"accountant":{"NL":{"median":43.84},"PE":{"median":38.46},"NS":{"median":37.26},"NB":{"median":36.92},"QC":{"median":41.21},"ON":{"median":42.31},"MB":{"median":37.72},"SK":{"median":42.31},"AB":{"median":45.33},"BC":{"median":41.21},"YT":{"median":49.19},"NT":{"median":54.0},"NU":{"median":68.25}},"truck":{"NL":{"median":25.0},"PE":{"median":25.0},"NS":{"median":25.0},"NB":{"median":24.5},"QC":{"median":27.0},"ON":{"median":27.0},"MB":{"median":25.0},"SK":{"median":28.0},"AB":{"median":31.0},"BC":{"median":32.0},"YT":{"median":36.78},"NT":{"median":33.5},"NU":{"median":30.0}},"chef":{"NL":{"median":22.0},"PE":{"median":22.5},"NS":{"median":21.0},"NB":{"median":18.0},"QC":{"median":25.0},"ON":{"median":22.0},"MB":{"median":22.07},"SK":{"median":20.0},"AB":{"median":23.0},"BC":{"median":24.5},"YT":{"median":27.62},"NT":{"median":30.38}}}},{"code":"AU","ko":"호주","en":"Australia","flag":"🇦🇺","currency":"AUD","sym":"A$","unit":"주급","stat":"중위","regions":[{"id":"NSW","ko":"뉴사우스웨일스","en":"New South Wales (NSW)","q":["뉴사우스웨일스","뉴사우스웨일즈","new south wales","nsw"]},{"id":"VIC","ko":"빅토리아","en":"Victoria (VIC)","q":["빅토리아","victoria","vic"]},{"id":"QLD","ko":"퀸즐랜드","en":"Queensland (QLD)","q":["퀸즐랜드","퀸스랜드","queensland","qld"]},{"id":"WA","ko":"서호주","en":"Western Australia (WA)","q":["서호주","웨스턴오스트레일리아","western australia","wa"]},{"id":"SA","ko":"남호주","en":"South Australia (SA)","q":["남호주","사우스오스트레일리아","south australia","sa"]},{"id":"TAS","ko":"태즈메이니아","en":"Tasmania (TAS)","q":["태즈메이니아","테즈메이니아","tasmania","tas"]},{"id":"ACT","ko":"수도 준주","en":"Australian Capital Territory (ACT)","q":["수도준주","캔버라","australian capital territory","canberra","act"]},{"id":"NT","ko":"노던 준주","en":"Northern Territory (NT)","q":["노던준주","노던","northern territory","nt"]}],"src":{"org":"Australian Bureau of Statistics (ABS) · Jobs and Skills Australia","survey":"Survey of Employee Earnings and Hours, May 2025 (full-time non-managerial)","ref":"2025년 5월 기준","updated":"2026-01-23","url":"https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles"},"nat":{"nurse":{"median":2192,"hourly":57},"swe":{"median":2537,"hourly":67},"teacher":{"median":2226,"hourly":60},"accountant":{"median":2003,"hourly":53},"truck":{"median":1960,"hourly":42},"chef":{"median":1423,"hourly":37}},"reg":{},"regAll":{"NSW":{"median":1464},"VIC":{"median":1380},"QLD":{"median":1439},"WA":{"median":1500},"SA":{"median":1300},"TAS":{"median":1300},"ACT":{"median":1600},"NT":{"median":1510},"ALL":{"median":1425}},"regAllMeta":{"stat":"중위","unit":"주급","label":"전체 근로자 주당 중위임금(본업)","pop":"정규·비정규 포함 전체 근로자(파트타임 포함) · 세전","note":"직업별 카드의 값(정규직 비관리직 주당 중위)과는 모집단과 통계가 달라 서로 직접 비교할 수 없습니다."},"regAllSrc":{"org":"Australian Bureau of Statistics (ABS)","survey":"Employee earnings, August 2025 (cat. 6337.0) — Median weekly earnings in main job, by state and territory","ref":"2025년 8월 기준","updated":"2025-12-12 공표","url":"https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/employee-earnings/latest-release"},"noRegOcc":{"title":"호주는 직업 × 주·준주 교차 임금표를 공개하지 않습니다","body":"<p>ABS 「Employee Earnings and Hours」와 「Employee earnings」는 직업별 임금과 주·준주별 임금을 각각 공표하지만, <b>직업 × 주·준주 교차표</b>는 공개 발표자료(data cube)에 없습니다. 세부 교차표는 ABS TableBuilder·마이크로데이터(등록 기관)나 맞춤 자료 요청으로만 얻을 수 있습니다.</p><p>그래서 이 화면은 선택한 주·준주의 직업별 임금을 추정하지 않고, <b>전국 직업 임금</b>(EEH 2025년 5월, 정규직 비관리직 주당 중위)과 <b>그 주·준주 전체 근로자 임금</b>(Employee earnings 2025년 8월, 주당 중위)을 서로 다른 카드로 나누어 보여줍니다.</p>","sources":[{"label":"ABS Employee Earnings and Hours, May 2025","url":"https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/employee-earnings-and-hours-australia/latest-release"},{"label":"ABS Employee earnings, August 2025 — 주·준주별 중위임금","url":"https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/employee-earnings/latest-release"},{"label":"ABS TableBuilder · 마이크로데이터(교차표 제공 경로)","url":"https://www.abs.gov.au/statistics/microdata-tablebuilder/available-microdata-tablebuilder/employee-earnings-and-hours-australia"}]}},{"code":"JP","ko":"일본","en":"Japan","flag":"🇯🇵","currency":"JPY","sym":"¥","unit":"월급","stat":"평균","regions":[{"id":"北海道","ko":"홋카이도","en":"北海道"},{"id":"青森県","ko":"아오모리","en":"青森県"},{"id":"岩手県","ko":"이와테","en":"岩手県"},{"id":"宮城県","ko":"미야기","en":"宮城県"},{"id":"秋田県","ko":"아키타","en":"秋田県"},{"id":"山形県","ko":"야마가타","en":"山形県"},{"id":"福島県","ko":"후쿠시마","en":"福島県"},{"id":"茨城県","ko":"이바라키","en":"茨城県"},{"id":"栃木県","ko":"도치기","en":"栃木県"},{"id":"群馬県","ko":"군마","en":"群馬県"},{"id":"埼玉県","ko":"사이타마","en":"埼玉県"},{"id":"千葉県","ko":"지바","en":"千葉県"},{"id":"東京都","ko":"도쿄","en":"東京都"},{"id":"神奈川県","ko":"가나가와","en":"神奈川県"},{"id":"新潟県","ko":"니가타","en":"新潟県"},{"id":"富山県","ko":"도야마","en":"富山県"},{"id":"石川県","ko":"이시카와","en":"石川県"},{"id":"福井県","ko":"후쿠이","en":"福井県"},{"id":"山梨県","ko":"야마나시","en":"山梨県"},{"id":"長野県","ko":"나가노","en":"長野県"},{"id":"岐阜県","ko":"기후","en":"岐阜県"},{"id":"静岡県","ko":"시즈오카","en":"静岡県"},{"id":"愛知県","ko":"아이치","en":"愛知県"},{"id":"三重県","ko":"미에","en":"三重県"},{"id":"滋賀県","ko":"시가","en":"滋賀県"},{"id":"京都府","ko":"교토","en":"京都府"},{"id":"大阪府","ko":"오사카","en":"大阪府"},{"id":"兵庫県","ko":"효고","en":"兵庫県"},{"id":"奈良県","ko":"나라","en":"奈良県"},{"id":"和歌山県","ko":"와카야마","en":"和歌山県"},{"id":"鳥取県","ko":"돗토리","en":"鳥取県"},{"id":"島根県","ko":"시마네","en":"島根県"},{"id":"岡山県","ko":"오카야마","en":"岡山県"},{"id":"広島県","ko":"히로시마","en":"広島県"},{"id":"山口県","ko":"야마구치","en":"山口県"},{"id":"徳島県","ko":"도쿠시마","en":"徳島県"},{"id":"香川県","ko":"가가와","en":"香川県"},{"id":"愛媛県","ko":"에히메","en":"愛媛県"},{"id":"高知県","ko":"고치","en":"高知県"},{"id":"福岡県","ko":"후쿠오카","en":"福岡県"},{"id":"佐賀県","ko":"사가","en":"佐賀県"},{"id":"長崎県","ko":"나가사키","en":"長崎県"},{"id":"熊本県","ko":"구마모토","en":"熊本県"},{"id":"大分県","ko":"오이타","en":"大分県"},{"id":"宮崎県","ko":"미야자키","en":"宮崎県"},{"id":"鹿児島県","ko":"가고시마","en":"鹿児島県"},{"id":"沖縄県","ko":"오키나와","en":"沖縄県"}],"src":{"org":"후생노동성(厚生労働省)","survey":"令和7年賃金構造基本統計調査 (一般労働者・男女計・産業計)","ref":"2025년 6월 급여 / 상여 2024년","updated":"2026-03-24","url":"https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/index.html"},"nat":{"nurse":{"monthly":365900,"bonus":856400},"swe":{"monthly":390800,"bonus":1095100},"teacher":{"monthly":461400,"bonus":1814900},"accountant":{"monthly":571300,"bonus":1252500},"truck":{"monthly":386900,"bonus":429600},"chef":{"monthly":286600,"bonus":351600}},"reg":{"nurse":{"東京都":{"monthly":407800},"滋賀県":{"monthly":394100},"奈良県":{"monthly":389100},"山梨県":{"monthly":386600},"神奈川県":{"monthly":384200},"京都府":{"monthly":383200},"埼玉県":{"monthly":380600},"大阪府":{"monthly":380500},"千葉県":{"monthly":376700},"茨城県":{"monthly":371900},"静岡県":{"monthly":371800},"愛知県":{"monthly":371400},"香川県":{"monthly":371200},"兵庫県":{"monthly":366800},"栃木県":{"monthly":365300},"島根県":{"monthly":364800},"岡山県":{"monthly":364000},"和歌山県":{"monthly":362700},"岐阜県":{"monthly":361000},"石川県":{"monthly":360900},"長野県":{"monthly":359300},"群馬県":{"monthly":357500},"三重県":{"monthly":356900},"徳島県":{"monthly":356000},"鹿児島県":{"monthly":355300},"広島県":{"monthly":355000},"鳥取県":{"monthly":352600},"宮城県":{"monthly":350500},"富山県":{"monthly":348600},"山口県":{"monthly":346900},"沖縄県":{"monthly":345900},"秋田県":{"monthly":345000},"新潟県":{"monthly":342800},"熊本県":{"monthly":340100},"福井県":{"monthly":338700},"福岡県":{"monthly":338000},"大分県":{"monthly":331000},"山形県":{"monthly":330800},"愛媛県":{"monthly":330400},"福島県":{"monthly":328700},"長崎県":{"monthly":326200},"佐賀県":{"monthly":321400},"高知県":{"monthly":318300},"岩手県":{"monthly":317100},"青森県":{"monthly":313300},"宮崎県":{"monthly":307900}},"swe":{"京都府":{"monthly":405200},"神奈川県":{"monthly":403500},"千葉県":{"monthly":403000},"東京都":{"monthly":402200},"兵庫県":{"monthly":400100},"山梨県":{"monthly":396400},"愛知県":{"monthly":392500},"熊本県":{"monthly":385500},"福井県":{"monthly":380900},"大阪府":{"monthly":377500},"三重県":{"monthly":376200},"奈良県":{"monthly":375400},"石川県":{"monthly":374200},"広島県":{"monthly":373700},"滋賀県":{"monthly":371700},"徳島県":{"monthly":368000},"埼玉県":{"monthly":366900},"和歌山県":{"monthly":361500},"群馬県":{"monthly":357300},"栃木県":{"monthly":357000},"福岡県":{"monthly":356100},"岡山県":{"monthly":351900},"愛媛県":{"monthly":348300},"佐賀県":{"monthly":347500},"静岡県":{"monthly":345700},"岩手県":{"monthly":345300},"山口県":{"monthly":337000},"長崎県":{"monthly":336500},"長野県":{"monthly":336100},"宮城県":{"monthly":336000},"香川県":{"monthly":335200},"大分県":{"monthly":334000},"山形県":{"monthly":332800},"宮崎県":{"monthly":330200},"岐阜県":{"monthly":327700},"沖縄県":{"monthly":327700},"富山県":{"monthly":323700},"秋田県":{"monthly":323000},"青森県":{"monthly":321300},"新潟県":{"monthly":321200},"茨城県":{"monthly":321100},"鹿児島県":{"monthly":320000},"福島県":{"monthly":319800},"高知県":{"monthly":318600},"鳥取県":{"monthly":313300},"島根県":{"monthly":303900}},"teacher":{"愛知県":{"monthly":528700},"東京都":{"monthly":505800},"神奈川県":{"monthly":500900},"滋賀県":{"monthly":492800},"大阪府":{"monthly":486000},"千葉県":{"monthly":483800},"島根県":{"monthly":472900},"京都府":{"monthly":472300},"兵庫県":{"monthly":460400},"埼玉県":{"monthly":450500},"奈良県":{"monthly":448500},"茨城県":{"monthly":443800},"山口県":{"monthly":438300},"高知県":{"monthly":434300},"群馬県":{"monthly":433700},"和歌山県":{"monthly":432800},"広島県":{"monthly":431500},"長崎県":{"monthly":428500},"石川県":{"monthly":420400},"秋田県":{"monthly":417400},"山梨県":{"monthly":411500},"長野県":{"monthly":402500},"静岡県":{"monthly":399100},"宮城県":{"monthly":389600},"岐阜県":{"monthly":387700},"岩手県":{"monthly":386900},"三重県":{"monthly":385700},"徳島県":{"monthly":381900},"佐賀県":{"monthly":376600},"沖縄県":{"monthly":371500},"熊本県":{"monthly":370400},"岡山県":{"monthly":363200},"福岡県":{"monthly":360100},"大分県":{"monthly":355800},"愛媛県":{"monthly":340200},"福島県":{"monthly":339400},"香川県":{"monthly":315800},"鳥取県":{"monthly":289900},"宮崎県":{"monthly":284400}},"accountant":{"沖縄県":{"monthly":1488000},"石川県":{"monthly":900000},"栃木県":{"monthly":896100},"東京都":{"monthly":739000},"三重県":{"monthly":666300},"広島県":{"monthly":610700},"鹿児島県":{"monthly":589100},"大阪府":{"monthly":574000},"山梨県":{"monthly":572600},"福島県":{"monthly":542200},"岩手県":{"monthly":521500},"長野県":{"monthly":512700},"愛知県":{"monthly":504700},"福岡県":{"monthly":502300},"大分県":{"monthly":500000},"島根県":{"monthly":499900},"佐賀県":{"monthly":497100},"和歌山県":{"monthly":493700},"静岡県":{"monthly":461400},"神奈川県":{"monthly":451200},"奈良県":{"monthly":450000},"茨城県":{"monthly":438800},"山形県":{"monthly":418400},"埼玉県":{"monthly":413400},"岡山県":{"monthly":403900},"長崎県":{"monthly":402000},"岐阜県":{"monthly":390400},"京都府":{"monthly":388000},"富山県":{"monthly":374700},"鳥取県":{"monthly":367000},"群馬県":{"monthly":345600},"熊本県":{"monthly":293100},"宮城県":{"monthly":282200},"秋田県":{"monthly":263100},"新潟県":{"monthly":262100}},"truck":{"兵庫県":{"monthly":461900},"千葉県":{"monthly":448000},"神奈川県":{"monthly":419800},"大阪府":{"monthly":419300},"広島県":{"monthly":417500},"滋賀県":{"monthly":415600},"京都府":{"monthly":415600},"岡山県":{"monthly":413300},"奈良県":{"monthly":410800},"石川県":{"monthly":407700},"東京都":{"monthly":407500},"愛知県":{"monthly":406100},"群馬県":{"monthly":399600},"三重県":{"monthly":396800},"栃木県":{"monthly":395300},"静岡県":{"monthly":393800},"茨城県":{"monthly":392200},"山梨県":{"monthly":389400},"山口県":{"monthly":386100},"岐阜県":{"monthly":380400},"福井県":{"monthly":378600},"埼玉県":{"monthly":378400},"和歌山県":{"monthly":377800},"徳島県":{"monthly":375800},"新潟県":{"monthly":375300},"長野県":{"monthly":372300},"香川県":{"monthly":368100},"富山県":{"monthly":363000},"鳥取県":{"monthly":358600},"福島県":{"monthly":358400},"愛媛県":{"monthly":352600},"宮城県":{"monthly":351300},"福岡県":{"monthly":347400},"青森県":{"monthly":346200},"宮崎県":{"monthly":342800},"佐賀県":{"monthly":342700},"大分県":{"monthly":340800},"熊本県":{"monthly":338200},"高知県":{"monthly":333700},"長崎県":{"monthly":333600},"岩手県":{"monthly":318900},"秋田県":{"monthly":317800},"島根県":{"monthly":306600},"鹿児島県":{"monthly":303000},"山形県":{"monthly":299200},"沖縄県":{"monthly":240600}},"chef":{"東京都":{"monthly":342500},"神奈川県":{"monthly":329600},"京都府":{"monthly":307400},"滋賀県":{"monthly":295500},"大阪府":{"monthly":294200},"静岡県":{"monthly":291900},"埼玉県":{"monthly":291000},"群馬県":{"monthly":290700},"愛知県":{"monthly":289900},"石川県":{"monthly":286100},"長野県":{"monthly":285800},"千葉県":{"monthly":285700},"栃木県":{"monthly":285200},"奈良県":{"monthly":281000},"岐阜県":{"monthly":280500},"兵庫県":{"monthly":279100},"三重県":{"monthly":278600},"香川県":{"monthly":275600},"富山県":{"monthly":274800},"福井県":{"monthly":267100},"茨城県":{"monthly":265800},"山梨県":{"monthly":265500},"和歌山県":{"monthly":263000},"徳島県":{"monthly":259500},"福岡県":{"monthly":258600},"福島県":{"monthly":257700},"山口県":{"monthly":257500},"大分県":{"monthly":257100},"沖縄県":{"monthly":255900},"岡山県":{"monthly":253300},"熊本県":{"monthly":250100},"岩手県":{"monthly":249600},"鹿児島県":{"monthly":248100},"鳥取県":{"monthly":248000},"島根県":{"monthly":247400},"佐賀県":{"monthly":247400},"山形県":{"monthly":244900},"広島県":{"monthly":244700},"愛媛県":{"monthly":243900},"宮城県":{"monthly":243500},"長崎県":{"monthly":239700},"新潟県":{"monthly":236100},"秋田県":{"monthly":232900},"高知県":{"monthly":231400},"宮崎県":{"monthly":229900},"青森県":{"monthly":221400}}}}],"occupations":[{"id":"nurse","ko":"간호사","en":"Registered nurse","icon":"🩺","map":{"US":"Registered Nurses (29-1141)","KR":"간호사","UK":"Nursing professionals (SOC 223)","CA":"Registered nurses and registered psychiatric nurses (NOC 31301)","AU":"Registered Nurses (ANZSCO 2544)","JP":"看護師"}},{"id":"swe","ko":"소프트웨어 개발자","en":"Software developer","icon":"💻","map":{"US":"Software Developers (15-1252)","KR":"응용 소프트웨어 개발자","UK":"Programmers and software development professionals (SOC 2134)","CA":"Software developers and programmers (NOC 21232)","AU":"Software and Applications Programmers (ANZSCO 2613)","JP":"ソフトウェア作成者"}},{"id":"teacher","ko":"초등교사","en":"Primary school teacher","icon":"🏫","map":{"US":"Elementary School Teachers (25-2021)","KR":"초등학교 교사","UK":"Primary education teaching professionals (SOC 2314)","CA":"Elementary school and kindergarten teachers (NOC 41221)","AU":"Primary School Teachers (ANZSCO 2412)","JP":"小・中学校教員"}},{"id":"accountant","ko":"회계사","en":"Accountant","icon":"📊","map":{"US":"Accountants and Auditors (13-2011)","KR":"회계사","UK":"Chartered and certified accountants (SOC 2421)","CA":"Financial auditors and accountants (NOC 11100)","AU":"Accountants (ANZSCO 2211)","JP":"公認会計士，税理士"}},{"id":"truck","ko":"트럭 운전사","en":"Truck driver","icon":"🚚","map":{"US":"Heavy and Tractor-trailer Truck Drivers (53-3032)","KR":"화물차 및 특수차 운전원","UK":"Large goods vehicle drivers (SOC 8211)","CA":"Transport truck drivers (NOC 73300)","AU":"Truck Drivers (ANZSCO 7331)","JP":"営業用大型貨物自動車運転者"}},{"id":"chef","ko":"요리사(셰프)","en":"Chef","icon":"🍳","map":{"US":"Chefs and Head Cooks (35-1011)","KR":"한식 조리사","UK":"Chefs (SOC 5434)","CA":"Chefs (NOC 62200)","AU":"Chefs (ANZSCO 3513)","JP":"飲食物調理従事者"}}]};
 const $ = (s, r) => (r || document).querySelector(s);
 const CRE = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
@@ -294,10 +362,13 @@ function score(item, q){
   const ko = norm(item.ko), en = norm(item.en || ""), code = norm(item.id || "");
   const cho = norm(chosung(item.ko || ""));
   const isCho = /^[ㄱ-ㅎ]+$/.test(q.replace(/\s/g, ""));
-  if (ko.startsWith(nq) || en.startsWith(nq) || code === nq) return 3;
+  const aliases = (item.alias || []).map(norm).filter(Boolean);
+  const aliasCho = (item.alias || []).map(a => norm(chosung(a))).filter(Boolean);
+  if (ko.startsWith(nq) || en.startsWith(nq) || code === nq || aliases.some(a => a.startsWith(nq))) return 3;
   if (isCho && cho.startsWith(nq)) return 3;
   if (isCho && cho.includes(nq)) return 1;
-  if (ko.includes(nq) || en.includes(nq)) return 2;
+  if (isCho && aliasCho.some(a => a.startsWith(nq))) return 1;
+  if (ko.includes(nq) || en.includes(nq) || aliases.some(a => a.includes(nq))) return 2;
   return -1;
 }
 function options(){
@@ -306,7 +377,7 @@ function options(){
   if (st.step === "region") {
     const c = C[st.country];
     if (!c) return [];
-    return c.regions.map(r => ({ id:r.id, ko:r.ko, en:r.en, icon:"", badge:"" }));
+    return c.regions.map(r => ({ id:r.id, ko:r.ko, en:r.en, alias:r.q || [], icon:"", badge:(c.noRegOcc ? "전체 임금만" : "") }));
   }
   return D.occupations.map(o => ({ id:o.id, ko:o.ko, en:o.en, icon:"", badge:"" }));
 }
@@ -344,8 +415,8 @@ function paintSlots(){
   });
 }
 function openStep(step, opts){
-  if (step !== "country" && !st.country) return;
-  if (step === "occupation" && !st.region) return;
+  if (step !== "country" && !st.country){ blockGuide("country"); return; }
+  if (step === "occupation" && !st.region){ blockGuide("region"); return; }
   st.step = step; st.q = ""; st.cursor = 0;
   const slot = slots[step], input = $(".slot-input", slot);
   input.value = "";
@@ -360,8 +431,9 @@ function closePanel(){
   panel.classList.remove("open");
   $("#btn-close").hidden = true;
   st.q = "";
+  st.step = null;
   if (st.applied && st.applied.c){ st.country = st.applied.c; st.region = st.applied.r; st.occ = st.applied.o; }
-  ["country","region","occupation"].forEach(s => $(".slot-input", slots[s]).value = "");
+  ["country","region","occupation"].forEach(s => { const i = $(".slot-input", slots[s]); i.value = ""; try { i.blur(); } catch(e){} });
   paintSlots();
 }
 function renderList(){
@@ -438,6 +510,7 @@ Object.keys(slots).forEach(step => {
 $("#btn-close").addEventListener("click", closePanel);
 bar.addEventListener("click", e => { if (!panel.classList.contains("open") && !e.target.closest(".slot")) openStep("country"); });
 document.addEventListener("keydown", e => {
+  if (!modalEl.hidden){ if (e.key === "Escape"){ e.preventDefault(); closeModal(); } return; }
   if (st.view === "result" && panel.classList.contains("open")) return;
   if (e.key === "Escape"){ closePanel(); return; }
   if (panel.classList.contains("open")) return;
@@ -451,6 +524,7 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("click", e => {
   if (!panel.classList.contains("open")) return;
+  if (e.target.closest && e.target.closest("#modal")) return;
   const wrap = panel.parentElement;
   if (!wrap.contains(e.target)) closePanel();
 });
@@ -460,7 +534,10 @@ function pad(n){ return n.toLocaleString("en-US"); }
 function money(c, spec){
   if (!spec) return null;
   const cur = c.sym;
-  if (c.code === "KR") return { num: String(Math.round(spec.monthly)) + "만원", cur:"" };
+  if (c.code === "KR"){
+    const v = Math.round(spec.monthly * 10) / 10;
+    return { num: (Number.isInteger(v) ? String(v) : v.toFixed(1)) + "만원", cur:"" };
+  }
   if (c.code === "JP") return { num: cur + pad(Math.round(spec.monthly)), cur:"" };
   if (c.code === "CA") return { num: cur + Number(spec.median).toFixed(2), cur:"" };
   if (c.code === "US") return { num: cur + pad(Math.round(spec.mean)), cur:"" };
@@ -506,6 +583,115 @@ function regSpec(c, occ, regionId){
   if (!cell) return null;
   return cell;
 }
+function hasRegionOccData(c, occ){
+  return !!(c.reg && c.reg[occ] && Object.keys(c.reg[occ]).length);
+}
+function regAllSpec(c, regionId){
+  return (c.regAll && c.regAll[regionId]) || null;
+}
+function specValue(spec){
+  if (!spec) return null;
+  if (typeof spec.median === "number") return spec.median;
+  if (typeof spec.mean === "number") return spec.mean;
+  if (typeof spec.monthly === "number") return spec.monthly;
+  return null;
+}
+function regTotalSub(c){
+  const meta = c.regAllMeta, nat = regAllSpec(c, "ALL");
+  let s = meta.pop + ".";
+  if (nat && hasNum(nat)){
+    const m = money(c, nat);
+    if (m) s += " 전국 전체 " + m.num + ".";
+  }
+  if (meta.note) s += " " + meta.note;
+  return s;
+}
+function regionLegend(c){
+  if (c.code === "KR")
+    return "시도별 값은 상용근로자 1인 이상 사업체 상용근로자의 1인당 월평균 임금총액(2026년 4월, 직업 구분 없음)입니다. 2026년 7월 전남광주통합특별시 출범 전 기준이라 광주·전남을 따로 표시합니다.";
+  if (c.code === "AU")
+    return "주·준주별 값은 정규·비정규 포함 전체 근로자의 주당 중위임금(2025년 8월)입니다. 직업별 카드의 값과는 모집단이 달라 직접 비교할 수 없습니다.";
+  return c.regAllMeta.note || "";
+}
+function noRegNotice(c, occ){
+  const b = CRE("button", "noreg");
+  b.type = "button";
+  b.setAttribute("aria-haspopup", "dialog");
+  b.appendChild(CRE("span", "bang", "!"));
+  const t = CRE("span", "n-txt");
+  t.appendChild(CRE("span", "n-t", "해당 지역의 직업별 공식 통계 없음"));
+  t.appendChild(CRE("span", "n-s", "전국 " + occ.ko + " 임금으로 대신 표시합니다 · 이유 보기"));
+  b.appendChild(t);
+  b.addEventListener("click", () => openModal({
+    title: c.noRegOcc.title,
+    body: c.noRegOcc.body,
+    sources: c.noRegOcc.sources
+  }));
+  return b;
+}
+
+/* ---------- modal ---------- */
+const modalEl = $("#modal");
+let modalReturn = null;
+function openModal(cfg){
+  $("#modal-title").textContent = cfg.title || "";
+  const body = $("#modal-body");
+  body.innerHTML = cfg.body || "";
+  if (cfg.sources && cfg.sources.length){
+    const u = CRE("ul");
+    cfg.sources.forEach(s => {
+      const li = CRE("li");
+      const a = CRE("a", null, s.label);
+      a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      li.appendChild(a);
+      u.appendChild(li);
+    });
+    body.appendChild(u);
+  }
+  const act = $("#modal-action");
+  if (cfg.actionLabel){
+    act.hidden = false;
+    act.textContent = cfg.actionLabel;
+    act.onclick = ev => { if (ev) ev.stopPropagation(); closeModal(); if (cfg.onAction) cfg.onAction(); };
+  } else {
+    act.hidden = true;
+    act.onclick = null;
+  }
+  modalReturn = document.activeElement;
+  modalEl.hidden = false;
+  document.body.classList.add("modal-open");
+  const focusTarget = cfg.actionLabel ? act : $("#modal-close");
+  try { focusTarget.focus({ preventScroll: true }); } catch(e){ focusTarget.focus(); }
+}
+function closeModal(){
+  if (modalEl.hidden) return;
+  modalEl.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (modalReturn && modalReturn.focus){ try { modalReturn.focus({ preventScroll: true }); } catch(e){} }
+  modalReturn = null;
+}
+function blockGuide(what){
+  if (what === "country"){
+    openModal({
+      title: "먼저 국가를 선택해 주세요",
+      body: "<p>국가마다 행정구역과 임금 기준이 달라, 국가를 고른 뒤에 지역을 선택할 수 있습니다.</p>"
+          + "<p>예: 한국은 17개 시도, 호주는 8개 주·준주, 미국은 50개 주와 워싱턴 D.C.로 나뉘고, 각국 통계기관이 공표하는 지역 단위와 기준연도도 서로 다릅니다.</p>",
+      actionLabel: "국가 선택하기",
+      onAction: () => openStep("country")
+    });
+  } else {
+    openModal({
+      title: "먼저 지역을 선택해 주세요",
+      body: "<p>직업별 임금은 지역에 따라 공표 단위와 기준연도가 달라, 지역을 먼저 고른 뒤에 직업을 선택할 수 있습니다.</p>",
+      actionLabel: "지역 선택하기",
+      onAction: () => openStep("region")
+    });
+  }
+}
+$("#modal-close").addEventListener("click", closeModal);
+$("#modal-dismiss").addEventListener("click", closeModal);
+modalEl.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
+
 function hasNum(spec){
   if (!spec) return false;
   return ["mean","median","monthly"].some(k => typeof spec[k] === "number");
@@ -536,10 +722,16 @@ $("#btn-home").addEventListener("click", goHome);
 function renderResult(){
   const A = st.applied;
   const c = C[A.c], occ = O[A.o];
-  const region = c.regions.find(x => x.id === A.r);
+  const region = c.regions.find(x => x.id === A.r) || { ko: "", en: "" };
   const main = $("#main");
   main.innerHTML = "";
   paintSlots();
+
+  const natS = natSpec(c, A.o);
+  const regS = regSpec(c, A.o, A.r);
+  const regTotal = regAllSpec(c, A.r);
+  const sameAsNat = A.r === "ALL";
+  const hasRegionOcc = hasRegionOccData(c, A.o);
 
   const crumb = CRE("div", "crumb");
   crumb.innerHTML = '<b>' + c.ko + '</b> · ' + region.ko + ' · ' + occ.ko;
@@ -547,27 +739,30 @@ function renderResult(){
 
   const h1 = CRE("h1", "title", region.ko + " " + occ.ko + " 임금");
   main.appendChild(h1);
-  const sub = CRE("p", "subtitle", c.ko + " " + region.ko + "의 " + occ.ko + " 임금을, " + c.ko + " 전체 값과 다른 나라의 같은 직업과 나란히 비교합니다. 환율 환산 없이 각국 통화·기준 그대로입니다.");
-  main.appendChild(sub);
 
-  const natS = natSpec(c, A.o);
-  const regS = regSpec(c, A.o, A.r);
-  const sameAsNat = A.r === "ALL";
+  let subTxt;
+  if (hasNum(regS) && !sameAsNat){
+    subTxt = c.ko + " " + region.ko + "의 " + occ.ko + " 임금을, " + c.ko + " 전체 값과 다른 나라의 같은 직업과 나란히 비교합니다. 환율 환산 없이 각국 통화·기준 그대로입니다.";
+  } else if (c.noRegOcc){
+    subTxt = region.ko + "의 " + occ.ko + " 직업별 임금은 공식 통계에 없어, 전국 " + occ.ko + " 임금과 " + region.ko + " 전체 임금을 나누어 보여줍니다. 환율 환산 없이 각국 통화·기준 그대로입니다.";
+  } else {
+    subTxt = region.ko + "의 " + occ.ko + " 값은 원자료에 공표되어 있지 않아, 전국 " + occ.ko + " 임금으로 보여줍니다.";
+  }
+  main.appendChild(CRE("p", "subtitle", subTxt));
 
   /* hero grid */
   const hero = CRE("div", "grid hero");
 
-  const card1 = CRE("div", "card primary");
-  card1.appendChild(kicker("선택 지역", c.ko + " · " + region.ko));
-  card1.appendChild(CRE("div", "role", occ.map[c.code]));
-  card1.appendChild(moneyBlock(c, regS, true));
-  card1.appendChild(basisRow(c, regS));
-  if (regS) card1.appendChild(CRE("div", "sub", subLine(c, regS)));
-  else card1.appendChild(CRE("div", "sub", "이 지역·직업 조합은 원자료에 공표된 값이 없습니다. 추정하지 않고 그대로 비워 둡니다. 아래에서 " + c.ko + " 전체 값이나 다른 지역을 참고하세요."));
-  card1.appendChild(srcBlock(c, regS ? "regional" : null));
-  hero.appendChild(card1);
+  if (hasNum(regS) && !sameAsNat){
+    const card1 = CRE("div", "card primary");
+    card1.appendChild(kicker("선택 지역", c.ko + " · " + region.ko));
+    card1.appendChild(CRE("div", "role", occ.map[c.code]));
+    card1.appendChild(moneyBlock(c, regS, true));
+    card1.appendChild(basisRow(c, regS));
+    card1.appendChild(CRE("div", "sub", subLine(c, regS)));
+    card1.appendChild(srcBlock(c, "regional"));
+    hero.appendChild(card1);
 
-  if (!sameAsNat){
     const card2 = CRE("div", "card");
     card2.appendChild(kicker("국가 전체", c.ko + " 전체"));
     card2.appendChild(CRE("div", "role", occ.map[c.code]));
@@ -577,14 +772,26 @@ function renderResult(){
     card2.appendChild(srcBlock(c, "national"));
     hero.appendChild(card2);
   } else {
-    const card2 = CRE("div", "card");
-    card2.appendChild(kicker("국가 전체", c.ko));
-    const p = CRE("div", "sub", c.code === "KR"
-      ? "한국은 직업별 임금이 전국 단위로만 공표되어 지역 구분이 없습니다. 그래서 선택 지역과 국가 전체가 같은 값입니다."
-      : "오스트레일리아 통계청(ABS)은 직업별 임금을 전국 단위로만 공표합니다. 그래서 선택 지역과 국가 전체가 같은 값입니다.");
-    card2.appendChild(p);
-    card2.appendChild(srcBlock(c, "national"));
-    hero.appendChild(card2);
+    const card1 = CRE("div", "card primary");
+    card1.appendChild(kicker("전국 직업 임금", c.ko + " 전체 · " + occ.ko));
+    if (c.noRegOcc) card1.appendChild(noRegNotice(c, occ));
+    card1.appendChild(CRE("div", "role", occ.map[c.code]));
+    card1.appendChild(moneyBlock(c, natS, true));
+    card1.appendChild(basisRow(c, natS));
+    if (natS) card1.appendChild(CRE("div", "sub", subLine(c, natS)));
+    card1.appendChild(srcBlock(c, "national"));
+    hero.appendChild(card1);
+
+    if (regTotal){
+      const card2 = CRE("div", "card");
+      card2.appendChild(kicker("지역 전체 임금", c.ko + " · " + region.ko));
+      card2.appendChild(CRE("div", "role", c.regAllMeta.label + " · 직업 구분 없음"));
+      card2.appendChild(moneyBlock(c, regTotal, false));
+      card2.appendChild(basisRow(c, regTotal));
+      card2.appendChild(CRE("div", "sub", regTotalSub(c)));
+      card2.appendChild(srcBlockFrom(c.regAllSrc, "regional-all"));
+      hero.appendChild(card2);
+    }
   }
   main.appendChild(hero);
 
@@ -620,16 +827,20 @@ function renderResult(){
 
   /* region comparison */
   if (c.regions.length > 1){
+    const useTotal = !hasRegionOcc && !!c.regAll;
     const rc = CRE("div", "card");
     const rh = CRE("div", "kicker");
     rh.appendChild(CRE("span", "dot"));
     rh.appendChild(document.createTextNode(c.ko + " 안의 다른 지역"));
     rc.appendChild(rh);
-    rc.appendChild(CRE("div", "role", occ.ko + " · " + unitTag(c, regS || natS) + " " + statTag(c, regS || natS) + " 기준 (높은 순)"));
+    const basis = useTotal
+      ? (c.regAllMeta.label + " · 직업 구분 없음 · " + c.regAllMeta.unit + " " + c.regAllMeta.stat + " 기준 (높은 순)")
+      : (occ.ko + " · " + unitTag(c, regS || natS) + " " + statTag(c, regS || natS) + " 기준 (높은 순)");
+    rc.appendChild(CRE("div", "role", basis));
     const wrap = CRE("div", "regwrap");
     const rows = c.regions.map(r => {
-      const spec = regSpec(c, A.o, r.id);
-      return { id:r.id, ko:r.ko, spec, v: spec ? (typeof spec.median === "number" ? spec.median : (typeof spec.mean === "number" ? spec.mean : (typeof spec.monthly === "number" ? spec.monthly : null))) : null };
+      const spec = useTotal ? regAllSpec(c, r.id) : regSpec(c, A.o, r.id);
+      return { id: r.id, ko: r.ko, en: r.en, spec, v: specValue(spec) };
     });
     const vals = rows.filter(r => r.v != null).map(r => r.v);
     const max = vals.length ? Math.max.apply(null, vals) : 0;
@@ -637,8 +848,7 @@ function renderResult(){
     rows.forEach(r => {
       const row = CRE("div", "regrow" + (r.id === A.r ? " sel" : ""));
       const nm = CRE("div", "regname", r.ko);
-      const en = c.regions.find(x => x.id === r.id).en;
-      if (en && en !== r.ko) nm.appendChild(CRE("span", null, en));
+      if (r.en && r.en !== r.ko) nm.appendChild(CRE("span", null, r.en));
       row.appendChild(nm);
       if (r.v != null){
         const bar = CRE("div", "regbar");
@@ -653,8 +863,12 @@ function renderResult(){
       wrap.appendChild(row);
     });
     rc.appendChild(wrap);
-    if (c.code === "UK") rc.appendChild(CRE("div", "legend", "영국 지역별 중위값은 표본이 작으면 공표되지 않습니다(‘x’). 그 경우 평균값으로 표시합니다."));
-    if (c.code === "JP") rc.appendChild(CRE("div", "legend", "후생노동성 第3表의 도도부현별 값. 표본이 적은 현은 참고값입니다."));
+    if (useTotal){
+      rc.appendChild(CRE("div", "legend", regionLegend(c)));
+    } else {
+      if (c.code === "UK") rc.appendChild(CRE("div", "legend", "영국 지역별 중위값은 표본이 작으면 공표되지 않습니다(‘x’). 그 경우 평균값으로 표시합니다."));
+      if (c.code === "JP") rc.appendChild(CRE("div", "legend", "후생노동성 第3表의 도도부현별 값. 표본이 적은 현은 참고값입니다."));
+    }
     main.appendChild(rc);
   }
 
@@ -702,17 +916,18 @@ function basisRow(c, spec){
   b.appendChild(CRE("span", "tag", c.currency));
   return b;
 }
-function srcBlock(c, kind){
+function srcBlockFrom(src, kind){
   const s = CRE("div", "src");
-  const a = CRE("a", null, c.src.org);
-  a.href = c.src.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  const a = CRE("a", null, src.org);
+  a.href = src.url; a.target = "_blank"; a.rel = "noopener noreferrer";
   s.appendChild(document.createTextNode("출처 "));
   s.appendChild(a);
-  s.appendChild(document.createTextNode(" · " + c.src.survey));
+  s.appendChild(document.createTextNode(" · " + src.survey));
   s.appendChild(document.createElement("br"));
-  s.appendChild(document.createTextNode("기준 " + c.src.ref + " · 업데이트 " + c.src.updated));
+  s.appendChild(document.createTextNode("기준 " + src.ref + " · 업데이트 " + src.updated));
   return s;
 }
+function srcBlock(c, kind){ return srcBlockFrom(c.src, kind); }
 function adSlot(title, desc){
   const a = CRE("div", "adslot");
   a.appendChild(CRE("span", "ad-label", "AD"));
@@ -732,12 +947,19 @@ function notesBlock(occId){
     const c = C[code];
     const spec = natSpec(c, occId);
     html += "<li><b>" + c.ko + "</b> — " + c.src.org + ", " + c.src.survey + ". 기준 " + c.src.ref + ", 업데이트 " + c.src.updated + ". 직업 분류: " + O[occId].map[code] + " · " + unitTag(c, spec) + "/" + statTag(c, spec) + "/세전.</li>";
+    if (c.regAllSrc){
+      html += "<li><b>" + c.ko + " 지역 전체 임금</b> — " + c.regAllSrc.org + ", " + c.regAllSrc.survey + ". 기준 " + c.regAllSrc.ref + ", " + c.regAllSrc.updated + ". " + c.regAllMeta.label + "(" + c.regAllMeta.pop + ") · 직업 구분 없음.</li>";
+    }
   });
   html += "</ul><ul>";
+  html += "<li>지역 선택 목록: 미국 50개 주 + 워싱턴 D.C.(51), 한국 17개 시도, 영국 11개 지역(잉글랜드 9 + 웨일스·스코틀랜드), 캐나다 13개 주·준주, 호주 8개 주·준주, 일본 47개 도도부현입니다.</li>";
+  html += "<li><b>한국·호주</b>는 직업별 임금을 전국 단위로만 공표합니다. 그래서 지역을 골라도 그 지역의 직업별 임금은 표시하지 않고, 전국 직업 임금과 그 지역 전체 임금을 서로 다른 카드로 나누어 보여줍니다.</li>";
+  html += "<li>한국·호주 밖의 국가도 일부 지역·직업 조합은 표본 부족 등으로 공표되지 않아 ‘자료 없음’으로 둡니다.</li>";
+  html += "<li>한국 지역 전체 임금은 2026년 4월 기준으로, 2026년 7월 전남광주통합특별시 출범 전이라 광주와 전남을 따로 표시합니다.</li>";
+  html += "<li>직업별 임금과 지역 전체 임금은 모집단·통계가 달라 더하거나 섞지 않고, 카드마다 기준을 따로 적습니다.</li>";
   html += "<li>나라마다 공표하는 지표가 달라 <b>평균</b>과 <b>중위</b>, <b>연봉·월급·주급·시급</b>이 섞여 있습니다. 카드의 태그가 그 값의 기준입니다.</li>";
-  html += "<li>미국은 OEWS의 연평균임금(straight-time, 세전), 영국은 ASHE 정규직 연간 총급여, 캐나다는 Job Bank의 시간당 중위임금, 호주는 ABS의 정규직 주당 중위임금, 일본은 월 급여(상여 별도), 한국은 고용보험 보수총액 신고 기준 월평균입니다.</li>";
+  html += "<li>미국은 OEWS의 연평균임금(straight-time, 세전), 영국은 ASHE 정규직 연간 총급여, 캐나다는 Job Bank의 시간당 중위임금, 호주 직업별은 EEH의 정규직 비관리직 주당 중위임금, 일본은 월 급여(상여 별도), 한국 직업별은 고용보험 보수총액 신고 기준 월평균입니다.</li>";
   html += "<li>생활비, 만족도, 직업 순위 같은 다른 지표는 이 화면에 넣지 않습니다.</li>";
-  html += "<li>일부 국가는 직업별 임금을 전국 단위로만 공표합니다(한국·호주). 그 경우 지역 선택은 ‘전국’ 하나입니다.</li>";
   html += "</ul>";
   body.innerHTML = html;
   d.appendChild(body);
