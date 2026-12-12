@@ -114,10 +114,42 @@
       .moo-card{background:rgba(236,249,241,.97)}
       body{padding-bottom:86px}
     }
+    /* ---------- 선물 안내 팝업(?qr=socks) ---------- */
+    .qr-pop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px;background:rgba(23,24,23,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .26s ease}
+    .qr-pop[hidden]{display:none}
+    .qr-pop.is-open{opacity:1}
+    .qr-card:focus{outline:none}
+    .qr-card{position:relative;width:min(432px,100%);max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);border:1px solid rgba(23,24,23,.12);border-radius:20px;padding:46px 38px 30px;text-align:center;box-shadow:0 34px 80px -34px rgba(0,0,0,.6);transform:translateY(16px) scale(.985);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+    .qr-pop.is-open .qr-card{transform:none}
+    .qr-card:before{content:"";position:absolute;left:38px;right:38px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.8}
+    .qr-pop-close{position:absolute;right:10px;top:10px;width:38px;height:38px;border:0;background:transparent;color:#8a8d85;font-size:24px;line-height:1;border-radius:50%;cursor:pointer;transition:color .2s,background .2s}
+    .qr-pop-close:hover{color:var(--ink);background:rgba(23,24,23,.06)}
+    .qr-mark{width:56px;height:56px;margin:0 auto 20px;color:var(--gold);display:grid;place-items:center}
+    .qr-mark svg{width:100%;height:100%;display:block}
+    .qr-kicker{font-size:11.5px;line-height:1.6;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+    .qr-kicker span{color:#28639a;letter-spacing:.16em}
+    .qr-message{font-family:var(--serif);font-size:23px;line-height:1.74;letter-spacing:-.045em;color:var(--ink);margin:0;word-break:keep-all}
+    .qr-rule{width:38px;height:1px;background:var(--gold);margin:26px auto 0;opacity:.85}
+    .qr-ok{display:inline-flex;align-items:center;justify-content:center;min-width:132px;margin-top:26px;padding:15px 26px;border:0;border-radius:2px;background:var(--ink);color:#fff;font:inherit;font-size:15px;letter-spacing:.02em;cursor:pointer;transition:transform .18s,background .18s}
+    .qr-ok:hover{background:#333;transform:translateY(-1px)}
+    .qr-foot{margin:22px 0 0;font-size:10.5px;letter-spacing:.18em;color:#91948c;text-transform:uppercase}
+    .qr-pop-close:focus-visible,.qr-ok:focus-visible{outline:2px solid #28639a;outline-offset:3px}
+    @media(max-width:480px){.qr-pop{padding:16px}.qr-card{padding:42px 24px 26px;border-radius:16px}.qr-card:before{left:24px;right:24px}.qr-mark{width:46px;height:46px;margin-bottom:16px}.qr-kicker{font-size:11px;margin-bottom:16px}.qr-message{font-size:20px;line-height:1.7}.qr-rule{margin-top:22px}.qr-ok{width:100%;margin-top:22px}.qr-foot{margin-top:18px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
+  <div class="qr-pop" id="qrPop" hidden role="dialog" aria-modal="true" aria-labelledby="qrPopMessage">
+    <div class="qr-card" role="document" tabindex="-1">
+      <button class="qr-pop-close" type="button" id="qrPopClose" aria-label="선물 안내 닫기">×</button>
+      <div class="qr-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"><path d="M7 17.5h34v23.2a1.8 1.8 0 0 1-1.8 1.8H8.8A1.8 1.8 0 0 1 7 40.7Z"/><path d="M5.8 13.4h36.4v4.1H5.8z"/><path d="M24 13.4v29.1"/><path d="M24 13.4c-.6-5.2-3.4-8.3-6.9-7.9-3.3.4-3.6 4.6.3 6.2 1.7.7 4.1 1.4 6.6 1.7Z"/><path d="M24 13.4c.6-5.2 3.4-8.3 6.9-7.9 3.3.4 3.6 4.6-.3 6.2-1.7.7-4.1 1.4-6.6 1.7Z"/></svg></div>
+      <p class="qr-kicker">Gift guide · <span>포장 안내</span></p>
+      <p class="qr-message" id="qrPopMessage">선물을 준비 하시려면<br>포장된 종이 안쪽의 큐알을<br>찍으시면 됩니다.</p>
+      <div class="qr-rule" aria-hidden="true"></div>
+      <button class="qr-ok" type="button" id="qrPopOk">확인</button>
+      <p class="qr-foot">THAT COMPANY · 그 회사</p>
+    </div>
+  </div>
   <div class="wrap">
     <header>
       <a href="#top" aria-label="그 회사 첫 화면"><img class="logo" src="assets/brand-logo-transparent.webp" alt="그 회사 TM 로고" width="1200" height="600" decoding="async"></a>
@@ -282,6 +314,57 @@
       }
       wire('aiwatch','awTab','awCard','awClose','aiwatch-banner');
       wire('mooooney','mooTab','mooCard','mooClose','mooooney-banner');
+    })();
+  </script>
+  <script>
+    (function(){
+      var pop = document.getElementById('qrPop');
+      if(!pop) return;
+      var qr = '';
+      try{ qr = new URLSearchParams(location.search).get('qr') || ''; }catch(e){ qr = ''; }
+      if(qr !== 'socks') return;
+      var okBtn = document.getElementById('qrPopOk');
+      var closeBtn = document.getElementById('qrPopClose');
+      var card = pop.querySelector('.qr-card');
+      var lastFocus = null, prevOverflow = '', closing = false;
+      function onKey(e){
+        if(e.key === 'Escape' || e.key === 'Esc'){ e.preventDefault(); close(); return; }
+        if(e.key === 'Tab'){
+          var f = [closeBtn, okBtn].filter(function(el){ return el && !el.disabled; });
+          if(!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+          else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+          else if(f.indexOf(document.activeElement) === -1){ e.preventDefault(); first.focus(); }
+        }
+      }
+      function close(){
+        if(pop.hidden || closing) return;
+        closing = true;
+        pop.classList.remove('is-open');
+        document.removeEventListener('keydown', onKey);
+        document.documentElement.style.overflow = prevOverflow;
+        var done = false;
+        function fin(){ if(done) return; done = true; pop.hidden = true; pop.removeEventListener('transitionend', fin); }
+        pop.addEventListener('transitionend', fin);
+        setTimeout(fin, 420);
+        if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){ lastFocus.focus(); } }
+      }
+      function open(){
+        lastFocus = document.activeElement;
+        prevOverflow = document.documentElement.style.overflow;
+        pop.hidden = false;
+        void pop.offsetWidth;
+        pop.classList.add('is-open');
+        document.documentElement.style.overflow = 'hidden';
+        document.addEventListener('keydown', onKey);
+        if(card){ card.focus({preventScroll:true}); } else { (okBtn || closeBtn).focus({preventScroll:true}); }
+      }
+      if(okBtn) okBtn.addEventListener('click', close);
+      if(closeBtn) closeBtn.addEventListener('click', close);
+      pop.addEventListener('click', function(e){ if(e.target === pop) close(); });
+      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open);
+      else open();
     })();
   </script>
 </body></html>
