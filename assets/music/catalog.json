@@ -1,0 +1,45 @@
+{
+  "brand": "그회사 MUSIC",
+  "title": "그회사 MUSIC — THAT COMPANY",
+  "updated": "2026-12-17",
+  "label": "THAT COMPANY · MUSIC",
+  "notice": "현재 공개된 곡은 상업적 이용 권리를 확인 중이며, 포트폴리오 청취용으로만 공개합니다.",
+  "rights_default": "상업적 이용 권리 확인 중 (포트폴리오 청취용)",
+  "contact": "1shotallkill@gmail.com",
+  "tracks": [
+    {
+      "id": "gc-music-0001",
+      "catalog_no": "GC-MUSIC-0001",
+      "title": "Tender Heart",
+      "genre": "Upbeat K-pop",
+      "genre_ko": "업비트 K-pop",
+      "mood": "밝고 힘 있는 여성 보컬",
+      "description": "강한 척하는 마음 뒤에 숨은 서툰 바람. 맑은 피아노와 전자 드럼 위로, 다정함을 기다리는 목소리가 흐릅니다.",
+      "created": "2026-12-17",
+      "tool": "Google Flow Music · Lyria 4",
+      "length": "3:59",
+      "audio": "assets/music/gc-music-0001-play.mp3",
+      "cover": "assets/music/gc-music-0001-cover.webp",
+      "cover_alt": "분홍빛 배경 위에 놓인, 금이 간 조가비의 커버 이미지",
+      "video_url": "",
+      "rights": "상업적 이용 권리 확인 중 (포트폴리오 청취용)"
+    },
+    {
+      "id": "gc-music-0002",
+      "catalog_no": "GC-MUSIC-0002",
+      "title": "Runaway Girl",
+      "genre": "Anthemic K-pop ballad",
+      "genre_ko": "K-pop 발라드",
+      "mood": "남성 테너 · 겹겹의 화음",
+      "description": "떠나야 할 사람에게 건네는 응원. 따뜻한 일렉트릭 피아노와 겹겹의 화음이 “이제 너의 편에 서라”고 노래합니다.",
+      "created": "2026-12-17",
+      "tool": "Google Flow Music · Lyria 4",
+      "length": "3:25",
+      "audio": "assets/music/gc-music-0002-play.mp3",
+      "cover": "assets/music/gc-music-0002-cover.webp",
+      "cover_alt": "쿠션 위에 놓인 끊어진 사슬을 흑백으로 담은 커버 이미지",
+      "video_url": "",
+      "rights": "상업적 이용 권리 확인 중 (포트폴리오 청취용)"
+    }
+  ]
+}
