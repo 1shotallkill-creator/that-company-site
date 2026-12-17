@@ -40,6 +40,57 @@
       "cover_alt": "쿠션 위에 놓인 끊어진 사슬을 흑백으로 담은 커버 이미지",
       "video_url": "",
       "rights": "상업적 이용 권리 확인 중 (포트폴리오 청취용)"
+    },
+    {
+      "id": "gc-music-0003",
+      "catalog_no": "GC-MUSIC-0003",
+      "title": "잔잔한 크리스마스 캐롤 연주곡",
+      "genre": "Instrumental Christmas carol",
+      "genre_ko": "크리스마스 연주곡",
+      "mood": "어쿠스틱 피아노 · 첼레스타 · 은은한 벨",
+      "description": "창밖에 눈이 내리는 밤, 방 안의 작은 등불 같은 소리. 어쿠스틱 피아노와 첼레스타, 은은한 벨이 천천히 겹쳐집니다.",
+      "created": "2026-12-17",
+      "tool": "Pickle Music",
+      "length": "1:01",
+      "audio": "assets/music/gc-music-0003-play.mp3",
+      "cover": "assets/music/gc-music-0003-cover.webp",
+      "cover_alt": "짙은 남색 밤하늘에 크림빛 보름달과 금빛 궤도, 낮은 언덕 능선을 담은 커버 이미지",
+      "video_url": "",
+      "rights": "상업적 이용 권리 확인 중 (포트폴리오 청취용)"
+    },
+    {
+      "id": "gc-music-0004",
+      "catalog_no": "GC-MUSIC-0004",
+      "title": "경쾌한 크리스마스 캐롤 연주곡",
+      "genre": "Upbeat instrumental carol",
+      "genre_ko": "경쾌한 크리스마스 연주곡",
+      "mood": "슬레이벨 · 피아노 · 어쿠스틱 기타 · 브라스",
+      "description": "선물을 매단 끈이 흔들리는 오후. 슬레이벨과 피아노, 어쿠스틱 기타 위로 브라스와 스트링이 가볍게 올라타는 캐롤입니다.",
+      "created": "2026-12-17",
+      "tool": "Pickle Music",
+      "length": "1:05",
+      "audio": "assets/music/gc-music-0004-play.mp3",
+      "cover": "assets/music/gc-music-0004-cover.webp",
+      "cover_alt": "아이보리빛 배경에 금색과 파란색, 검정 별을 실에 매달아 늘어놓은 커버 이미지",
+      "video_url": "",
+      "rights": "상업적 이용 권리 확인 중 (포트폴리오 청취용)"
+    },
+    {
+      "id": "gc-music-0005",
+      "catalog_no": "GC-MUSIC-0005",
+      "title": "종소리와 피아노 캐롤",
+      "genre": "Bell & piano instrumental",
+      "genre_ko": "종소리·피아노 연주곡",
+      "mood": "글로켄슈필 · 튜블러 벨 · 첼레스타 · 서정적 피아노",
+      "description": "종이 한 번 울리면 피아노가 그 여운을 받아 갑니다. 글로켄슈필과 튜블러 벨, 첼레스타, 서정적인 피아노가 주고받는 잔잔한 캐롤.",
+      "created": "2026-12-17",
+      "tool": "Pickle Music",
+      "length": "1:00",
+      "audio": "assets/music/gc-music-0005-play.mp3",
+      "cover": "assets/music/gc-music-0005-cover.webp",
+      "cover_alt": "어두운 밤색 배경에 금빛 종과 피아노 건반, 소리 물결을 그린 커버 이미지",
+      "video_url": "",
+      "rights": "상업적 이용 권리 확인 중 (포트폴리오 청취용)"
     }
   ]
 }
