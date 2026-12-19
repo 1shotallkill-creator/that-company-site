@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://thatcompany.co.kr/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://thatcompany.co.kr/goods.html</loc>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://thatcompany.co.kr/ai-watch.html</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://thatcompany.co.kr/mooooney.html</loc>
