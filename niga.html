@@ -150,6 +150,7 @@ kbd{background:var(--paper);border:1px solid var(--line);border-bottom-width:3px
 .progress{display:flex;align-items:center;gap:11px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--muted)}
 .bar{flex:1;height:9px;background:var(--line);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mustard),var(--vermillion));transition:width .35s}
+.settings-toggle{display:none}
 
 /* ---------- script sheet ---------- */
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:14.5px;margin:20px 0 12px}
@@ -312,6 +313,165 @@ footer .box{border-top:1px solid var(--line);padding-top:20px}
   .paste-art{flex:none;min-height:130px;font-size:48px}
   .paste-src{font-size:19px}
 }
+/* ---------- 모바일: 폰트 한 단계 축소 (데스크톱 유지) ---------- */
+@media(max-width:760px){
+  body{font-size:15px;line-height:1.6}
+  .eyebrow{font-size:12.5px}
+  .hub-hero h1{font-size:34px}
+  .hub-hero .lede{font-size:16px}
+  .how{font-size:13.5px}
+  .lang-btn-text strong{font-size:21px}
+  .lang-btn-text small{font-size:13px}
+  .lang-btn-go{font-size:18px}
+  .lang-head h2{font-size:24px}
+  .lang-head .lang-en{font-size:11.5px}
+  .lang-head .lang-note{font-size:12.5px}
+  .card .card-tag{font-size:11.5px}
+  .card h3{font-size:20px}
+  .card p{font-size:14px}
+  .card .card-meta span{font-size:11.5px}
+  .card .card-go{font-size:14px}
+  .card.soon .card-art{font-size:52px}
+  .paste-art{font-size:40px}
+  .paste-art small{font-size:15px}
+  .hub-foot{font-size:13.5px}
+  .back-btn{font-size:14px}
+  .f-hero h1,.paste-hero h1{font-size:26px}
+  .f-hero .lede,.paste-hero .lede{font-size:15.5px}
+  .meta span{font-size:12.5px}
+  .keys{font-size:13px}
+  kbd{font-size:12px}
+  .now{font-size:13px}
+  .field label{font-size:11px}
+  .field select{font-size:13.5px}
+  .accent-btn{font-size:13px}
+  .speed output{font-size:14px}
+  .chip{font-size:13.5px}
+  .progress{font-size:12.5px}
+  .legend{font-size:13px}
+  .scene-no{font-size:30px}
+  .place{font-size:12px}
+  .scene h2{font-size:20px}
+  .summary{font-size:14.5px}
+  .row .who{font-size:14.5px}
+  .row .who small{font-size:11.5px}
+  .en-text{font-size:18px;line-height:1.75}
+  .ko-text{font-size:14px}
+  .point{font-size:13px}
+  .act{font-size:12.5px}
+  .heard-mark{font-size:12px}
+  .pop .pop-word{font-size:20px}
+  .pop .pop-mean{font-size:15.5px}
+  .pop .pop-phrase b{font-size:15px}
+  .pop .pop-phrase span{font-size:14px}
+  .drawer-head h2{font-size:20px}
+  .drawer .target{font-size:19px}
+  .drawer .target-ko{font-size:14px}
+  .drawer textarea{font-size:16px}
+  .sbtn{font-size:14px}
+  .rec-status{font-size:14px}
+  .compare .score{font-size:15.5px}
+  .cw{font-size:16px}
+  .compare .heard-text{font-size:14px}
+  .drawer .tip{font-size:13px}
+  .quiz h2{font-size:24px}
+  .opt{font-size:14px}
+  .feedback{font-size:13.5px}
+  footer{font-size:13px}
+  .paste-panel label{font-size:14.5px}
+  #pasteInput{font-size:15.5px}
+  .pbtn{font-size:14px}
+  .paste-note{font-size:13px}
+  .paste-status{font-size:14px}
+  .paste-no{font-size:13px}
+  .paste-play{font-size:13px}
+  .paste-src{font-size:17px;line-height:1.75}
+  .paste-trans{font-size:15px}
+}
+/* ---------- 모바일: 프렌즈 상단 고정 설정 바 축소 (접힌 상태 기본, 데스크톱 유지) ---------- */
+@media(max-width:760px){
+  .controls{padding:4px 0}
+  .controls .wrap{width:calc(100% - 16px)}
+  .controls-row{flex-wrap:nowrap;gap:4px 6px}
+  .controls.open .controls-row{flex-wrap:wrap;row-gap:6px}
+  .transport{gap:3px;flex:none}
+  .tbtn{width:28px;height:28px;font-size:11px;border-width:1px}
+  .tbtn.main{width:34px;height:34px;font-size:14px}
+  .now{flex:1 1 auto;min-width:0;font-size:10.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .settings-toggle{display:inline-flex;align-items:center;flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:0 9px;min-height:28px;font-weight:800;font-size:11px}
+  .controls:not(.open) .field,.controls:not(.open) .chip{display:none}
+  .controls.open .field{gap:0;flex:1 1 44%;min-width:0}
+  .controls.open .field:has(.accent-flags){flex:1 1 100%}
+  .controls.open .field label{font-size:9.5px;line-height:1.3}
+  .controls.open .field select{font-size:11px;padding:3px 6px;min-height:28px;width:100%;max-width:100%;border-radius:8px;border-width:1px}
+  .controls.open #femaleVoiceSel,.controls.open #maleVoiceSel{width:100%;max-width:100%}
+  .controls.open .accent-flags{gap:4px;max-width:100%}
+  .controls.open .accent-btn{min-height:26px;padding:2px 8px 2px 4px;font-size:11px;gap:4px;border-width:1px}
+  .controls.open .accent-btn .flag{width:20px;height:13px;border-radius:3px}
+  .controls.open .accent-btn .rec-flag{font-size:10px}
+  .controls.open .speed{gap:4px}
+  .controls.open .speed input[type=range]{width:64px;height:28px}
+  .controls.open .speed output{font-size:11px;min-width:36px}
+  .controls.open .chip{min-height:26px;padding:3px 9px;font-size:11px;border-width:1px}
+  .progress{margin-top:4px;gap:7px;font-size:10.5px}
+  .bar{height:5px}
+  .row{scroll-margin-top:92px}
+}
+/* ---------- 모바일: 그 밖의 선택 버튼·설정도 전부 축소 (데스크톱 유지) ---------- */
+@media(max-width:760px){
+  .eyebrow{padding:4px 11px;font-size:11.5px}
+  .lang-picker{gap:9px;margin-top:22px}
+  .lang-btn{gap:10px;padding:11px 13px;min-height:62px;border-radius:15px;border-top-width:5px}
+  .lang-btn .flag{width:42px;height:28px;border-radius:5px}
+  .lang-btn-text strong{font-size:18px}
+  .lang-btn-text small{font-size:11.5px}
+  .lang-btn-go{font-size:16px}
+  .card .card-go{padding:7px 15px;font-size:12.5px;margin-top:10px}
+  .card .card-meta span{padding:2px 8px;font-size:11px}
+  .back-btn{margin-top:14px;padding:6px 12px;min-height:34px;font-size:12.5px;border-width:1px}
+  .meta{gap:6px}
+  .meta span{padding:3px 9px;font-size:11.5px}
+  .keys{gap:5px 14px;font-size:12px;margin-bottom:12px}
+  kbd{padding:0 6px;font-size:11px;border-radius:5px}
+  .act{padding:4px 10px;min-height:30px;font-size:11.5px;border-width:1px}
+  .row-actions{gap:5px}
+  .badge{font-size:10px;padding:1px 7px}
+  .paste-controls{gap:7px;margin-top:10px}
+  .paste-controls .field{flex:1 1 42%;min-width:0}
+  .paste-controls .field label{font-size:10.5px}
+  .paste-controls .field select{font-size:12px;padding:5px 8px;min-height:34px;width:100%;max-width:100%;border-radius:9px;border-width:1px}
+  .pbtn{padding:7px 13px;min-height:36px;font-size:12.5px;border-width:1px}
+  .pbtn.primary{padding:7px 17px}
+  .paste-play{padding:5px 11px;min-height:32px;font-size:12px;border-width:1px}
+  .sbtn{padding:7px 13px;min-height:36px;font-size:12.5px;border-width:1px}
+  .shadow-btns{gap:7px;margin-top:12px}
+  .drawer .x{width:34px;height:34px;font-size:14px}
+  .opt{padding:6px 12px;min-height:34px;font-size:12.5px;border-width:1px}
+  .opts{gap:7px}
+  .pop .pop-actions button{padding:7px;min-height:36px;font-size:13px}
+}
+/* ---------- 모바일: 중간 크기 글자만 한 단계 더 축소 (메인 제목·세부 설명은 유지) ---------- */
+@media(max-width:760px){
+  .lang-btn-text strong{font-size:16px}
+  .lang-head h2{font-size:21px}
+  .card h3{font-size:17.5px}
+  .scene-no{font-size:26px}
+  .scene h2{font-size:17.5px}
+  .row .who{font-size:13.5px}
+  .en-text{font-size:16px;line-height:1.7}
+  .pop .pop-word{font-size:17px}
+  .pop .pop-mean{font-size:14px}
+  .pop .pop-phrase b{font-size:13.5px}
+  .drawer-head h2{font-size:17px}
+  .drawer .target{font-size:16.5px;line-height:1.55}
+  .compare .score{font-size:14px}
+  .cw{font-size:14.5px}
+  .quiz h2{font-size:20px}
+  .q p{font-size:14px}
+  .paste-panel label{font-size:13.5px}
+  .paste-src{font-size:15.5px;line-height:1.7}
+  .paste-trans{font-size:13.5px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.bar i{transition:none}}
 </style>
 </head>
@@ -442,7 +602,7 @@ footer .box{border-top:1px solid var(--line);padding-top:20px}
 
   <div class="controls">
     <div class="wrap">
-      <div class="controls-row">
+      <div class="controls-row" id="controlsRow">
         <div class="transport">
           <button class="tbtn" id="prevBtn" type="button" aria-label="이전 문장">⏮</button>
           <button class="tbtn main" id="playBtn" type="button" aria-label="연속 재생 — 다음 문장으로 바로 넘어가요 (스페이스)" title="연속 재생 — 다음 문장으로 바로 넘어가요 (스페이스)">▶</button>
@@ -450,6 +610,7 @@ footer .box{border-top:1px solid var(--line);padding-top:20px}
           <button class="tbtn" id="stopBtn" type="button" aria-label="처음부터">⏹</button>
         </div>
         <div class="now" id="nowLabel">문장을 고르고 <b>Space</b> 연속 재생</div>
+        <button class="settings-toggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="controlsRow">설정 ▾</button>
         <div class="field">
           <label id="accentLabel">억양 · 나라 선택</label>
           <div class="accent-flags" id="accentFlags" role="group" aria-labelledby="accentLabel"></div>
@@ -1148,6 +1309,13 @@ function bindToggle(id, fn){
 }
 bindToggle('toggleKo', function(on){ document.body.classList.toggle('hide-ko', on); });
 bindToggle('togglePhrase', function(on){ document.body.classList.toggle('no-phrase', !on); });
+/* 모바일: 상단 설정 바 접기/펴기 (기본 접힘, 데스크톱에서는 버튼 숨김) */
+$('settingsToggle').addEventListener('click', function(){
+  var bar = document.querySelector('.controls');
+  var open = bar.classList.toggle('open');
+  this.setAttribute('aria-expanded', String(open));
+  this.textContent = open ? '설정 ▴' : '설정 ▾';
+});
 
 /* 키보드: 스페이스 재생/멈춤, 화살표 문장 이동 */
 document.addEventListener('keydown', function(e){
