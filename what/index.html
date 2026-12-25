@@ -44,26 +44,49 @@
     padding: 0 16px calc(104px + env(safe-area-inset-bottom, 0px));
   }
 
-  /* soft white veil over the left crop edge where the baked-in artwork text is cut
-     (only visible on the hanbok slide, whose crop starts inside the text block) */
+  /* slide artwork: the royal slide (3rd) keeps the full-bleed cover crop, unchanged */
+  .stage .slide { object-fit: cover; object-position: 88% 50%; }
+  .stage .bird-art { width: 100%; height: 100%; object-fit: cover; object-position: 88% 50%; }
+
+  /* palace eaves (1st) and hanbok woman (2nd): shown 15% smaller on phones.
+     height:85% zooms the cover crop out by 15% (artwork renders at 0.85x), pinned to the
+     right-bottom edge so the artwork's natural right edge stays on the screen edge and the
+     spare white air opens above, like the royal slide. The king & queen slide is untouched. */
+  .stage > .slide:nth-child(1),
+  .stage > .slide:nth-child(2) {
+    inset: auto 0 0 auto;
+    width: auto;
+    height: 85%;
+    object-position: 50% 50%;
+  }
+  .stage > .slide:nth-child(2) { right: min(0px, calc(50vw - 28vh)); }
+
+  /* soft white veils over the left screen edge where the baked-in artwork text tail
+     ("...한국말 -", source y 264..330, x <= 1012) peeks in on the shorter phones.
+     ::before covers the royal slide's untouched crop (tail at y 264..330 of its cover fit);
+     ::after covers the two 0.85x slides (image starts 15% down, so their tail sits lower). */
   .stage::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 25.5%;
-    width: calc(0.81 * 100vw - 0.2924 * 100vh + 34px);
-    height: 11.5%;
-    background: linear-gradient(90deg, #fcfcfc 0, #fcfcfc calc(100% - 26px), rgba(252, 252, 252, 0) 100%);
+    top: 26.5%;
+    width: max(0px, calc(0.88 * 100vw - 0.4072 * 100vh + 26px));
+    height: 7.6%;
+    background: linear-gradient(90deg, #fefefe 0, #fefefe calc(100% - 26px), rgba(254, 254, 254, 0) 100%);
     z-index: 1;
     pointer-events: none;
   }
-
-  /* slide artwork: full-bleed cover, cropped to the illustration side */
-  /* 88% puts the crop window (x 1012..1466 of 1604) right of the baked-in left text block (ends x 1011);
-     the hanbok slide uses 81% so the model clears the brand mark (veil above hides the cut text tail) */
-  .stage .slide { object-fit: cover; object-position: 88% 50%; }
-  .stage .slide:nth-child(2) { object-position: 81% 50%; }
-  .stage .bird-art { width: 100%; height: 100%; object-fit: cover; object-position: 88% 50%; }
+  .stage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 37.3%;
+    width: max(0px, calc(100vw - 0.5129 * 100vh + 26px));
+    height: 9.2%;
+    background: linear-gradient(90deg, #fefefe 0, #fefefe calc(100% - 22px), rgba(254, 254, 254, 0) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
 
   /* desktop-only patch shapes over the baked-in artwork are not used in the cover crop */
   .question-cover, .eaves-cleanup { display: none; }
