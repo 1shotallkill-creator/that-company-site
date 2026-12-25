@@ -44,6 +44,10 @@
     padding: 0 16px calc(104px + env(safe-area-inset-bottom, 0px));
   }
 
+  /* the two 0.85x slides sit 15% down; fade the page white into the artwork's white just
+     above their top edge so no tonal seam shows where the picture begins */
+  .stage { background: linear-gradient(to bottom, #fcfcfc 0, #fcfcfc calc(15% - 14px), #fefefe 15%, #fefefe 100%); }
+
   /* slide artwork: the royal slide (3rd) keeps the full-bleed cover crop, unchanged */
   .stage .slide { object-fit: cover; object-position: 88% 50%; }
   .stage .bird-art { width: 100%; height: 100%; object-fit: cover; object-position: 88% 50%; }
