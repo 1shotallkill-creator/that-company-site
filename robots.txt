@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /what
+Disallow: /what/
 
 Sitemap: https://thatcompany.co.kr/sitemap.xml
