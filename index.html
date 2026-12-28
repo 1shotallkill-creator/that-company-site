@@ -91,7 +91,9 @@
     .socks-preview-btn{display:inline-flex;align-items:center;gap:14px;margin-top:4px;background:var(--ink);color:#fff;padding:12px 16px;font-size:14.5px;letter-spacing:-.01em;transition:background .2s}
     .socks-preview:hover .socks-preview-btn{background:#333}
     .socks-preview-btn i{font-style:normal;font-size:15px}
-    @media(max-width:850px){.socks-preview{grid-template-columns:1fr;gap:16px;padding:14px}.socks-preview-btn{align-self:stretch;justify-content:space-between}}
+    .socks-preview--gift .socks-preview-thumb{display:block;border:1px solid rgba(23,24,23,.1);border-radius:8px;overflow:hidden;background:#efece3}
+    .socks-preview--gift .socks-preview-thumb img{width:100%;height:auto;aspect-ratio:960/1045;object-fit:contain}
+    @media(max-width:850px){.socks-preview{grid-template-columns:1fr;gap:16px;padding:14px}.socks-preview-btn{align-self:stretch;justify-content:space-between}.socks-preview--gift .socks-preview-thumb{max-width:320px}}
     @media(max-width:700px){header{height:auto;flex-wrap:wrap;padding:16px 0 0;gap:0}.nav{width:100%;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding:12px 0 13px}}
     /* ---------- 우측 배너(AI WATCH · Mooooney) ---------- */
     .side-banners{position:fixed;right:0;top:46%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:11px;font-family:var(--sans)}
@@ -267,6 +269,17 @@
         </div>
         <p class="goods-region-note">지역 이름만 바꿔 ‘I ♥ ○○’ 라인으로 제작·납품합니다. 관광지·어촌체험마을·숙박업소의 웰컴 굿즈부터 매장 판매용 기념품까지 함께 상담합니다.</p>
       </div>
+      <a class="socks-preview socks-preview--gift" href="goods.html#gift-set" aria-label="I ♥ Korea 3켤레 선물세트 안내 — 굿즈 페이지에서 보기">
+        <span class="socks-preview-thumb">
+          <img src="assets/goods/thumbs/i-love-korea-3pack-set.webp" alt="크라프트 필로우 박스에 담긴 ‘I ♥ Korea’ 양말 3켤레 선물세트 안내 이미지" width="720" height="784" loading="lazy" decoding="async">
+        </span>
+        <span class="socks-preview-copy">
+          <small>Gift set · 3 pairs</small>
+          <strong>I ♥ Korea 3켤레 선물세트 — 크라프트 필로우 박스</strong>
+          <em>화이트·블랙·자주 세 켤레가 크라프트 선물 박스에 담깁니다. 박스 뒷면에는 ‘니가 사면 나도 산다’를 10개국어로 적었고, 옆 안쪽 QR 스티커를 찍으면 영상 선물을 확인합니다.</em>
+          <span class="socks-preview-btn">선물세트 자세히 보기 <i aria-hidden="true">→</i></span>
+        </span>
+      </a>
       <a class="socks-preview" href="goods.html#socks" aria-label="I ♥ Korea 양말 3색과 QR SOCKS 홍보 영상 — 굿즈 페이지에서 보기">
         <span class="socks-preview-thumbs" aria-hidden="true">
           <img src="assets/goods/thumbs/i-love-korea-socks-white.webp" alt="" width="900" height="720" loading="lazy" decoding="async">
