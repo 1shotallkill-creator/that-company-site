@@ -51,22 +51,22 @@ section[id]{scroll-margin-top:16px}
 .nav a:hover{color:var(--ink)}
 .nav .nav-home{color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:3px}
 
-/* ── hero ── */
-.hero{padding:74px 0 98px;display:grid;grid-template-columns:1.04fr .96fr;gap:5%;align-items:center;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;right:-9%;top:7%;width:48vw;max-width:640px;aspect-ratio:1;border-radius:50%;background:var(--cream);z-index:0;pointer-events:none}
-.hero-copy,.hero-art{position:relative;z-index:1}
+/* ── hero (video-first, centered column) ── */
+.hero{padding:30px 0 56px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .spec{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;letter-spacing:.04em;color:var(--muted);background:rgba(255,255,255,.6);line-height:1.4}
 .spec i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(99,170,241,.25);flex:none}
-.spec.dark{background:rgba(247,245,239,.06);border-color:rgba(247,245,239,.2);color:rgba(247,245,239,.82)}
-h1{font-size:clamp(56px,8.2vw,104px);line-height:1.02;letter-spacing:-.055em;font-weight:750;margin:22px 0 0}
+h1{font-size:clamp(42px,4.8vw,66px);line-height:1.04;letter-spacing:-.055em;font-weight:750;margin:12px 0 0}
 h1 .ko{color:var(--blue-d)}
-.slogan{font-size:clamp(25px,3vw,36px);font-weight:680;letter-spacing:-.055em;margin:18px 0 0;line-height:1.3}
-.slogan-en{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.6vw,19px);color:var(--muted);margin:8px 0 0}
-.lead{font-size:16.5px;line-height:1.85;color:#4a4d46;margin:22px 0 0;max-width:450px;letter-spacing:-.02em}
-.lead b{font-weight:700;color:var(--ink);letter-spacing:0}
-.brandcopy{display:inline-flex;align-items:center;gap:10px;margin:24px 0 0;padding:8px 15px 8px 13px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:14.5px;font-weight:650;letter-spacing:-.02em;line-height:1.5}
+.slogan{font-size:clamp(20px,2.3vw,28px);font-weight:680;letter-spacing:-.055em;margin:8px 0 0;line-height:1.3;display:flex;align-items:baseline;justify-content:center;gap:6px 16px;flex-wrap:wrap}
+.slogan-en{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(15px,1.5vw,18px);color:var(--muted);margin:0;letter-spacing:.01em}
+.hero-video{margin:20px 0 0;width:min(860px,100%)}
+.hero-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#15161b;border-radius:14px;border:1px solid rgba(23,24,23,.22);box-shadow:0 34px 64px -34px rgba(23,24,23,.5),0 10px 24px rgba(23,24,23,.12);object-fit:contain}
+.video-cap{margin:9px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.01em;line-height:1.5}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+.btn-lg{padding:17px 26px;font-size:16.5px}
+.hero-note{margin:14px 0 0;font-size:13.5px;color:var(--muted);letter-spacing:-.01em;line-height:1.6;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
+.brandcopy{display:inline-flex;align-items:center;gap:10px;margin:0;padding:6px 14px 6px 12px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:650;letter-spacing:-.02em;line-height:1.5}
 .brandcopy:before{content:"";width:16px;height:1px;background:var(--gold);flex:none}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:4px;font-size:15.5px;font-weight:650;letter-spacing:-.01em;border:1px solid var(--ink);cursor:pointer;text-decoration:none;transition:transform .18s,background .18s,color .18s,border-color .18s;line-height:1.25;text-align:center}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--blue-d);outline-offset:3px}
@@ -80,45 +80,6 @@ h1 .ko{color:var(--blue-d)}
 .btn-outline-l:hover{border-color:var(--paper);background:rgba(247,245,239,.08)}
 .btn .arr{font-size:16px;transition:transform .18s;line-height:1}
 .btn:hover .arr{transform:translateX(3px)}
-
-/* ── hero app mock ── */
-.hero-art{margin:0;display:flex;flex-direction:column;align-items:flex-end}
-.win{width:min(100%,560px);background:#1c1d1b;border-radius:14px;border:1px solid rgba(23,24,23,.35);box-shadow:0 36px 70px -28px rgba(23,24,23,.5),0 8px 22px rgba(23,24,23,.14);color:#eceae1;overflow:hidden;font-size:11px;line-height:1.35;transform:rotate(.6deg)}
-.win-bar{display:flex;align-items:center;gap:6px;padding:11px 13px;background:#262724;border-bottom:1px solid rgba(255,255,255,.07)}
-.win-bar i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
-.win-bar .r{background:#ff5f57}.win-bar .y{background:#febc2e}.win-bar .g{background:#28c840}
-.win-title{margin-left:7px;font-weight:800;letter-spacing:-.02em;font-size:12px;white-space:nowrap}
-.win-title small{font-weight:400;color:rgba(236,234,225,.55);margin-left:5px;letter-spacing:0}
-.win-search{margin-left:auto;background:rgba(255,255,255,.08);border-radius:6px;padding:4px 10px;font-size:10px;color:rgba(236,234,225,.6);min-width:104px;white-space:nowrap}
-.win-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.06)}
-.chips{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;min-width:0}
-.chips b{font-weight:500;font-size:9.5px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(236,234,225,.72);white-space:nowrap}
-.chips b.on{background:var(--blue);color:#10233a;font-weight:700}
-.zoom{display:flex;align-items:center;gap:6px;font-size:10px;color:rgba(236,234,225,.6);white-space:nowrap;flex:none}
-.zoom .bar{width:44px;height:3px;border-radius:2px;background:rgba(255,255,255,.16);position:relative}
-.zoom .bar:after{content:"";position:absolute;left:58%;top:-3px;width:9px;height:9px;border-radius:50%;background:#eceae1}
-.win-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 13px}
-.cell{background:#262724;border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:5px 5px 6px;min-width:0}
-.cell.sel{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
-.thumb{aspect-ratio:4/3;border-radius:5px;display:flex;align-items:flex-end;padding:4px 5px;font-size:8px;font-weight:800;letter-spacing:.05em;color:rgba(16,24,32,.6);line-height:1}
-.t-image{background:linear-gradient(135deg,#cfe3f8,#8dbdf0)}
-.t-doc{background:linear-gradient(135deg,#f1e7c8,#e2cd8e)}
-.t-hwp{background:linear-gradient(135deg,#d8ecdc,#a7d3b4)}
-.t-psd{background:linear-gradient(135deg,#d9d1f4,#b3a4e8)}
-.t-vid{background:linear-gradient(135deg,#f5d3c4,#e8a98b)}
-.t-sheet{background:linear-gradient(135deg,#d5e8e6,#9fc9c4)}
-.t-ai{background:linear-gradient(135deg,#f3ddc0,#e2b77d)}
-.t-jpg{background:linear-gradient(135deg,#e3e5e9,#b9bec7)}
-.fn{overflow:hidden;margin-top:5px;font-size:9.5px;color:#eceae1;white-space:nowrap;height:13px;line-height:13px}
-.fn .track{display:inline-block;white-space:nowrap;animation:marq 11s linear infinite}
-.fn .track span{display:inline-block;padding-right:2.6em}
-.cell:nth-child(2n) .track{animation-duration:13s}
-.cell:nth-child(3n) .track{animation-duration:9.5s}
-@keyframes marq{to{transform:translateX(-50%)}}
-.meta{font-size:8px;color:rgba(236,234,225,.45);margin-top:2px;letter-spacing:.02em;white-space:nowrap}
-.win-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-top:1px solid rgba(255,255,255,.07);font-size:9.5px;color:rgba(236,234,225,.62);white-space:nowrap;overflow:hidden}
-.win-foot b{color:var(--blue);font-weight:700}
-.win-cap{margin:12px 2px 0;font-size:12px;color:var(--muted);letter-spacing:.02em;text-align:right}
 
 /* ── shared section head ── */
 .kicker{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:10px;line-height:1.5}
@@ -190,6 +151,17 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
 .plan-pro .hint{color:rgba(247,245,239,.55)}
 .plan-free .price .per{margin-left:2px}
 
+/* ── feedback offer ── */
+.feedback{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap}
+.feedback-copy{flex:1 1 380px;max-width:660px}
+.feedback .f-tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue-d);font-weight:700;line-height:1.4}
+.feedback h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.045em;font-weight:680;margin:10px 0 0;line-height:1.3}
+.feedback p{font-size:14.5px;line-height:1.8;color:var(--muted);margin:10px 0 0;letter-spacing:-.015em}
+.feedback p b{color:var(--ink);font-weight:700}
+.feedback .fb-mail{margin-top:6px;font-size:13.5px}
+.feedback .fb-mail a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(23,24,23,.35)}
+.feedback .btn{flex:none}
+
 /* ── download (dark) ── */
 .download{background:var(--ink);color:var(--paper);padding:104px 0}
 .dl-panel{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
@@ -217,10 +189,7 @@ footer{padding:28px 0 34px}
 
 /* ── responsive ── */
 @media(max-width:980px){
-  .hero{grid-template-columns:1fr;gap:46px;padding:58px 0 78px}
-  .hero:before{width:80vw;right:-22%;top:38%}
-  .hero-art{align-items:center}
-  .win-cap{text-align:center}
+  .hero{padding:26px 0 50px}
   .f-grid{grid-template-columns:1fr}
   .p-grid{grid-template-columns:1fr}
   .dl-panel{grid-template-columns:1fr;gap:34px}
@@ -246,21 +215,21 @@ footer{padding:28px 0 34px}
   .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:1px solid var(--line)}
   .cmp tbody tr:last-child td.us{border-bottom:0}
   .plan{padding:28px 24px 26px}
+  .feedback{padding:24px 22px}
   .dl-aside{padding-top:26px;gap:18px}
   .foot-in{flex-direction:column;align-items:flex-start;gap:8px}
 }
 @media(max-width:520px){
   .wrap{width:calc(100% - 32px)}
-  h1{font-size:58px}
-  .hero{padding:44px 0 64px;gap:38px}
-  .hero:before{top:42%}
-  .win{transform:none}
-  .win-grid{grid-template-columns:repeat(3,1fr)}
-  .cell:nth-child(n+7){display:none}
-  .chips b:nth-child(n+5){display:none}
-  .win-search{min-width:78px}
-  .actions .btn{flex:1 1 100%}
-  .win-foot span:last-child{display:none}
+  h1{font-size:44px}
+  .hero{padding:20px 0 42px}
+  .hero-video{margin-top:16px}
+  .hero-video video{border-radius:10px}
+  .hero-cta{margin-top:14px;flex-direction:column;align-items:stretch;width:100%}
+  .hero-cta .btn{width:100%}
+  .btn-lg{padding:15px 18px;font-size:15.5px}
+  .slogan-en{display:block;width:100%}
+  .feedback .btn{width:100%}
   .features,.compare,.pricing,.download{padding:68px 0 70px}
   .price .amt{font-size:52px}
 }
@@ -292,81 +261,23 @@ h1,h2,.slogan{font-family:var(--serif)}
 <main>
   <!-- ── HERO ── -->
   <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="spec"><i aria-hidden="true"></i>macOS 14.0+ · Apple Silicon</p>
-      <h1 id="hero-title">SeeAll <span class="ko">다됨</span></h1>
-      <p class="slogan">뭐든 다 보이고 다 됨</p>
-      <p class="slogan-en">See everything. Flip anything.</p>
-      <p class="lead">바탕화면·문서·다운로드·사진·동영상·음악까지. 폴더를 열지 않고 한 창에서 전부 훑어보고, <b>⌘+</b> 한 번으로 책 넘기듯 넘기는 macOS 통합 미리보기.</p>
-      <p class="brandcopy">오늘은 새우잠, 내일은 고래</p>
-      <div class="actions">
-        <a class="btn btn-ink" href="#download">무료 5회 체험 받기 <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#buy">평생 라이선스 구매 <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
+    <p class="spec"><i aria-hidden="true"></i>macOS 14.0+ · Apple Silicon</p>
+    <h1 id="hero-title">SeeAll <span class="ko">다됨</span></h1>
+    <p class="slogan">뭐든 다 보이고 다 됨 <span class="slogan-en">See everything. Flip anything.</span></p>
 
-    <figure class="hero-art">
-      <div class="win" aria-hidden="true">
-        <div class="win-bar">
-          <i class="r"></i><i class="y"></i><i class="g"></i>
-          <span class="win-title">SeeAll 다됨 <small>뭐든 다 보이고 다 됨</small></span>
-          <span class="win-search">파일 이름 검색</span>
-        </div>
-        <div class="win-tools">
-          <div class="chips">
-            <b class="on">전체 1,284</b><b>이미지</b><b>영상</b><b>문서</b><b>디자인</b><b>압축</b>
-          </div>
-          <div class="zoom"><span>−</span><span class="bar"></span><span>+</span></div>
-        </div>
-        <div class="win-grid">
-          <div class="cell">
-            <div class="thumb t-image">PNG</div>
-            <div class="fn"><div class="track"><span>2027_상반기_브랜드_리뉴얼_최종_수정_시안_01.png</span><span>2027_상반기_브랜드_리뉴얼_최종_수정_시안_01.png</span></div></div>
-            <div class="meta">PNG · 1.2 MB</div>
-          </div>
-          <div class="cell sel">
-            <div class="thumb t-doc">PDF</div>
-            <div class="fn"><div class="track"><span>거래처_계약서_최종_서명본_스캔본_02.pdf</span><span>거래처_계약서_최종_서명본_스캔본_02.pdf</span></div></div>
-            <div class="meta">PDF · 842 KB</div>
-          </div>
-          <div class="cell">
-            <div class="thumb t-hwp">HWP</div>
-            <div class="fn"><div class="track"><span>제안서_디자인_시안_수정_3차_완성_03.hwp</span><span>제안서_디자인_시안_수정_3차_완성_03.hwp</span></div></div>
-            <div class="meta">HWP · 2.1 MB</div>
-          </div>
-          <div class="cell">
-            <div class="thumb t-psd">PSD</div>
-            <div class="fn"><div class="track"><span>제품_촬영_원본_보정_컬러_셀렉_04.psd</span><span>제품_촬영_원본_보정_컬러_셀렉_04.psd</span></div></div>
-            <div class="meta">PSD · 48.6 MB</div>
-          </div>
-          <div class="cell">
-            <div class="thumb t-vid">MOV</div>
-            <div class="fn"><div class="track"><span>광고_영상_최종_편집_자막_포함_05.mov</span><span>광고_영상_최종_편집_자막_포함_05.mov</span></div></div>
-            <div class="meta">MOV · 124 MB</div>
-          </div>
-          <div class="cell">
-            <div class="thumb t-sheet">XLSX</div>
-            <div class="fn"><div class="track"><span>일정표_2027_1분기_확정_버전_06.xlsx</span><span>일정표_2027_1분기_확정_버전_06.xlsx</span></div></div>
-            <div class="meta">XLSX · 36 KB</div>
-          </div>
-          <div class="cell">
-            <div class="thumb t-ai">AI</div>
-            <div class="fn"><div class="track"><span>로고_아이콘_최종_납품_파일_07.ai</span><span>로고_아이콘_최종_납품_파일_07.ai</span></div></div>
-            <div class="meta">AI · 18.2 MB</div>
-          </div>
-          <div class="cell">
-            <div class="thumb t-jpg">JPG</div>
-            <div class="fn"><div class="track"><span>현장_사진_백업_정리_완료_08.jpg</span><span>현장_사진_백업_정리_완료_08.jpg</span></div></div>
-            <div class="meta">JPG · 3.4 MB</div>
-          </div>
-        </div>
-        <div class="win-foot">
-          <span><b>◀</b> 3 / 48 <b>▶</b></span>
-          <span>선택 · 제안서.hwp · ~/Downloads</span>
-        </div>
-      </div>
-      <figcaption class="win-cap">화면 구성 예시 · SeeAll 다됨 v1.0</figcaption>
+    <figure class="hero-video">
+      <video controls playsinline preload="metadata" poster="../assets/seeall-intro-poster.jpg" width="1280" height="720" aria-label="SeeAll 다됨 23초 소개 영상">
+        <source src="https://github.com/1shotallkill-creator/that-company-site/releases/download/seeall-v1.0/seeall-intro-en-23s.mp4" type="video/mp4">
+        브라우저가 영상을 재생하지 못하면 <a href="https://github.com/1shotallkill-creator/that-company-site/releases/download/seeall-v1.0/seeall-intro-en-23s.mp4">seeall-intro-en-23s.mp4 (23초)</a>를 내려받아 보세요.
+      </video>
+      <figcaption class="video-cap">23초 소개 영상 · 소리를 켜고 보세요</figcaption>
     </figure>
+
+    <div class="hero-cta">
+      <a class="btn btn-ink btn-lg" href="https://github.com/1shotallkill-creator/that-company-site/releases/download/seeall-v1.0/SeeAll-1.0.dmg" rel="noopener">무료 다운로드 · SeeAll-1.0.dmg <span class="arr" aria-hidden="true">↓</span></a>
+      <a class="btn btn-ghost btn-lg" href="https://buy.polar.sh/polar_cl_bKGhzeQtTMhQI4FS3cGb82aGJL1ak6LE5onO43Xv0tS" target="_blank" rel="noopener noreferrer">얼리버드 $14 평생 라이선스 구매 <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <p class="hero-note"><span class="brandcopy">오늘은 새우잠, 내일은 고래</span><span>무료 5회 체험 · 구독 없음 · 한 번 결제 평생 사용</span></p>
   </section>
 
   <!-- ── FEATURES ── -->
@@ -507,6 +418,16 @@ h1,h2,.slogan{font-family:var(--serif)}
           </div>
         </article>
       </div>
+
+      <aside class="feedback" aria-labelledby="feedback-title">
+        <div class="feedback-copy">
+          <span class="f-tag">Feedback · 피드백</span>
+          <h3 id="feedback-title">5회 다 써 보셨나요?</h3>
+          <p>짧은 피드백을 보내 주시면 여건 되는 선에서 <b>무료 체험을 더 열어 드리고</b>, 다음 업데이트에 반영합니다. 이메일 한 통이면 충분하고, 원하실 때 편하게 화면 공유 통화로 이야기해도 좋아요.</p>
+          <p class="fb-mail"><a href="mailto:1shotallkill@gmail.com">1shotallkill@gmail.com</a> · 편하실 때 한 줄만 보내 주세요.</p>
+        </div>
+        <a class="btn btn-ink" href="mailto:1shotallkill@gmail.com?subject=SeeAll%20%ED%94%BC%EB%93%9C%EB%B0%B1&amp;body=5%ED%9A%8C%20%EC%B2%B4%ED%97%98%ED%95%B4%20%EB%B3%B4%EB%8B%88%20%EC%A2%8B%EC%95%98%EB%8D%98%20%EC%A0%90%3A%0A%0A%EC%95%84%EC%89%AC%EC%9B%A0%EB%8D%98%20%EC%A0%90%3A%0A%0A">피드백 보내기 <span class="arr" aria-hidden="true">→</span></a>
+      </aside>
     </div>
   </section>
 
