@@ -8,6 +8,9 @@
   <link rel="canonical" href="https://thatcompany.co.kr/goods.html">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="THAT COMPANY">
   <meta property="og:locale" content="ko_KR">
@@ -57,7 +60,7 @@
   }
   </script>
   <style>
-    :root{--paper:#f7f5ef;--ink:#171817;--blue:#63aaf1;--gold:#caa633;--cream:#eeeede;--muted:#4d5149;--line:rgba(23,24,23,.16);--sans:Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--serif:"Noto Serif KR",Georgia,serif}
+    :root{--paper:#f7f5ef;--ink:#171817;--blue:#63aaf1;--gold:#caa633;--cream:#eeeede;--muted:#4d5149;--line:rgba(23,24,23,.16);--sans:Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--serif:"Nanum Myeongjo","Noto Serif KR",Georgia,serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.wrap{width:min(1280px,calc(100% - 72px));margin:auto}
     header{height:96px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{width:156px;height:78px;object-fit:contain;mix-blend-mode:multiply}.nav{display:flex;gap:26px;font-size:15px;letter-spacing:.02em}.nav a{transition:color .2s}.nav a:hover,.nav a[aria-current="page"]{color:#28639a}.header-tag{font-size:13.5px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
     .kicker{font-size:13.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}h2{font-size:clamp(42px,5.6vw,70px);line-height:1.11;letter-spacing:-.09em;font-weight:570;margin:0}h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:#28639a}
@@ -135,6 +138,8 @@
     @media(max-width:700px){header{height:auto;flex-wrap:wrap;padding:16px 0 0;gap:0}.nav{width:100%;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding:12px 0 13px}}
     @media(max-width:480px){.wrap{width:calc(100% - 32px)}header{gap:12px}.nav{gap:clamp(4px,1.4vw,9px);font-size:14px;letter-spacing:-.02em;white-space:nowrap}.logo{width:112px;height:56px}.g-hero h1{font-size:52px}.g-hero .lead{font-size:15.5px}.g-meta{margin-top:24px}.g-meta span{font-size:12.5px;padding:6px 12px}.gallery{grid-template-columns:1fr;gap:20px}.tile-zoom{opacity:1;width:30px;height:30px;font-size:13px}.g-sec-head{align-items:flex-start}.g-sec-head h2{font-size:30px}.g-closing h2{font-size:34px}.lb-prev,.lb-next{width:42px;height:42px;font-size:20px}.lb-fig img{max-height:70vh}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    /* ── brand display type: Nanum Myeongjo (히어로 제목·섹션 제목) ── */
+    .g-hero h1,h2{font-family:var(--serif)}
   </style>
 </head>
 <body>
