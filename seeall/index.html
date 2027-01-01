@@ -66,7 +66,7 @@ h1 .ko{color:var(--blue-d)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:4px;font-size:15.5px;font-weight:650;letter-spacing:-.01em;border:1px solid var(--ink);cursor:pointer;text-decoration:none;transition:transform .18s,background .18s,color .18s,border-color .18s;line-height:1.25;text-align:center}
 .btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,.nav a:focus-visible,.modal-x:focus-visible,.modal-ok:focus-visible{outline:2px solid var(--blue-d);outline-offset:3px}
+.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--blue-d);outline-offset:3px}
 .btn-ink{background:var(--ink);color:#fff}
 .btn-ink:hover{background:#33352f}
 .btn-ghost{background:transparent;color:var(--ink)}
@@ -212,23 +212,6 @@ footer{padding:28px 0 34px}
 .foot-right a{text-decoration:none;border-bottom:1px solid rgba(23,24,23,.28);padding-bottom:2px;transition:border-color .2s}
 .foot-right a:hover{border-bottom-color:var(--ink);color:var(--ink)}
 
-/* ── modal ── */
-.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s}
-.modal[hidden]{display:none}
-.modal.show{opacity:1}
-.modal-back{position:absolute;inset:0;background:rgba(23,24,23,.64)}
-.modal-card{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;width:min(440px,100%);padding:34px 32px 28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:translateY(10px) scale(.985);transition:transform .22s;outline:none}
-.modal.show .modal-card{transform:none}
-.modal-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;border-radius:50%;display:grid;place-items:center;padding:0}
-.modal-x:hover{background:rgba(23,24,23,.08);color:var(--ink)}
-.modal-kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0;display:flex;align-items:center;gap:9px;line-height:1.5}
-.modal-kicker:before{content:"";width:20px;height:1px;background:var(--gold);flex:none}
-.modal-title{font-size:24px;letter-spacing:-.045em;font-weight:700;margin:12px 0 0;line-height:1.3}
-.modal-msg{font-size:15px;line-height:1.75;color:#3d403a;margin:12px 0 0;letter-spacing:-.015em;word-break:keep-all}
-.modal-msg a{color:var(--blue-d);font-weight:650;text-decoration:underline;text-underline-offset:3px}
-.modal-ok{width:100%;margin-top:24px}
-body.modal-open{overflow:hidden}
-
 /* ── responsive ── */
 @media(max-width:980px){
   .hero{grid-template-columns:1fr;gap:46px;padding:58px 0 78px}
@@ -277,8 +260,6 @@ body.modal-open{overflow:hidden}
   .win-foot span:last-child{display:none}
   .features,.compare,.pricing,.download{padding:68px 0 70px}
   .price .amt{font-size:52px}
-  .modal-card{padding:28px 22px 22px}
-  .modal-title{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -307,7 +288,7 @@ body.modal-open{overflow:hidden}
   <!-- ── HERO ── -->
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="spec"><i aria-hidden="true"></i>macOS 14.0+ · Apple Silicon &amp; Intel</p>
+      <p class="spec"><i aria-hidden="true"></i>macOS 14.0+ · Apple Silicon</p>
       <h1 id="hero-title">SeeAll <span class="ko">다됨</span></h1>
       <p class="slogan">뭐든 다 보이고 다 됨</p>
       <p class="slogan-en">See everything. Flip anything.</p>
@@ -532,17 +513,14 @@ body.modal-open{overflow:hidden}
         <h2 class="dl-title" id="download-title">SeeAll 다됨 v1.0 (.dmg)</h2>
         <p class="dl-file">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-          <b>SeeAll 다됨 v1.0 (.dmg)</b><span>macOS 14.0+ · Apple Silicon &amp; Intel</span>
+          <b>SeeAll 다됨 v1.0 (.dmg)</b><span>macOS 14.0+ · Apple Silicon</span>
         </p>
         <div class="dl-actions">
-          <button class="btn btn-light" type="button"
-            data-notice-kicker="Download · v1.0"
-            data-notice-title="다운로드 준비 중"
-            data-notice-msg="SeeAll 다됨 v1.0 (.dmg) 다운로드 호스팅 연결 준비 중입니다. 오픈 알림 문의: 1shotallkill@gmail.com">다운로드 · 준비 중 <span class="arr" aria-hidden="true">↓</span></button>
+          <a class="btn btn-light" href="https://github.com/1shotallkill-creator/that-company-site/releases/download/seeall-v1.0/SeeAll-1.0.dmg" rel="noopener">무료 다운로드 · SeeAll-1.0.dmg <span class="arr" aria-hidden="true">↓</span></a>
           <a class="btn btn-outline-l" href="#buy">평생 라이선스 보기</a>
         </div>
-        <p class="dl-note"><b>정식 .dmg 호스팅 연결 준비 중입니다.</b> 공개되면 이 페이지에서 바로 내려받을 수 있습니다.</p>
-        <p class="dl-note"><strong>초기 macOS 빌드 허용 방법</strong> · 앱을 우클릭 → 열기</p>
+        <p class="dl-note"><b>SeeAll-1.0.dmg</b> · 0.53 MB (529,994 bytes) · GitHub Releases에서 직접 내려받습니다.</p>
+        <p class="dl-note"><strong>처음 실행 시 보안 경고가 뜨면</strong> · 개발자 서명·공증 전 빌드라 앱을 우클릭 → 열기 한 번이 필요합니다. (또는 시스템 설정 → 개인정보 보호 및 보안 → 확인 없이 열기)</p>
       </div>
 
       <div class="dl-aside">
@@ -552,11 +530,11 @@ body.modal-open{overflow:hidden}
         </div>
         <div class="dl-item">
           <h4>요구 사항</h4>
-          <p>macOS 14.0+ · Apple Silicon &amp; Intel</p>
+          <p>macOS 14.0+ · Apple Silicon (M1 이상)</p>
         </div>
         <div class="dl-item">
           <h4>문의</h4>
-          <p>오픈 알림·문의: <a href="mailto:1shotallkill@gmail.com">1shotallkill@gmail.com</a></p>
+          <p>문의: <a href="mailto:1shotallkill@gmail.com">1shotallkill@gmail.com</a></p>
         </div>
       </div>
     </div>
@@ -573,87 +551,5 @@ body.modal-open{overflow:hidden}
   </div>
 </footer>
 
-<!-- ── NOTICE MODAL ── -->
-<div class="modal" id="notice" hidden>
-  <div class="modal-back" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeMsg" tabindex="-1">
-    <button class="modal-x" type="button" aria-label="닫기" data-close>×</button>
-    <p class="modal-kicker" id="noticeKicker">안내</p>
-    <h2 class="modal-title" id="noticeTitle">준비 중</h2>
-    <p class="modal-msg" id="noticeMsg"></p>
-    <button class="btn btn-ink modal-ok" type="button" data-close>확인</button>
-  </div>
-</div>
-
-<script>
-(function(){
-  var EMAIL='1shotallkill@gmail.com';
-  var modal=document.getElementById('notice');
-  var card=modal.querySelector('.modal-card');
-  var kickerEl=document.getElementById('noticeKicker');
-  var titleEl=document.getElementById('noticeTitle');
-  var msgEl=document.getElementById('noticeMsg');
-  var okBtn=modal.querySelector('.modal-ok');
-  var opener=null;
-  var hideTimer=null;
-
-  function renderMsg(text){
-    msgEl.textContent='';
-    var parts=text.split(EMAIL);
-    for(var i=0;i<parts.length;i++){
-      if(parts[i]) msgEl.appendChild(document.createTextNode(parts[i]));
-      if(i<parts.length-1){
-        var a=document.createElement('a');
-        a.href='mailto:'+EMAIL;
-        a.textContent=EMAIL;
-        msgEl.appendChild(a);
-      }
-    }
-  }
-
-  function openModal(btn){
-    if(!modal.hidden && modal.classList.contains('show')) return;
-    clearTimeout(hideTimer);
-    opener=btn||document.activeElement;
-    kickerEl.textContent=btn.getAttribute('data-notice-kicker')||'안내';
-    titleEl.textContent=btn.getAttribute('data-notice-title')||'안내';
-    renderMsg(btn.getAttribute('data-notice-msg')||'');
-    modal.hidden=false;
-    document.body.classList.add('modal-open');
-    requestAnimationFrame(function(){
-      modal.classList.add('show');
-      card.focus();
-    });
-  }
-
-  function closeModal(){
-    if(modal.hidden) return;
-    modal.classList.remove('show');
-    document.body.classList.remove('modal-open');
-    hideTimer=setTimeout(function(){ modal.hidden=true; },200);
-    if(opener && typeof opener.focus==='function') opener.focus();
-  }
-
-  document.querySelectorAll('[data-notice-msg]').forEach(function(btn){
-    btn.addEventListener('click',function(){ openModal(btn); });
-  });
-
-  modal.querySelectorAll('[data-close]').forEach(function(el){
-    el.addEventListener('click',closeModal);
-  });
-
-  document.addEventListener('keydown',function(e){
-    if(modal.hidden) return;
-    if(e.key==='Escape'){ e.preventDefault(); closeModal(); return; }
-    if(e.key==='Tab'){
-      var f=modal.querySelectorAll('button, a[href]');
-      if(!f.length) return;
-      var first=f[0], last=f[f.length-1];
-      if(e.shiftKey && (document.activeElement===first || document.activeElement===card)){ e.preventDefault(); last.focus(); }
-      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
-    }
-  });
-})();
-</script>
 </body>
 </html>
