@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ef">
+<meta name="description" content="SeeAll(다됨) — 폴더 벽 없이 한 창에서 모든 파일을 미리 보고, ⌘+/⌘− 크기 조절과 책 넘김으로 탐색하는 macOS 통합 미리보기 앱. 무료 5회 체험, 얼리버드 평생 라이선스 $14.">
+<title>SeeAll 다됨 — 뭐든 다 보이고 다 됨 | THAT COMPANY</title>
+<link rel="canonical" href="https://thatcompany.co.kr/seeall/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THAT COMPANY">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://thatcompany.co.kr/seeall/">
+<meta property="og:title" content="SeeAll 다됨 — 뭐든 다 보이고 다 됨">
+<meta property="og:description" content="폴더 벽 없는 macOS 통합 미리보기. ⌘+/⌘− 크기 조절, 자동 페이지 분할, 책 넘김 탐색. 무료 5회 체험 · 얼리버드 평생 라이선스 $14.">
+<meta property="og:image" content="https://thatcompany.co.kr/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SeeAll 다됨 — 뭐든 다 보이고 다 됨">
+<meta name="twitter:description" content="폴더 벽 없는 macOS 통합 미리보기. ⌘+/⌘− 크기 조절, 자동 페이지 분할, 책 넘김 탐색. 무료 5회 체험 · 얼리버드 $14.">
+<meta name="twitter:image" content="https://thatcompany.co.kr/assets/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SeeAll (다됨)","alternateName":["SeeAll","다됨"],"operatingSystem":"macOS 14.0+","applicationCategory":"UtilitiesApplication","url":"https://thatcompany.co.kr/seeall/","description":"폴더 벽 없이 한 창에서 모든 파일을 미리 보고, ⌘+/⌘− 크기 조절과 자동 페이지 분할로 책 넘기듯 탐색하는 macOS 통합 미리보기 앱.","publisher":{"@type":"Organization","name":"그회사 (THAT COMPANY)","url":"https://thatcompany.co.kr/"}}
+</script>
+<style>
+:root{--paper:#f7f5ef;--ink:#171817;--ink2:#20211f;--card-d:#222320;--blue:#63aaf1;--blue-d:#28639a;--gold:#caa633;--cream:#eeeede;--muted:#4d5149;--line:rgba(23,24,23,.16);--sans:Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--serif:Georgia,"Noto Serif KR","Nanum Myeongjo",serif;--wrap:min(1180px,calc(100% - 72px));--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+section[id]{scroll-margin-top:16px}
+.en{font-family:var(--serif);font-style:italic;letter-spacing:.01em;font-weight:400}
+
+/* ── header ── */
+.site-head{border-bottom:1px solid var(--line)}
+.head-in{height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
+.brand-name{font-size:23px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.brand-ko{font-size:12px;font-weight:700;letter-spacing:.04em;background:var(--ink);color:var(--paper);padding:3px 9px 4px;border-radius:999px;line-height:1.3}
+.nav{display:flex;align-items:center;gap:24px;font-size:14.5px;letter-spacing:.01em;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.nav .nav-home{color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:3px}
+
+/* ── hero ── */
+.hero{padding:74px 0 98px;display:grid;grid-template-columns:1.04fr .96fr;gap:5%;align-items:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-9%;top:7%;width:48vw;max-width:640px;aspect-ratio:1;border-radius:50%;background:var(--cream);z-index:0;pointer-events:none}
+.hero-copy,.hero-art{position:relative;z-index:1}
+.spec{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;letter-spacing:.04em;color:var(--muted);background:rgba(255,255,255,.6);line-height:1.4}
+.spec i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(99,170,241,.25);flex:none}
+.spec.dark{background:rgba(247,245,239,.06);border-color:rgba(247,245,239,.2);color:rgba(247,245,239,.82)}
+h1{font-size:clamp(56px,8.2vw,104px);line-height:1.02;letter-spacing:-.055em;font-weight:750;margin:22px 0 0}
+h1 .ko{color:var(--blue-d)}
+.slogan{font-size:clamp(25px,3vw,36px);font-weight:680;letter-spacing:-.055em;margin:18px 0 0;line-height:1.3}
+.slogan-en{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.6vw,19px);color:var(--muted);margin:8px 0 0}
+.lead{font-size:16.5px;line-height:1.85;color:#4a4d46;margin:22px 0 0;max-width:450px;letter-spacing:-.02em}
+.lead b{font-weight:700;color:var(--ink);letter-spacing:0}
+.brandcopy{display:inline-flex;align-items:center;gap:10px;margin:24px 0 0;padding:8px 15px 8px 13px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:14.5px;font-weight:650;letter-spacing:-.02em;line-height:1.5}
+.brandcopy:before{content:"";width:16px;height:1px;background:var(--gold);flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:4px;font-size:15.5px;font-weight:650;letter-spacing:-.01em;border:1px solid var(--ink);cursor:pointer;text-decoration:none;transition:transform .18s,background .18s,color .18s,border-color .18s;line-height:1.25;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.nav a:focus-visible,.modal-x:focus-visible,.modal-ok:focus-visible{outline:2px solid var(--blue-d);outline-offset:3px}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#33352f}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn-light:hover{background:#fff}
+.btn-outline-l{background:transparent;color:var(--paper);border-color:rgba(247,245,239,.45)}
+.btn-outline-l:hover{border-color:var(--paper);background:rgba(247,245,239,.08)}
+.btn .arr{font-size:16px;transition:transform .18s;line-height:1}
+.btn:hover .arr{transform:translateX(3px)}
+
+/* ── hero app mock ── */
+.hero-art{margin:0;display:flex;flex-direction:column;align-items:flex-end}
+.win{width:min(100%,560px);background:#1c1d1b;border-radius:14px;border:1px solid rgba(23,24,23,.35);box-shadow:0 36px 70px -28px rgba(23,24,23,.5),0 8px 22px rgba(23,24,23,.14);color:#eceae1;overflow:hidden;font-size:11px;line-height:1.35;transform:rotate(.6deg)}
+.win-bar{display:flex;align-items:center;gap:6px;padding:11px 13px;background:#262724;border-bottom:1px solid rgba(255,255,255,.07)}
+.win-bar i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+.win-bar .r{background:#ff5f57}.win-bar .y{background:#febc2e}.win-bar .g{background:#28c840}
+.win-title{margin-left:7px;font-weight:800;letter-spacing:-.02em;font-size:12px;white-space:nowrap}
+.win-title small{font-weight:400;color:rgba(236,234,225,.55);margin-left:5px;letter-spacing:0}
+.win-search{margin-left:auto;background:rgba(255,255,255,.08);border-radius:6px;padding:4px 10px;font-size:10px;color:rgba(236,234,225,.6);min-width:104px;white-space:nowrap}
+.win-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.06)}
+.chips{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;min-width:0}
+.chips b{font-weight:500;font-size:9.5px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(236,234,225,.72);white-space:nowrap}
+.chips b.on{background:var(--blue);color:#10233a;font-weight:700}
+.zoom{display:flex;align-items:center;gap:6px;font-size:10px;color:rgba(236,234,225,.6);white-space:nowrap;flex:none}
+.zoom .bar{width:44px;height:3px;border-radius:2px;background:rgba(255,255,255,.16);position:relative}
+.zoom .bar:after{content:"";position:absolute;left:58%;top:-3px;width:9px;height:9px;border-radius:50%;background:#eceae1}
+.win-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 13px}
+.cell{background:#262724;border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:5px 5px 6px;min-width:0}
+.cell.sel{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.thumb{aspect-ratio:4/3;border-radius:5px;display:flex;align-items:flex-end;padding:4px 5px;font-size:8px;font-weight:800;letter-spacing:.05em;color:rgba(16,24,32,.6);line-height:1}
+.t-image{background:linear-gradient(135deg,#cfe3f8,#8dbdf0)}
+.t-doc{background:linear-gradient(135deg,#f1e7c8,#e2cd8e)}
+.t-hwp{background:linear-gradient(135deg,#d8ecdc,#a7d3b4)}
+.t-psd{background:linear-gradient(135deg,#d9d1f4,#b3a4e8)}
+.t-vid{background:linear-gradient(135deg,#f5d3c4,#e8a98b)}
+.t-sheet{background:linear-gradient(135deg,#d5e8e6,#9fc9c4)}
+.t-ai{background:linear-gradient(135deg,#f3ddc0,#e2b77d)}
+.t-jpg{background:linear-gradient(135deg,#e3e5e9,#b9bec7)}
+.fn{overflow:hidden;margin-top:5px;font-size:9.5px;color:#eceae1;white-space:nowrap;height:13px;line-height:13px}
+.fn .track{display:inline-block;white-space:nowrap;animation:marq 11s linear infinite}
+.fn .track span{display:inline-block;padding-right:2.6em}
+.cell:nth-child(2n) .track{animation-duration:13s}
+.cell:nth-child(3n) .track{animation-duration:9.5s}
+@keyframes marq{to{transform:translateX(-50%)}}
+.meta{font-size:8px;color:rgba(236,234,225,.45);margin-top:2px;letter-spacing:.02em;white-space:nowrap}
+.win-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-top:1px solid rgba(255,255,255,.07);font-size:9.5px;color:rgba(236,234,225,.62);white-space:nowrap;overflow:hidden}
+.win-foot b{color:var(--blue);font-weight:700}
+.win-cap{margin:12px 2px 0;font-size:12px;color:var(--muted);letter-spacing:.02em;text-align:right}
+
+/* ── shared section head ── */
+.kicker{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:10px;line-height:1.5}
+.kicker:before{content:"";width:26px;height:1px;background:var(--gold);flex:none}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.sec-title{font-size:clamp(34px,4.6vw,54px);line-height:1.14;letter-spacing:-.06em;font-weight:640;margin:0}
+.sec-note{max-width:340px;font-size:14.5px;line-height:1.8;color:var(--muted);margin:0;letter-spacing:-.01em}
+
+/* ── features (dark) ── */
+.features{background:var(--ink);color:var(--paper);padding:104px 0 110px}
+.features .kicker,.download .kicker{color:rgba(247,245,239,.55)}
+.features .sec-note{color:rgba(247,245,239,.6)}
+.f-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.f-card{background:var(--card-d);border:1px solid rgba(247,245,239,.11);border-radius:var(--r);padding:30px 30px 28px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.f-card:hover{border-color:rgba(99,170,241,.55);transform:translateY(-3px)}
+.f-num{position:absolute;right:28px;top:22px;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold);line-height:1}
+.f-tag{display:inline-flex;gap:6px;align-items:center;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);font-weight:700;line-height:1.4}
+.f-card h3{font-size:clamp(22px,2.3vw,28px);letter-spacing:-.045em;font-weight:680;margin:14px 0 0;line-height:1.3}
+.f-card h3 .en{display:block;font-size:14.5px;color:rgba(247,245,239,.5);margin-top:5px;letter-spacing:.01em}
+.f-card p{font-size:15.5px;line-height:1.8;color:rgba(247,245,239,.74);margin:12px 0 0;letter-spacing:-.02em}
+.f-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.f-chips span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(247,245,239,.18);color:rgba(247,245,239,.72);line-height:1.4}
+
+/* ── compare ── */
+.compare{padding:104px 0 100px}
+.cmp-wrap{margin-top:44px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+table.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+.cmp th,.cmp td{padding:20px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);letter-spacing:-.02em;line-height:1.65}
+.cmp thead th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:16px 22px;background:#fbfaf6}
+.cmp thead th:first-child{width:19%}
+.cmp thead th:nth-child(2){width:37%}
+.cmp thead th.us{width:44%;background:var(--ink);color:var(--paper)}
+.cmp tbody th{font-weight:700;font-size:14px;color:var(--muted);letter-spacing:0;background:#fbfaf6}
+.cmp td.old{color:#5a5d55}
+.cmp td.us{background:var(--ink);color:var(--paper);font-weight:600}
+.cmp td.us b{color:var(--blue);font-weight:700}
+.cmp td .sub{display:block;font-size:13px;color:#7a7d75;font-weight:400;margin-top:3px;line-height:1.6}
+.cmp td.us .sub{color:rgba(247,245,239,.58)}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.cmp-note{font-size:13px;color:var(--muted);margin:14px 2px 0;letter-spacing:-.01em}
+
+/* ── pricing ── */
+.pricing{padding:104px 0 108px;background:#efede4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.p-grid{display:grid;grid-template-columns:1fr 1.28fr;gap:16px;margin-top:44px;align-items:stretch}
+.plan{border-radius:16px;padding:34px 32px 32px;display:flex;flex-direction:column;position:relative}
+.plan-free{background:#fff;border:1px solid var(--line)}
+.plan-pro{background:var(--ink);color:var(--paper);box-shadow:0 30px 60px -34px rgba(23,24,23,.55)}
+.plan-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.plan-name{font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.plan-name small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px;letter-spacing:.01em}
+.plan-pro .plan-name small{color:rgba(247,245,239,.55)}
+.tag{font-size:11.5px;font-weight:800;letter-spacing:.06em;background:var(--gold);color:#221c05;padding:5px 11px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.price{display:flex;align-items:baseline;gap:10px;margin:20px 0 0;flex-wrap:wrap}
+.price .amt{font-size:clamp(48px,5.6vw,64px);font-weight:780;letter-spacing:-.05em;line-height:1}
+.price .was{font-size:16px;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+.plan-pro .price .was{color:rgba(247,245,239,.5)}
+.price .per{font-size:13.5px;color:var(--muted);letter-spacing:-.01em;line-height:1.5}
+.plan-pro .price .per{color:rgba(247,245,239,.62)}
+.plan-desc{font-size:14.5px;color:var(--muted);margin:12px 0 0;line-height:1.7;letter-spacing:-.015em}
+.plan-pro .plan-desc{color:rgba(247,245,239,.72)}
+.plan ul{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:14.5px}
+.plan-pro ul{border-top-color:rgba(247,245,239,.16)}
+.plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.6;letter-spacing:-.015em}
+.plan li .ck{color:var(--blue-d);font-weight:800;flex:none;line-height:1.6}
+.plan-pro li .ck{color:var(--blue)}
+.plan-cta{margin-top:auto;padding-top:26px}
+.plan .btn{width:100%}
+.plan .hint{font-size:12.5px;color:var(--muted);margin:10px 0 0;text-align:center;letter-spacing:-.01em;line-height:1.6}
+.plan-pro .hint{color:rgba(247,245,239,.55)}
+.plan-free .price .per{margin-left:2px}
+
+/* ── download (dark) ── */
+.download{background:var(--ink);color:var(--paper);padding:104px 0}
+.dl-panel{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
+.dl-title{font-size:clamp(32px,4.4vw,52px);line-height:1.14;letter-spacing:-.06em;font-weight:650;margin:0}
+.dl-file{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:13px 18px;border:1px solid rgba(247,245,239,.18);border-radius:12px;background:var(--card-d);font-size:14.5px;line-height:1.4;flex-wrap:wrap}
+.dl-file svg{width:20px;height:20px;flex:none;color:var(--blue)}
+.dl-file b{font-weight:700}
+.dl-file span{color:rgba(247,245,239,.55);font-size:13px}
+.dl-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dl-note{font-size:13.5px;color:rgba(247,245,239,.62);margin:16px 0 0;line-height:1.8;letter-spacing:-.01em}
+.dl-note strong{color:rgba(247,245,239,.92);font-weight:650}
+.dl-note b{color:var(--blue);font-weight:650}
+.dl-aside{border-left:1px solid rgba(247,245,239,.14);padding-left:38px;display:grid;gap:22px}
+.dl-item h4{margin:0;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);font-weight:700;line-height:1.4}
+.dl-item p{margin:6px 0 0;font-size:14.5px;line-height:1.75;color:rgba(247,245,239,.74);letter-spacing:-.015em}
+.dl-item a{color:var(--paper);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(247,245,239,.4)}
+
+/* ── footer ── */
+footer{padding:28px 0 34px}
+.foot-in{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);letter-spacing:.02em}
+.foot-brand{font-weight:700;color:var(--ink)}
+.foot-right{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+.foot-right a{text-decoration:none;border-bottom:1px solid rgba(23,24,23,.28);padding-bottom:2px;transition:border-color .2s}
+.foot-right a:hover{border-bottom-color:var(--ink);color:var(--ink)}
+
+/* ── modal ── */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s}
+.modal[hidden]{display:none}
+.modal.show{opacity:1}
+.modal-back{position:absolute;inset:0;background:rgba(23,24,23,.64)}
+.modal-card{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;width:min(440px,100%);padding:34px 32px 28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:translateY(10px) scale(.985);transition:transform .22s;outline:none}
+.modal.show .modal-card{transform:none}
+.modal-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;border-radius:50%;display:grid;place-items:center;padding:0}
+.modal-x:hover{background:rgba(23,24,23,.08);color:var(--ink)}
+.modal-kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0;display:flex;align-items:center;gap:9px;line-height:1.5}
+.modal-kicker:before{content:"";width:20px;height:1px;background:var(--gold);flex:none}
+.modal-title{font-size:24px;letter-spacing:-.045em;font-weight:700;margin:12px 0 0;line-height:1.3}
+.modal-msg{font-size:15px;line-height:1.75;color:#3d403a;margin:12px 0 0;letter-spacing:-.015em;word-break:keep-all}
+.modal-msg a{color:var(--blue-d);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.modal-ok{width:100%;margin-top:24px}
+body.modal-open{overflow:hidden}
+
+/* ── responsive ── */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;gap:46px;padding:58px 0 78px}
+  .hero:before{width:80vw;right:-22%;top:38%}
+  .hero-art{align-items:center}
+  .win-cap{text-align:center}
+  .f-grid{grid-template-columns:1fr}
+  .p-grid{grid-template-columns:1fr}
+  .dl-panel{grid-template-columns:1fr;gap:34px}
+  .dl-aside{border-left:0;border-top:1px solid rgba(247,245,239,.14);padding:30px 0 0}
+  .features,.compare,.pricing,.download{padding:82px 0 84px}
+}
+@media(max-width:760px){
+  .wrap{width:min(100% - 40px,620px)}
+  .head-in{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 0;gap:8px 16px}
+  .nav{gap:7px 16px;font-size:13.5px}
+  .sec-head{margin-bottom:32px}
+  .sec-note{max-width:none}
+  .f-card{padding:26px 24px 24px}
+  .f-num{right:22px;top:19px}
+  .cmp-wrap{border:0;background:transparent;border-radius:0;overflow:visible;margin-top:32px}
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto}
+  .cmp tr{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:12px}
+  .cmp tbody th{width:auto;padding:13px 18px;background:#f1efe7;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.06em}
+  .cmp td{width:auto;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .cmp td:before{content:attr(data-label);display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;opacity:.68}
+  .cmp td.us{background:var(--ink);border-bottom:0}
+  .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:1px solid var(--line)}
+  .cmp tbody tr:last-child td.us{border-bottom:0}
+  .plan{padding:28px 24px 26px}
+  .dl-aside{padding-top:26px;gap:18px}
+  .foot-in{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(max-width:520px){
+  .wrap{width:calc(100% - 32px)}
+  h1{font-size:58px}
+  .hero{padding:44px 0 64px;gap:38px}
+  .hero:before{top:42%}
+  .win{transform:none}
+  .win-grid{grid-template-columns:repeat(3,1fr)}
+  .cell:nth-child(n+7){display:none}
+  .chips b:nth-child(n+5){display:none}
+  .win-search{min-width:78px}
+  .actions .btn{flex:1 1 100%}
+  .win-foot span:last-child{display:none}
+  .features,.compare,.pricing,.download{padding:68px 0 70px}
+  .price .amt{font-size:52px}
+  .modal-card{padding:28px 22px 22px}
+  .modal-title{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="SeeAll 다됨 맨 위로">
+      <span class="brand-name">SeeAll</span><span class="brand-ko">다됨</span>
+    </a>
+    <nav class="nav" aria-label="페이지 메뉴">
+      <a href="#features">기능</a>
+      <a href="#compare">비교</a>
+      <a href="#buy">요금</a>
+      <a href="#download">다운로드</a>
+      <a class="nav-home" href="https://thatcompany.co.kr/">그회사 홈 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ── HERO ── -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="spec"><i aria-hidden="true"></i>macOS 14.0+ · Apple Silicon &amp; Intel</p>
+      <h1 id="hero-title">SeeAll <span class="ko">다됨</span></h1>
+      <p class="slogan">뭐든 다 보이고 다 됨</p>
+      <p class="slogan-en">See everything. Flip anything.</p>
+      <p class="lead">바탕화면·문서·다운로드·사진·동영상·음악까지. 폴더를 열지 않고 한 창에서 전부 훑어보고, <b>⌘+</b> 한 번으로 책 넘기듯 넘기는 macOS 통합 미리보기.</p>
+      <p class="brandcopy">오늘은 새우잠, 내일은 고래</p>
+      <div class="actions">
+        <a class="btn btn-ink" href="#download">무료 5회 체험 받기 <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#buy">평생 라이선스 구매 <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <figure class="hero-art">
+      <div class="win" aria-hidden="true">
+        <div class="win-bar">
+          <i class="r"></i><i class="y"></i><i class="g"></i>
+          <span class="win-title">SeeAll 다됨 <small>뭐든 다 보이고 다 됨</small></span>
+          <span class="win-search">파일 이름 검색</span>
+        </div>
+        <div class="win-tools">
+          <div class="chips">
+            <b class="on">전체 1,284</b><b>이미지</b><b>영상</b><b>문서</b><b>디자인</b><b>압축</b>
+          </div>
+          <div class="zoom"><span>−</span><span class="bar"></span><span>+</span></div>
+        </div>
+        <div class="win-grid">
+          <div class="cell">
+            <div class="thumb t-image">PNG</div>
+            <div class="fn"><div class="track"><span>2027_상반기_브랜드_리뉴얼_최종_수정_시안_01.png</span><span>2027_상반기_브랜드_리뉴얼_최종_수정_시안_01.png</span></div></div>
+            <div class="meta">PNG · 1.2 MB</div>
+          </div>
+          <div class="cell sel">
+            <div class="thumb t-doc">PDF</div>
+            <div class="fn"><div class="track"><span>거래처_계약서_최종_서명본_스캔본_02.pdf</span><span>거래처_계약서_최종_서명본_스캔본_02.pdf</span></div></div>
+            <div class="meta">PDF · 842 KB</div>
+          </div>
+          <div class="cell">
+            <div class="thumb t-hwp">HWP</div>
+            <div class="fn"><div class="track"><span>제안서_디자인_시안_수정_3차_완성_03.hwp</span><span>제안서_디자인_시안_수정_3차_완성_03.hwp</span></div></div>
+            <div class="meta">HWP · 2.1 MB</div>
+          </div>
+          <div class="cell">
+            <div class="thumb t-psd">PSD</div>
+            <div class="fn"><div class="track"><span>제품_촬영_원본_보정_컬러_셀렉_04.psd</span><span>제품_촬영_원본_보정_컬러_셀렉_04.psd</span></div></div>
+            <div class="meta">PSD · 48.6 MB</div>
+          </div>
+          <div class="cell">
+            <div class="thumb t-vid">MOV</div>
+            <div class="fn"><div class="track"><span>광고_영상_최종_편집_자막_포함_05.mov</span><span>광고_영상_최종_편집_자막_포함_05.mov</span></div></div>
+            <div class="meta">MOV · 124 MB</div>
+          </div>
+          <div class="cell">
+            <div class="thumb t-sheet">XLSX</div>
+            <div class="fn"><div class="track"><span>일정표_2027_1분기_확정_버전_06.xlsx</span><span>일정표_2027_1분기_확정_버전_06.xlsx</span></div></div>
+            <div class="meta">XLSX · 36 KB</div>
+          </div>
+          <div class="cell">
+            <div class="thumb t-ai">AI</div>
+            <div class="fn"><div class="track"><span>로고_아이콘_최종_납품_파일_07.ai</span><span>로고_아이콘_최종_납품_파일_07.ai</span></div></div>
+            <div class="meta">AI · 18.2 MB</div>
+          </div>
+          <div class="cell">
+            <div class="thumb t-jpg">JPG</div>
+            <div class="fn"><div class="track"><span>현장_사진_백업_정리_완료_08.jpg</span><span>현장_사진_백업_정리_완료_08.jpg</span></div></div>
+            <div class="meta">JPG · 3.4 MB</div>
+          </div>
+        </div>
+        <div class="win-foot">
+          <span><b>◀</b> 3 / 48 <b>▶</b></span>
+          <span>선택 · 제안서.hwp · ~/Downloads</span>
+        </div>
+      </div>
+      <figcaption class="win-cap">화면 구성 예시 · SeeAll 다됨 v1.0</figcaption>
+    </figure>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Features · 핵심 기능</p>
+          <h2 class="sec-title" id="features-title">폴더를 여는 순간이<br>가장 오래 걸립니다.</h2>
+        </div>
+        <p class="sec-note">SeeAll 다됨 v1.0의 실제 기능 네 가지. 복사하지 않고, 정리하지 않고, 보기만 하면 됩니다.</p>
+      </div>
+
+      <div class="f-grid">
+        <article class="f-card">
+          <span class="f-num" aria-hidden="true">01</span>
+          <span class="f-tag">One window</span>
+          <h3>폴더 벽 없는 한 창 <span class="en">No folder walls</span></h3>
+          <p>바탕화면·문서·다운로드·사진·동영상·음악을 한 창에서 통합 미리보기. 어느 폴더에 있든 한 번에 훑어봅니다.</p>
+          <div class="f-chips"><span>바탕화면</span><span>문서</span><span>다운로드</span><span>사진</span><span>동영상</span><span>음악</span></div>
+        </article>
+
+        <article class="f-card">
+          <span class="f-num" aria-hidden="true">02</span>
+          <span class="f-tag">Resize &amp; flip</span>
+          <h3><b aria-hidden="true">⌘+</b> / <b aria-hidden="true">⌘−</b> &amp; 자동 페이지 분할 <span class="en">Grow, shrink, flip like a book</span></h3>
+          <p>썸네일을 키우고 줄일 수 있고, 커지면 자동으로 페이지가 나뉘어 <b>←</b> / <b>→</b>로 책 넘기듯 탐색합니다.</p>
+        </article>
+
+        <article class="f-card">
+          <span class="f-num" aria-hidden="true">03</span>
+          <span class="f-tag">Marquee filename</span>
+          <h3>전광판 파일명 <span class="en">Long names scroll like a signboard</span></h3>
+          <p>긴 파일명이 오른쪽에서 왼쪽으로 스르륵 흘러 끝의 <b>-01</b>, <b>-02</b>까지 한눈에 확인.</p>
+        </article>
+
+        <article class="f-card">
+          <span class="f-num" aria-hidden="true">04</span>
+          <span class="f-tag">Sort &amp; preview</span>
+          <h3>빠른 정렬·미리보기 <span class="en">Sort fast, preview instantly</span></h3>
+          <p>최신순 / 확장자별 / 이름순, 확장자 필터, <b>Space</b> 크게 보기, 더블클릭 원본 열기.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COMPARE ── -->
+  <section class="compare wrap" id="compare" aria-labelledby="compare-title">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Compare · 비교</p>
+        <h2 class="sec-title" id="compare-title">기존 방식과<br>무엇이 다른가</h2>
+      </div>
+      <p class="sec-note">Finder 폴더별 탐색도, 별도 정리 앱도 아닌 세 번째 방법.</p>
+    </div>
+
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">기존 macOS 방식과 SeeAll 다됨 비교</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">기존 macOS 방식 <span style="display:block;font-weight:400;letter-spacing:0;text-transform:none;font-size:12.5px;margin-top:2px">Finder 폴더별 탐색 / 별도 정리 앱</span></th>
+            <th scope="col" class="us">SeeAll 다됨</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">탐색</th>
+            <td class="old" data-label="기존 macOS 방식">폴더를 하나씩 열어 확인<span class="sub">정리 앱은 복사·가져오기 뒤에 확인</span></td>
+            <td class="us" data-label="SeeAll 다됨">복사·정리 없이 즉시 탐색<span class="sub">파일이 있는 원본 자리 그대로, 한 창에서</span></td>
+          </tr>
+          <tr>
+            <th scope="row">크기 · 책 넘김</th>
+            <td class="old" data-label="기존 macOS 방식">아이콘 크기만 조절<span class="sub">페이지를 넘기는 개념 없음</span></td>
+            <td class="us" data-label="SeeAll 다됨"><b>⌘+ / ⌘−</b> 크기 조절 + 자동 페이지 분할, <b>← / →</b> 책 넘김</td>
+          </tr>
+          <tr>
+            <th scope="row">파일명 · 확장자</th>
+            <td class="old" data-label="기존 macOS 방식">종류마다 미리보기 방식이 다르고 긴 이름은 잘림</td>
+            <td class="us" data-label="SeeAll 다됨">워드·한글·PDF·PSD·영상까지 한 창, <b>전광판 파일명</b>으로 끝의 -01, -02까지 확인</td>
+          </tr>
+          <tr>
+            <th scope="row">요금</th>
+            <td class="old" data-label="기존 macOS 방식">정리 앱은 구독 또는 별도 비용</td>
+            <td class="us" data-label="SeeAll 다됨">일회성 평생 라이선스 · 구독 없음 <span class="sub">얼리버드 $14 (정가 $29 예정 · 일반가 $19)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note">무료 5회 체험에서 모든 기능을 그대로 확인할 수 있습니다.</p>
+  </section>
+
+  <!-- ── PRICING ── -->
+  <section class="pricing" id="buy" aria-labelledby="buy-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Pricing · 요금</p>
+          <h2 class="sec-title" id="buy-title">한 번 결제,<br>평생 사용</h2>
+        </div>
+        <p class="sec-note">구독 없음. 먼저 5회 무료로 써 보고, 마음에 들면 라이선스 키 하나로 평생 씁니다.</p>
+      </div>
+
+      <div class="p-grid">
+        <article class="plan plan-free" aria-labelledby="plan-free-name">
+          <div class="plan-top">
+            <div class="plan-name" id="plan-free-name">무료 체험 <small>Free trial</small></div>
+          </div>
+          <p class="price"><span class="amt">$0</span></p>
+          <p class="plan-desc">5회 실행 무료 체험</p>
+          <ul>
+            <li><span class="ck" aria-hidden="true">✓</span>앱 실행 5회까지 무료</li>
+            <li><span class="ck" aria-hidden="true">✓</span>모든 기능을 제한 없이 체험</li>
+            <li><span class="ck" aria-hidden="true">✓</span>체험 후 라이선스 키로 잠금 해제</li>
+          </ul>
+          <div class="plan-cta">
+            <a class="btn btn-ghost" href="#download">무료 5회 체험 받기</a>
+          </div>
+        </article>
+
+        <article class="plan plan-pro" aria-labelledby="plan-pro-name">
+          <div class="plan-top">
+            <div class="plan-name" id="plan-pro-name">얼리버드 평생 라이선스 <small>Early-bird lifetime license</small></div>
+            <span class="tag">추천</span>
+          </div>
+          <p class="price"><span class="amt">$14</span><span class="was" aria-label="정가 29달러 예정">$29</span><span class="per">정가 $29 예정 · 일반가 $19</span></p>
+          <p class="plan-desc">한 번 결제하고 평생 사용. 구독 없음.</p>
+          <ul>
+            <li><span class="ck" aria-hidden="true">✓</span>한 번 결제하고 평생 사용</li>
+            <li><span class="ck" aria-hidden="true">✓</span>구독 없음 (No subscription)</li>
+            <li><span class="ck" aria-hidden="true">✓</span>라이선스 키 이메일 즉시 발급</li>
+            <li><span class="ck" aria-hidden="true">✓</span>Polar.sh 해외 세금 자동 처리</li>
+          </ul>
+          <div class="plan-cta">
+            <button class="btn btn-light" type="button"
+              data-notice-kicker="Pricing · 얼리버드"
+              data-notice-title="결제 페이지 준비 중"
+              data-notice-msg="결제 페이지(Polar.sh) 연결 준비 중입니다. 오픈 알림 문의: 1shotallkill@gmail.com">얼리버드 $14로 구매하기 <span class="arr" aria-hidden="true">→</span></button>
+            <p class="hint">결제 페이지(Polar.sh) 연결 준비 중입니다</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DOWNLOAD ── -->
+  <section class="download" id="download" aria-labelledby="download-title">
+    <div class="wrap dl-panel">
+      <div>
+        <p class="kicker">Download · 다운로드</p>
+        <h2 class="dl-title" id="download-title">SeeAll 다됨 v1.0 (.dmg)</h2>
+        <p class="dl-file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+          <b>SeeAll 다됨 v1.0 (.dmg)</b><span>macOS 14.0+ · Apple Silicon &amp; Intel</span>
+        </p>
+        <div class="dl-actions">
+          <button class="btn btn-light" type="button"
+            data-notice-kicker="Download · v1.0"
+            data-notice-title="다운로드 준비 중"
+            data-notice-msg="SeeAll 다됨 v1.0 (.dmg) 다운로드 호스팅 연결 준비 중입니다. 오픈 알림 문의: 1shotallkill@gmail.com">다운로드 · 준비 중 <span class="arr" aria-hidden="true">↓</span></button>
+          <a class="btn btn-outline-l" href="#buy">평생 라이선스 보기</a>
+        </div>
+        <p class="dl-note"><b>정식 .dmg 호스팅 연결 준비 중입니다.</b> 공개되면 이 페이지에서 바로 내려받을 수 있습니다.</p>
+        <p class="dl-note"><strong>초기 macOS 빌드 허용 방법</strong> · 앱을 우클릭 → 열기</p>
+      </div>
+
+      <div class="dl-aside">
+        <div class="dl-item">
+          <h4>무료 체험</h4>
+          <p>5회 실행 무료 체험. 체험 후 라이선스 키를 입력하면 평생 사용할 수 있습니다.</p>
+        </div>
+        <div class="dl-item">
+          <h4>요구 사항</h4>
+          <p>macOS 14.0+ · Apple Silicon &amp; Intel</p>
+        </div>
+        <div class="dl-item">
+          <h4>문의</h4>
+          <p>오픈 알림·문의: <a href="mailto:1shotallkill@gmail.com">1shotallkill@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="foot-brand">© 2026–2027 그회사 (THAT COMPANY)</span>
+    <span class="foot-right">
+      <a href="mailto:1shotallkill@gmail.com">1shotallkill@gmail.com</a>
+      <a href="https://thatcompany.co.kr/">홈으로 (thatcompany.co.kr)</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ── NOTICE MODAL ── -->
+<div class="modal" id="notice" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeMsg" tabindex="-1">
+    <button class="modal-x" type="button" aria-label="닫기" data-close>×</button>
+    <p class="modal-kicker" id="noticeKicker">안내</p>
+    <h2 class="modal-title" id="noticeTitle">준비 중</h2>
+    <p class="modal-msg" id="noticeMsg"></p>
+    <button class="btn btn-ink modal-ok" type="button" data-close>확인</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var EMAIL='1shotallkill@gmail.com';
+  var modal=document.getElementById('notice');
+  var card=modal.querySelector('.modal-card');
+  var kickerEl=document.getElementById('noticeKicker');
+  var titleEl=document.getElementById('noticeTitle');
+  var msgEl=document.getElementById('noticeMsg');
+  var okBtn=modal.querySelector('.modal-ok');
+  var opener=null;
+  var hideTimer=null;
+
+  function renderMsg(text){
+    msgEl.textContent='';
+    var parts=text.split(EMAIL);
+    for(var i=0;i<parts.length;i++){
+      if(parts[i]) msgEl.appendChild(document.createTextNode(parts[i]));
+      if(i<parts.length-1){
+        var a=document.createElement('a');
+        a.href='mailto:'+EMAIL;
+        a.textContent=EMAIL;
+        msgEl.appendChild(a);
+      }
+    }
+  }
+
+  function openModal(btn){
+    if(!modal.hidden && modal.classList.contains('show')) return;
+    clearTimeout(hideTimer);
+    opener=btn||document.activeElement;
+    kickerEl.textContent=btn.getAttribute('data-notice-kicker')||'안내';
+    titleEl.textContent=btn.getAttribute('data-notice-title')||'안내';
+    renderMsg(btn.getAttribute('data-notice-msg')||'');
+    modal.hidden=false;
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(function(){
+      modal.classList.add('show');
+      card.focus();
+    });
+  }
+
+  function closeModal(){
+    if(modal.hidden) return;
+    modal.classList.remove('show');
+    document.body.classList.remove('modal-open');
+    hideTimer=setTimeout(function(){ modal.hidden=true; },200);
+    if(opener && typeof opener.focus==='function') opener.focus();
+  }
+
+  document.querySelectorAll('[data-notice-msg]').forEach(function(btn){
+    btn.addEventListener('click',function(){ openModal(btn); });
+  });
+
+  modal.querySelectorAll('[data-close]').forEach(function(el){
+    el.addEventListener('click',closeModal);
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(modal.hidden) return;
+    if(e.key==='Escape'){ e.preventDefault(); closeModal(); return; }
+    if(e.key==='Tab'){
+      var f=modal.querySelectorAll('button, a[href]');
+      if(!f.length) return;
+      var first=f[0], last=f[f.length-1];
+      if(e.shiftKey && (document.activeElement===first || document.activeElement===card)){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
