@@ -14,18 +14,24 @@
 .stage.entered .intro,.stage.entered .enter-link{display:none}
 .stage.entered .categories{display:block}
  .bird-art{display:block;width:100%;height:100%}.eaves-cleanup{position:absolute;left:47.6%;top:92.8%;width:1.5%;height:4.5%;background:#fcfcfc;pointer-events:none}</style><style>.music-control{position:fixed;bottom:15px;left:16px;z-index:20;display:flex;align-items:center;gap:10px;font:12px Georgia,serif;color:#777}.music-control button{position:static;border:0;background:transparent;padding:5px;color:#666;font:inherit}.music-control a{color:inherit;text-decoration:none}.music-control a:hover{text-decoration:underline} .participate{display:inline-flex;align-items:center;gap:6px;margin-left:6px;white-space:nowrap}.participate .mark{color:#e78a39;font-size:1.3em;font-weight:bold}.participate:hover{color:#e78a39}.participate:lang(ko),#join-dialog:lang(ko){font-family:'Nanum Myeongjo','Noto Serif KR',serif}.participate:lang(ja),#join-dialog:lang(ja){font-family:'Noto Serif JP',serif}.participate:lang(zh),#join-dialog:lang(zh){font-family:'Noto Serif SC',serif}#join-dialog{width:min(480px,80vw);padding:40px;border:1px solid #e6e3dc;background:#fff;color:#30351b;font-family:'Noto Serif',Georgia,serif;line-height:1.8;box-shadow:0 12px 60px #0001}#join-dialog::backdrop{background:#ffffffa8;backdrop-filter:blur(5px)}#join-dialog h2{font-size:24px;font-weight:400;margin:0 0 18px}#join-dialog p{font-size:15px}#join-dialog button{position:static;border:0;background:none;color:#666;font:inherit;padding:0;float:right}#join-dialog .join-note{font-size:12px;color:#888}@media(max-width:600px){.music-control{flex-wrap:wrap;max-width:75vw;gap:4px}#join-dialog{padding:24px}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400&family=Noto+Serif+JP:wght@400&family=Noto+Serif+SC:wght@400&family=Noto+Serif:wght@400&family=Noto+Serif+KR:wght@400&display=swap"><style id="mobile-inside-nav">
-/* ===== mobile portrait only: "← 첫 화면" / "홈" controls in the white margin below the 1569:960 stage =====
+/* ===== mobile portrait only: vertical centring + "← 첫 화면" / "홈" controls below the 1569:960 stage =====
    The original desktop stage (width:min(100vw,163.4vh); aspect-ratio:1569/960; centred in the 100vh body)
-   is left exactly as-is. On portrait phones it therefore letterboxes itself, and these two pills float in
-   the empty white area just under the stage — they never cover a single pixel of the stage.
+   is left exactly as-is, so on portrait phones it letterboxes itself in the white area.
+   Phones: 100vh is the toolbar-hidden "large" viewport on iOS Safari, so centring on it pushed the stage
+   below the visible centre (a wide blank band on top and the stage almost touching the fixed audio bar).
+   Here the body is centred on the dynamic viewport (100dvh = the height actually on screen) with a bottom
+   dock reserved for the audio bar (15px offset + two-line bar + breathing room). The two pills hang just
+   under the stage inside that same white area — they never cover a single pixel of the stage.
    Hidden on desktop and on the first screen. */
 .inside-nav{display:none}
 @media (max-width:600px) and (orientation:portrait){
+  body{--what-dock:calc(108px + env(safe-area-inset-bottom,0px));position:relative;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding-bottom:var(--what-dock)}
   .stage.entered + .inside-nav{
     display:flex;align-items:center;justify-content:center;gap:8px;
-    position:fixed;left:0;right:0;
-    /* stage height on portrait phones = 100vw * 960/1569, so its bottom edge sits at calc(50% + 30.6vw) */
-    top:calc(50% + 30.6vw + 14px);
+    position:absolute;left:0;right:0;
+    /* body = 100dvh; stage height on portrait phones = 100vw * 960/1569 = 61.18vw, centred above --what-dock:
+       stage bottom = 50% + 30.59vw - --what-dock/2; the pills sit 14px under it */
+    top:calc(50% + 30.59vw - var(--what-dock) / 2 + 14px);
     z-index:20;pointer-events:none;
   }
   .inside-nav button,.inside-nav a{
